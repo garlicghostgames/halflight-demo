@@ -1,4 +1,4 @@
-import {controlLabel, CONTROL_ACTIONS, PACK_ACTIONS} from './input.js?build=portfolio-demo-2chap-121';
+import {controlLabel, CONTROL_ACTIONS, PACK_ACTIONS} from './input.js?build=portfolio-demo-mobile-122';
 
 export function drawBindings(root,bindings,family){
   const ps=family==='ps',short=i=>controlLabel('button:'+i,true,family);

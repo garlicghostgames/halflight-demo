@@ -294,3 +294,120 @@
 #front #front-play .campaign-levels .campaign-card{min-height:86px!important;grid-template-columns:1fr!important}
 #front #front-play .campaign-levels .campaign-card .campaign-art{height:64px!important;min-height:0!important}
 #front #front-play .campaign-levels .campaign-copy{padding:5px!important}
+.salvage-confirm-overlay{
+ position:fixed;inset:0;display:grid;place-items:center;z-index:2147483644;
+ padding:20px;background:#05070ac7;box-sizing:border-box
+}
+.salvage-confirm-overlay[hidden]{display:none!important}
+.salvage-confirm-box{
+ width:min(410px,calc(100vw - 40px));box-sizing:border-box;padding:24px;
+ text-align:center;background:linear-gradient(145deg,#30231efc,#101820fc);
+ color:#f5e5c8;border:1px solid #d5ae73;box-shadow:0 0 0 4px #141b22,0 16px 50px #000c;
+ border-radius:3px
+}
+.salvage-confirm-box h2{margin:0 0 14px;color:#f5d294;font:700 25px/1.2 Georgia,serif}
+.salvage-confirm-text{margin:0 0 21px;line-height:1.45;overflow-wrap:anywhere}
+.salvage-confirm-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.salvage-confirm-buttons button{min-height:45px;white-space:normal;overflow-wrap:anywhere}
+/* Gear controls: compact information, stable confirmation and no hidden chapter state. */
+#pack .item-actions button[data-key-badge]::before {
+  content:attr(data-key-badge); display:inline-flex; align-items:center; justify-content:center;
+  min-width:1.4em;padding:2px 4px;margin-inline-end:5px;font:650 10px/1.1 system-ui;
+  color:#eed1a1;background:#162031;border:1px solid #7f6a4d;border-radius:3px;
+}
+#touch-equip{display:none}
+.salvage-confirm-buttons button{min-height:44px}
+#front #front-play .campaign-card .campaign-copy .campaign-available,
+#front #front-play .campaign-card .campaign-available{display:block!important;font:650 10px/1.15 system-ui!important;white-space:normal!important;overflow-wrap:anywhere!important}
+@media(max-width:740px),(pointer:coarse) and (max-width:1100px){
+ #pack{width:min(98vw,900px)!important;max-height:calc(100dvh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+ #pack>header{padding:5px 48px 5px 8px!important;gap:3px 6px!important}
+ #pack #pack-title,#pack.shopping #pack-title{font-size:17px!important}
+ #pack #close-pack{height:38px;width:38px;min-width:38px;right:5px;top:3px}
+ #pack :is(#inventory-gold,#inventory-shards,#pack-level){padding:2px 4px;font-size:10px!important;}
+ #pack :is(#trade-switch,#view-abilities,#give-gold){min-height:34px!important;padding:3px 6px!important;font-size:11px!important;}
+ #pack .demo-pack-nav{margin-top:1px!important;gap:3px!important}
+ #pack .demo-pack-nav button{min-height:34px!important;font-size:11px!important;}
+ #pack .pack-layout{padding:5px 7px 9px!important;gap:5px!important;}
+ #pack .pack-layout .pack-label{font-size:11px!important;margin:3px 0 0!important;}
+ #pack .character-card{display:flex!important;order:0;gap:5px;height:35px;padding:0!important;align-items:center}
+ #pack .character-card canvas{width:40px!important;height:31px!important;flex:none}
+ #pack .character-card h3{font-size:13px!important;line-height:1.1;margin:0}
+ #pack .character-card small{font-size:10px!important;line-height:1}
+ #pack .pack-layout #gear-slots{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+ #pack .worn-item{min-height:44px!important;gap:0!important;font-size:9px!important;line-height:1.05;overflow-wrap:anywhere}
+ #pack .worn-item .item-icon{width:24px!important}
+ #pack .bag-heading{margin:1px 0!important;gap:3px!important}
+ #pack #bag-title{font-size:15px!important}
+ #pack #bag-count{font-size:10px!important}
+ #pack #bag-sort{min-height:34px!important;font-size:11px!important;padding:3px 6px}
+ #pack #bag-items,#pack.shopping #bag-items{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ #pack #bag-items>*{height:clamp(44px,13vw,57px)!important;min-height:44px!important}
+ #pack #bag-items .item-icon{width:30px!important;margin-bottom:9px!important}
+ #pack .price,#pack .class-tag{font-size:9px!important}
+ #pack .set-progress{font-size:9px!important}
+ #pack #rarity-legend{gap:3px 6px;margin:0!important;font-size:10px!important;}
+ #pack .pack-layout>.inspection{padding:5px 0 0!important;gap:3px!important}
+ #pack .pack-return{min-height:34px!important;font-size:11px!important;padding:4px 7px!important}
+ #pack #item-detail{grid-template-columns:44px minmax(0,1fr)!important;gap:3px 6px!important}
+ #pack #item-detail .inspection-art{height:44px!important}
+ #pack #item-detail .inspection-art .item-icon{width:35px!important}
+ #pack #item-detail .inspection-art:before,#pack #item-detail .inspection-art:after{width:38px!important;height:38px!important}
+ #pack #item-detail .item-tier{font-size:10px!important}
+ #pack #item-detail h3{font-size:16px!important}
+ #pack #item-detail p,#pack .armor-set,#pack #ability-summary p{font-size:12px!important;line-height:1.3!important}
+ #pack #item-detail .stat-list div{font-size:12px!important;line-height:1.35!important;min-height:20px}
+ #pack #item-detail .item-actions{gap:4px!important;margin:3px 0!important}
+ #pack .item-actions button{min-height:40px!important;font-size:12px!important;padding:4px 6px!important}
+ #pack #pack-total-stats{margin-top:7px!important;padding-top:6px!important}
+ #pack #pack-total-title{font-size:16px!important}
+ #pack #pack-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
+ #pack #pack-stats>div{min-height:25px!important;padding:3px 4px!important;flex-wrap:nowrap}
+ #pack #pack-stats>div span{font-size:10px!important}
+ #pack #pack-stats>div b{font-size:12px!important;white-space:normal!important}
+ #pack #pack-hints{font-size:10px!important;gap:4px 7px;padding:5px}
+ #pack #item-error{height:2.2em!important;min-height:2.2em!important;margin:1px 0!important;font-size:11px}
+ #pack :is(#gear-slots,#bag-items,#item-detail,#pack-total-stats){scroll-margin-top:100px}
+ .salvage-confirm-overlay{padding:10px!important}
+ .salvage-confirm-box{width:min(330px,calc(100vw - 24px));padding:14px}
+ .salvage-confirm-box h2{font-size:19px;margin:0 0 8px}
+ .salvage-confirm-text{font-size:13px;margin:0 0 12px}
+ .salvage-confirm-buttons button{min-height:44px;font-size:12px}
+ #play .ground-loot-preview:not([hidden]){display:block!important;left:max(8px,env(safe-area-inset-left))!important;top:max(62px,calc(env(safe-area-inset-top) + 52px))!important;width:min(240px,calc(100vw - 16px))!important;max-height:36dvh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;scrollbar-width:thin;font:500 10px/1.25 system-ui;padding:5px 6px}
+ #play .ground-set{font-size:10px}
+ #play #touch-equip:not([hidden]){display:flex;position:absolute;align-items:center;justify-content:center;bottom:calc(var(--bottom) + var(--tray));right:calc(var(--right) + var(--tap) + 16px);width:calc(var(--tap) + 10px);height:var(--tap);border-radius:12px;font:600 11px/1 system-ui;background:#1b3329f2;color:#e5f7dd;border:1px solid #8ec48f;pointer-events:auto;touch-action:none}
+ #play #touch-salvage:not([hidden]){right:calc(var(--right) + 2 * (var(--tap) + 16px))!important}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #pack .pack-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ #pack .pack-layout>.worn,#pack .pack-layout>.carried,#pack .pack-layout>.inspection{padding:3px 5px!important}
+ #pack .pack-layout #gear-slots{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack .pack-layout #bag-items{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ #pack #bag-items>*{height:44px!important}
+ #pack #bag-items .item-icon{width:25px!important}
+ #pack #ability-summary{max-height:none!important;overflow:visible!important}
+ #play .ground-loot-preview:not([hidden]){max-height:40dvh}
+}
+/* Two actual chapters: equal cards, status in its own row, and no legacy
+   third-card spanning rule. */
+@media(max-width:720px),(pointer:coarse) and (max-width:1050px){
+ #front #front-play[data-chapters=solo] .campaign-levels{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr!important}
+ #front #front-play[data-chapters=solo] .campaign-levels .campaign-card{grid-column:auto!important;height:auto!important;min-height:112px!important;max-height:none!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:64px auto auto!important;align-content:start!important}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-copy{display:flex!important;min-height:0!important;padding:4px 5px!important;gap:2px!important;}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-copy strong{font-size:15px!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-temple{font:500 11px/1.15 system-ui!important}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-available{position:static!important;transform:none!important;grid-row:3;justify-self:start;padding:0 5px 4px;margin:0!important}
+ #pack #item-detail .stat-list div{display:grid!important;grid-template-columns:minmax(75px,1fr) repeat(3,minmax(44px,auto));column-gap:5px!important}
+ #pack #item-detail .stat-list div :is(span,small,b,strong){width:auto!important;min-width:0!important;margin:0!important;text-align:right}
+ #pack #item-detail .stat-list div span{text-align:left}
+ #pack #item-detail .stat-list .stat-head{font-size:10px!important;letter-spacing:0!important}
+}
+@media(max-width:550px),(pointer:coarse) and (max-width:550px){
+ #play:has(#touch-interact:not([hidden])) :is(#feed,#interact,#xp-toast){bottom:calc(var(--bottom) + var(--tray) + var(--tap) + 16px)!important}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #pack>header{position:sticky!important;top:0!important;z-index:7!important;padding-block:3px!important;min-height:0!important}
+ #pack .demo-pack-nav{flex:1 0 min(280px,100%)!important;width:auto!important;max-width:390px!important;order:99!important;margin-left:auto!important;margin-top:0!important}
+ #pack .demo-pack-nav button{min-height:30px!important;padding:3px!important;font-size:10px!important}
+ #pack :is(#gear-slots,#bag-items,#item-detail,#pack-total-stats){scroll-margin-top:62px!important}
+}

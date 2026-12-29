@@ -1,12 +1,12 @@
-import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-2chap-121';
-import {RARITIES,distance} from './world.js?build=portfolio-demo-2chap-121';
-import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-2chap-121';
-import {itemIcon} from './item-art.js?build=portfolio-demo-2chap-121';
-import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-2chap-121';
-import {quickSalvageAssessment,inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-2chap-121';
-import {salvageValue} from './market.js?build=portfolio-demo-2chap-121';
+import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-mobile-122';
+import {RARITIES,distance} from './world.js?build=portfolio-demo-mobile-122';
+import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-mobile-122';
+import {itemIcon} from './item-art.js?build=portfolio-demo-mobile-122';
+import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-mobile-122';
+import {groundGearAssessment,inSalvageRange,stepCloser,GROUND_GEAR_REACH} from './gear-comparison.js?build=portfolio-demo-mobile-122';
+import {salvageValue} from './market.js?build=portfolio-demo-mobile-122';
 
-const PICKUP_REACH=1.72;
+const PICKUP_REACH=GROUND_GEAR_REACH;
 const eligible=(d,hero)=>!!d?.item&&d.zone===hero.zone&&(!d.item.classId||d.item.classId===hero.classId)&&distance(hero,d)<PICKUP_REACH;
 export function groundLootFocus(state,hero,project,mouse,controller=false){
  if(!state||!hero||hero.down||hero.connected===false)return null;
@@ -25,7 +25,7 @@ export function groundLootFocus(state,hero,project,mouse,controller=false){
 }
 export function groundLootComparison(state,hero,drop){
  const item=drop.item,stats=state.self?.stats??{},equip=state.self?.equipment??{};
- const assessment=quickSalvageAssessment(item,equip,{classId:hero.classId,totalPower:stats.power,beast:hero.beast,modifiers:state.self?.combatStats??{}});
+ const assessment=groundGearAssessment(item,equip,hero.classId);
  const previous=assessment.previous??null,slot=assessment.slot;
  const view=armorPreview(equip,hero.classId,item);
  const rows=gearComparisonRows(state.self??{},hero,item,previous,view);
@@ -53,16 +53,17 @@ export function createGroundLootTooltip(root){
  let key='',lastFocus=null;
  return {
   hide(){root.hidden=true;lastFocus=null;},
-  render(state,hero,focus,project,{pickupKey,salvageKey,blocked=[],viewport}){
+  render(state,hero,focus,project,{pickupKey,equipKey,salvageKey,blocked=[],viewport}){
    if(!focus){this.hide();return;}
    const {drop}=focus,comparison=groundLootComparison(state,hero,drop),{item,slot,previous,rows,view,allowed,reason,value}=comparison;
    const worn=view?trackedSlots(view,state.self?.equipment??{}):null;
-   const next=JSON.stringify([drop.id,item,slot,previous,rows,worn,view?.lost,allowed,reason,pickupKey,salvageKey]);
+   const next=JSON.stringify([drop.id,item,slot,previous,rows,worn,view?.lost,allowed,reason,pickupKey,equipKey,salvageKey]);
    if(key!==next){
-    key=next;root.dataset.lootId=String(drop.id);root.dataset.protected=String(!allowed);
+    key=next;root.dataset.lootId=String(drop.id);root.dataset.protected='false';
     root.style.setProperty('--loot-color',RARITIES[item.rarity]?.color??'#e2c581');
     const icon=el('div','ground-loot-art');icon.append(itemIcon(item));
     const title=el('div','ground-loot-title'),tier=el('span','ground-loot-tier',(RARITIES[item.rarity]?.name??'Starting gear')+' · '+(GEAR_SLOTS[slot]??item.slot));
+    tier.style.color='var(--loot-color)';
     title.append(tier,el('strong',null,item.name));
     const heading=el('div','ground-loot-heading');heading.append(icon,title);
     const comp=el('p','ground-loot-comparison',previous?'vs '+previous.name:'Empty '+(GEAR_SLOTS[slot]??item.slot)+' slot');
@@ -98,12 +99,16 @@ export function createGroundLootTooltip(root){
      line.append(el('span',null,row.label),el('span','ground-old',fmt(row.old)+unit),el('b',null,fmt(row.value)+unit),el('strong',delta>0?'ground-gain':delta<0?'ground-loss':'ground-same',delta?(delta>0?'+':'')+fmt(delta)+unit:'—'));table.append(line);
     }
     const foot=el('div','ground-loot-actions'),pickup=el('span','ground-pickup');pickup.append(el('kbd',null,pickupKey||'Use'),el('b',null,'Pick up'));foot.append(pickup);
+    if(allowed&&equipKey){
+     const equip=el('span','ground-pickup');
+     for(const binding of equipKey.split(' / '))equip.append(el('kbd',null,binding));
+     equip.append(el('b',null,'Equip'));foot.append(equip);
+    }
     if(allowed&&salvageKey){
      const salvage=el('span','ground-salvage');
      for(const binding of salvageKey.split(' / '))salvage.append(el('kbd',null,binding));
-     salvage.append(el('b',null,'Salvage · '+value+'g'));foot.append(salvage);
+     salvage.append(el('b',null,'Salvage '+value+'g'));foot.append(salvage);
     }
-    else if(!allowed&&reason!==stepCloser)foot.append(el('span','ground-protected','Upgrade protected'));
     root.replaceChildren(heading,comp,table,...(view?[family]:[]),foot);
     if(!allowed&&reason)root.append(el('p','ground-loot-reason',reason));
    }

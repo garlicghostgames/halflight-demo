@@ -1,6 +1,6 @@
-import { migrateStorage } from './branding.js?build=portfolio-demo-2chap-121';
-import { audioSource } from './game-assets.js?build=portfolio-demo-2chap-121';
-import { SCORE, pickTake, titleShuffle } from './score.js?build=portfolio-demo-2chap-121';
+import { migrateStorage } from './branding.js?build=portfolio-demo-mobile-122';
+import { audioSource } from './game-assets.js?build=portfolio-demo-mobile-122';
+import { SCORE, pickTake, titleShuffle } from './score.js?build=portfolio-demo-mobile-122';
 
 let gain=.32;
 const volumeInput=document.getElementById('music-volume'),volumeValue=document.getElementById('music-volume-value');

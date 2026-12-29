@@ -1,9 +1,9 @@
-import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-2chap-121';
-import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-2chap-121';
-import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-2chap-121';
-import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-2chap-121';
-import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-2chap-121';
-import {CLASSES} from './world.js?build=portfolio-demo-2chap-121';
+import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-mobile-122';
+import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-mobile-122';
+import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-mobile-122';
+import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-mobile-122';
+import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-mobile-122';
+import {CLASSES} from './world.js?build=portfolio-demo-mobile-122';
 // Drawn specifically for Halflight; vector rune engravings stay crisp at any scale.
 const art={
  sword:'<path d="M55 19l19-10-8 20-28 28-11-11z" fill="currentColor" fill-opacity=".22"/><path d="M65 20L30 55M25 39l16 16M20 52l12 13-6 7L13 59z"/><path d="M50 30l10-3-3 10M39 41l5-5M17 74l-5-5"/><path d="M15 18l5 10m-10-5l15 0M68 56l5 10m-10-5h15"/>',
@@ -30,7 +30,7 @@ const special={
  'thorn-quiver':'<path d="M12 77Q22 40 8 11m68 66Q66 40 80 11M11 33l8-5m50 0 8 5M14 49l8 4m44 0 8-4"/>',
  'phantom-echo':'<path d="M7 59Q3 12 36 8m45 51Q85 12 52 8" opacity=".6"/>'
 };
-import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-2chap-121';
+import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-mobile-122';
 function paintCard(node,card){
  node.style.setProperty('--card-color',card.color);
  node.dataset.cardId=card.id;

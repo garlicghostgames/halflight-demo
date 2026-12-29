@@ -1,7 +1,7 @@
 // The ritual, collision ring and boss all use the same host clock. An arriving
 // guest sees the current frame of the summons without restarting the sequence.
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-2chap-121';
-import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-mobile-122';
+import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-mobile-122';
 
 const tau=Math.PI*2,{sin,cos,round}=Math;
 const themes={

@@ -1,4 +1,4 @@
-import {SAVE_MAX_BYTES,makePortableSave,readPreviousBackup,parsePortableSave,replacePortableSave,saveSummary} from './portable-save.js?build=portfolio-demo-2chap-121';
+import {SAVE_MAX_BYTES,makePortableSave,readPreviousBackup,parsePortableSave,replacePortableSave,saveSummary} from './portable-save.js?build=portfolio-demo-mobile-122';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const num=n=>n.toLocaleString();
 const fields=[['balance','Lightshards'],['boons','Boon ranks'],['cards','Card unlocks'],['classes','Playable classes'],['firstClears','Class first clears'],['chapterClears','Difficulty clears'],['radiance','Radiance carry']];

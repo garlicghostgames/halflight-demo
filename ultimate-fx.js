@@ -1,8 +1,8 @@
 // Secondary choreography follows recorded combat time, never frame count.
 // World circles use the 34 x 18 tile projection. Upright objects use a local
 // vertical axis, keeping airborne elements clear of ground danger markers.
-import {contactTime} from './hero-frames.js?build=portfolio-demo-2chap-121';
-import {reducedEffects} from './particle-light.js?build=portfolio-demo-2chap-121';
+import {contactTime} from './hero-frames.js?build=portfolio-demo-mobile-122';
+import {reducedEffects} from './particle-light.js?build=portfolio-demo-mobile-122';
 
 const {sin,cos,PI,round}=Math,TAU=2*PI,S=9/17,TILE=17*Math.SQRT2;
 const cold=['#2075e6','#63deff','#eeffff'],fire=['#f43a1e','#ff943a','#fff4a6'];

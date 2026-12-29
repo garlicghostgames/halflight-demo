@@ -1,8 +1,8 @@
 import {NEW_CLASSES} from './demo-absent.js';
-import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-2chap-121';
-import {sigilStrength} from './market.js?build=portfolio-demo-2chap-121';
-import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-2chap-121';
-import {availableCard} from './card-unlocks.js?build=portfolio-demo-2chap-121';
+import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-mobile-122';
+import {sigilStrength} from './market.js?build=portfolio-demo-mobile-122';
+import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-mobile-122';
+import {availableCard} from './card-unlocks.js?build=portfolio-demo-mobile-122';
 // Run-only roguelike card library. Progression, simulation and UI share these values.
 export const MAX_CARD_RANK=10,MAX_CARD_TYPES_PER_CATEGORY=5,MAX_CARD_TYPES=MAX_CARD_TYPES_PER_CATEGORY*2,FIRST_CARD_LEVEL=2;
 export const CARD_CATEGORIES=Object.freeze(['ability','support']);

@@ -1,4 +1,4 @@
-import {distance,projectilePassable} from './world.js?build=portfolio-demo-2chap-121';
+import {distance,projectilePassable} from './world.js?build=portfolio-demo-mobile-122';
 
 export const healingReach=ultimate=>ultimate?10:8;
 export const healingRadius=ultimate=>ultimate?6:4.2;

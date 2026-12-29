@@ -1,7 +1,7 @@
-import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-2chap-121';
-import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-2chap-121';
-import {regionalTheme} from './regional-packs.js?build=portfolio-demo-2chap-121';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-2chap-121';
+import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-mobile-122';
+import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-mobile-122';
+import {regionalTheme} from './regional-packs.js?build=portfolio-demo-mobile-122';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-mobile-122';
 
 // The server owns the complete pulse. Warnings and hit windows use the same
 // run clock in each client, regardless of local animation or network speed.

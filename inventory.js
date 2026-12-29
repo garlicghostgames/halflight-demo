@@ -1,18 +1,18 @@
-import {installInspection} from './inventory-inspect.js?build=portfolio-demo-2chap-121';
-import {ELEMENTS} from './afflictions.js?build=portfolio-demo-2chap-121';
-import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-2chap-121';
-import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-2chap-121';
-import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-2chap-121';
-import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-2chap-121';
-export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-2chap-121';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-2chap-121';
-import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-2chap-121';
-import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-2chap-121';
-import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-2chap-121';
-import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-2chap-121';
-import { itemIcon } from './item-art.js?build=portfolio-demo-2chap-121';
-import {skillCardDetail} from './upgrades.js?build=portfolio-demo-2chap-121';
-import { weaponPerformance } from './character-stats.js?build=portfolio-demo-2chap-121';
+import {installInspection} from './inventory-inspect.js?build=portfolio-demo-mobile-122';
+import {ELEMENTS} from './afflictions.js?build=portfolio-demo-mobile-122';
+import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-mobile-122';
+import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-mobile-122';
+import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-mobile-122';
+import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-mobile-122';
+export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-mobile-122';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-mobile-122';
+import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-mobile-122';
+import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-mobile-122';
+import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-mobile-122';
+import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-mobile-122';
+import { itemIcon } from './item-art.js?build=portfolio-demo-mobile-122';
+import {skillCardDetail} from './upgrades.js?build=portfolio-demo-mobile-122';
+import { weaponPerformance } from './character-stats.js?build=portfolio-demo-mobile-122';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,label)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;
@@ -166,6 +166,28 @@ export function createInventory({command,drawHero}){
   const root=$('pack'),gear=$('gear-slots'),bag=$('bag-items'),detail=$('item-detail');
   const mobilePack=()=>globalThis.matchMedia?.('(max-width:740px), (pointer:coarse) and (max-width:1100px)')?.matches;
   const inspection=detail.parentElement;
+  const confirmOverlay=el('div','salvage-confirm-overlay');
+  confirmOverlay.hidden=true;confirmOverlay.setAttribute('role','alertdialog');confirmOverlay.setAttribute('aria-modal','true');confirmOverlay.setAttribute('aria-labelledby','salvage-confirm-title');
+  const confirmBox=el('section','salvage-confirm-box');
+  const confirmTitle=el('h2',null,'Salvage gear?');confirmTitle.id='salvage-confirm-title';
+  const confirmText=el('p','salvage-confirm-text');
+  const confirmButtons=el('div','salvage-confirm-buttons');
+  const confirmNo=el('button','plain','Keep item'),confirmYes=el('button','confirm-discard gold','Confirm salvage');
+  confirmNo.type=confirmYes.type='button';confirmNo.onclick=()=>cancel();confirmYes.onclick=()=>approve();
+  confirmButtons.append(confirmNo,confirmYes);confirmBox.append(confirmTitle,confirmText,confirmButtons);confirmOverlay.append(confirmBox);root.after(confirmOverlay);
+  new MutationObserver(()=>{if(root.hidden&&confirm){confirm=false;syncConfirm();}}).observe(root,{attributes:true,attributeFilter:['hidden']});
+  let confirmKeys={scrap:'F',back:'Esc',primary:'E'};
+  function syncConfirm(takeFocus=false){
+   const open=!!confirm&&current?.id===confirm;
+   confirmOverlay.hidden=!open;
+   root.inert=open;
+   if(open){
+    confirmText.textContent='Salvage '+current.name+' for '+salvageValue(current)+' gold?';
+    const touch=mobilePack()&&document.documentElement.dataset.inputDevice!=='pad'&&matchMedia('(pointer:coarse)').matches; confirmYes.textContent=(touch?'':confirmKeys.scrap+'  ')+'Confirm salvage';confirmNo.textContent=(touch?'':confirmKeys.back+'  ')+'Keep item';
+    if(takeFocus)confirmNo.focus({preventScroll:true});
+   }
+  }
+
   const cards=installInspection(root,()=>gift.hidden&&!confirm&&!busy?pack:null);
   function revealInPack(target){
     // Scroll only this dialog and leave the sticky header clear of the target.
@@ -194,7 +216,7 @@ export function createInventory({command,drawHero}){
     selectedButton()?.setAttribute('aria-pressed','false');
     selection=button.dataset.select;button.setAttribute('aria-pressed','true');
     if(button.parentElement===bag)activeIndex=Number(button.dataset.index);
-    confirm=false;status('');
+    confirm=false;syncConfirm();status('');
     if(current?.id!==button.item?.id)inspection.scrollTop=0;
     current=button.item;
     ring=current?quickSlot(current,pack.equipment)??'ring1':'ring1';
@@ -277,19 +299,15 @@ export function createInventory({command,drawHero}){
     send('equip',slot);
   }
   function salvage(){
-    if(cards.visible||!gift.hidden||busy||shopping||confirm||!current||current.potion||!selection?.startsWith('bag-'))return;
+    if(!gift.hidden||busy||shopping||confirm||!current||current.potion||!selection?.startsWith('bag-'))return;cards.clear();
     if(submitted?.id===current.id&&performance.now()<submitted.until)return;
     confirm=current.id;
     restoreButton=document.activeElement?.matches('.discard')?'discard':'';
-    describe();
-    if(mobilePack()){
-      detail.querySelector('.item-actions .plain')?.focus({preventScroll:true});
-      inspectItem();
-    }else focus(selectedButton());
+    syncConfirm(true);
   }
   function approve(){
     if(!confirm||confirm!==current?.id||busy)return;
-    confirm=false;describe();
+    confirm=false;syncConfirm();
     focus(restoreButton?detail.querySelector('.discard'):selectedButton());
     send('salvage');
   }
@@ -372,13 +390,7 @@ export function createInventory({command,drawHero}){
       equip.disabled=!!locked;footer.append(equip);
     }
     if(!locked)detail.append(comparison);
-    if(confirm){
-      const prompt=el('p','salvage-prompt','Salvage '+item.name+' for '+salvageValue(item)+' gold?');
-      prompt.setAttribute('role','alert');detail.append(prompt);
-      const yes=action('Confirm salvage',approve,'confirm-discard');
-      const no=action('Keep',cancel);
-      footer.replaceChildren(no,yes);
-    }else footer.append(action('Salvage · '+salvageValue(item)+' g',salvage,'discard'));
+    footer.append(action('Salvage • '+salvageValue(item)+' g',salvage,'discard'));
     detail.append(footer);
   }
   const gift=$('gift'),amount=$('gift-amount'),give=$('give-gold'),layout=root.querySelector('.pack-layout');
@@ -450,7 +462,7 @@ export function createInventory({command,drawHero}){
     give.hidden=!GOLD_GIFTING_ENABLED||show||!allies().length;
     $('pack-title').textContent=show?'Give gold':shopping?'Orrin’s shop':'Inventory';
     if(show){
-      if(confirm){confirm=false;describe();}
+      if(confirm){confirm=false;syncConfirm();}
       recipient=allies()[0]?.id;amount.value=Math.min(10,latest.gold);
       updateGift();focus($('gift-party').firstElementChild);
       if(mobilePack())root.scrollTop=0;
@@ -473,7 +485,7 @@ export function createInventory({command,drawHero}){
   function cancel(){
     if(!gift.hidden){toggleGift(false);return true;}
     if(!confirm)return false;
-    confirm=false;describe();focus(restoreButton?detail.querySelector('.discard'):selectedButton());return true;
+    confirm=false;syncConfirm();focus(restoreButton?detail.querySelector('.discard'):selectedButton());return true;
   }
   function render(state,open=false,trade=false){
     if(!state)return;
@@ -516,7 +528,7 @@ export function createInventory({command,drawHero}){
     const onAction=detail.contains(active)&&!open;
     const actionSelector=onAction?(active.matches('.discard')?'.discard':active.dataset.ring?'[data-ring="'+active.dataset.ring+'"]':'.gold:not(:disabled)'):null;
     const oldConfirm=confirm;
-    if(open||view!==lastView)confirm=false;
+    if(open||view!==lastView){confirm=false;syncConfirm();}
     lastView=view;
     const list=shopping?stockFor(me.classId,pack.shopSeed,pack.equipment):orderedBag(stackedBag(pack.bag),sort);
     const sigilRow=$('pack-sigils');if(sigilRow){sigilRow.replaceChildren(...(pack.sigils??[]).map(id=>{const item=SIGILS.find(s=>s.sigil===sigilId(id)),rarity=SIGIL_RARITIES[id?.rarity??0];const cell=el('span','sigil-badge',(item?.name??sigilId(id))+' · '+rarity.name);cell.style.color=rarity.color;cell.title=item?.description(sigilStrength(pack.sigils,sigilId(id)))??'';return cell;}));if(!sigilRow.children.length)sigilRow.append(el('span','sigil-badge empty','None'));}
@@ -540,7 +552,7 @@ export function createInventory({command,drawHero}){
     const prior=!keepCell&&[...root.querySelectorAll('[data-select]')].find(b=>b.dataset.select===old);
     const next=prior||bag.querySelectorAll('button')[Math.min(activeIndex,list.length-1)]||first();
     select(next,true);
-    if(!open&&oldConfirm&&oldConfirm===current?.id&&!shopping){confirm=oldConfirm;describe();}
+    if(!open&&oldConfirm&&oldConfirm===current?.id&&!shopping){confirm=oldConfirm;}syncConfirm(!!confirm);
     if(submitted?.previous&&pack.equipment[submitted.slot]?.id===submitted.id){
       const i=list.findIndex(item=>item.id===submitted.previous.id);
       if(i>=0&&!shopping)status(submitted.previous.name+' returned to backpack · slot '+(i+1));
@@ -565,10 +577,12 @@ export function createInventory({command,drawHero}){
   $('trade-switch').onclick=()=>render(latest,true,!shopping);
   $('bag-sort').onclick=()=>{sort=(sort+1)%3;last='';render(latest);};
   $('rarity-legend').replaceChildren(...RARITIES.map(r=>{const n=el('span',null,'◆ '+r.name);n.style.color=r.color;return n;}));
+  function syncActionBadges(){for(const b of detail.querySelectorAll('.item-actions button')){const key=b.matches('.discard')?confirmKeys.scrap:b.matches('.gold')?confirmKeys.primary:null;if(key&&!(mobilePack()&&document.documentElement.dataset.inputDevice!=='pad'&&matchMedia('(pointer:coarse)').matches))b.dataset.keyBadge=key;else delete b.dataset.keyBadge;}}
   function hints(pad,primary,back,trade,shoulders,scrap,accept){
     const key=[pad,primary,back,shopping,trade,shoulders,scrap,accept,confirm,pack.atShop].join('/');if(key===hintKey)return;hintKey=key;
     const action=shopping?'Buy':'Equip / use';
-    const labels=confirm?[[pad?accept+' / '+scrap:accept,'Confirm salvage'],[back,'Keep item']]:[[primary,action]];
+    confirmKeys={scrap,back,primary};syncActionBadges();
+    syncConfirm();const labels=confirm?[[scrap,'Confirm salvage'],[back,'Keep item']]:[[primary,action]];
     if(!confirm){
       if(!shopping)labels.push([scrap,'Salvage']);
       if(pack.atShop)labels.push([trade,shopping?'Backpack':'Shop']);

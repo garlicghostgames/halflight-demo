@@ -39,7 +39,8 @@ export function mobileHUD(toggleMap){
     use.dataset.kind=key;use.hidden=!near;
     use.querySelector('span').textContent={revive:'Revive',loot:'Take',merchant:'Shop',portal:'Enter',chest:'Open'}[key]??'Use';
    }
-   const salvage=id('touch-salvage');
+   const salvage=id('touch-salvage'),equip=id('touch-equip');
+   if(equip)equip.hidden=!(key==='loot'&&near.quickSalvage&&near.eligible!==false);
    if(salvage)salvage.hidden=!(key==='loot'&&near.quickSalvage&&near.eligible!==false);
  }
  return {update,compact};

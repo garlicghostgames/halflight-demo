@@ -1,9 +1,9 @@
-import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-2chap-121';
-import {LevelGate} from './level-gate.js?build=portfolio-demo-2chap-121';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-2chap-121';
-import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-2chap-121';
-import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-2chap-121';
-import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-2chap-121';
+import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-mobile-122';
+import {LevelGate} from './level-gate.js?build=portfolio-demo-mobile-122';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-mobile-122';
+import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-mobile-122';
+import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-mobile-122';
+import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-mobile-122';
 
 // The relay speaks v12, also used by the older web game. Negotiate the
 // simulation separately in the private host/guest offer and answer, even

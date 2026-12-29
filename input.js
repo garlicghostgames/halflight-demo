@@ -4,10 +4,10 @@ const axis=(index,direction)=>'axis:'+index+':'+direction;
 
 export const CONTROL_GROUPS=[
   { name:'Movement', actions:[
-    ['up','Move up',[key('KeyW'),key('ArrowUp')],[axis(1,-1),button(12)]],
-    ['down','Move down',[key('KeyS'),key('ArrowDown')],[axis(1,1),button(13)]],
-    ['left','Move left',[key('KeyA'),key('ArrowLeft')],[axis(0,-1),button(14)]],
-    ['right','Move right',[key('KeyD'),key('ArrowRight')],[axis(0,1),button(15)]],
+    ['up','Move up',[key('KeyW'),key('ArrowUp')],[axis(1,-1)]],
+    ['down','Move down',[key('KeyS'),key('ArrowDown')],[axis(1,1)]],
+    ['left','Move left',[key('KeyA'),key('ArrowLeft')],[axis(0,-1)]],
+    ['right','Move right',[key('KeyD'),key('ArrowRight')],[axis(0,1)]],
   ] },
   { name:'Aiming', actions:[
     ['aimUp','Aim up',[],[axis(3,-1)]],
@@ -23,8 +23,9 @@ export const CONTROL_GROUPS=[
     ['ultimate','Ultimate',[key('KeyR')],[button(4)]],
     ['roll','Dodge roll',[key('Space')],[button(1)]],
     ['interact','Interact, loot or revive',[key('KeyE')],[button(0)]],
-    ['salvageGround','Quick salvage ground gear',[key('KeyZ'),'mouse:1'],[button(11)]],
-    ['flask','Healing flask',[key('KeyF')],[button(2)]],
+    ['equipGround','Equip highlighted ground gear',[key('KeyX')],[button(2)]],
+    ['salvageGround','Salvage highlighted ground gear',[key('KeyZ'),'mouse:1'],[button(3)]],
+    ['flask','Healing flask',[key('KeyF')],[button(12)]],
   ] },
   { name:'Inventory', actions:[
     ['equipItem','Equip / use / buy',[key('KeyE'),'mouse:2'],[button(2)]],
@@ -33,8 +34,8 @@ export const CONTROL_GROUPS=[
     ['switchShop','Shop / backpack',[key('KeyT')],[button(6)]],
   ] },
   { name:'Interface', actions:[
-    ['gear','Equipment',[key('KeyI')],[button(3)]],
-    ['map','Map',[key('KeyM')],[button(8)]],
+    ['gear','Inventory',[key('KeyI')],[button(8)]],
+    ['map','Expand / minimize map',[key('KeyM')],[button(13)]],
     ['menu','Controls menu',[key('Escape')],[button(9)]],
   ] },
 ];
@@ -52,12 +53,24 @@ export function defaultControls(device){
   return Object.fromEntries(CONTROL_ACTIONS.map(action=>[action[0],[action[offset][0]??null,action[offset][1]??null]]));
 }
 
+export const CONTROL_VERSION=2;
 export function loadControls(saved){
-  // The former R3 hold-to-repeat shortcut is now ground salvage. Preserve any
-  // custom non-R3 toggle binding and leave the setting/keyboard shortcut intact.
-  if(Array.isArray(saved?.pad?.autoAttack)&&saved.pad.autoAttack.includes('button:11')&&!Array.isArray(saved.pad.salvageGround))saved={...saved,pad:{...saved.pad,autoAttack:saved.pad.autoAttack.map(token=>token==='button:11'?null:token)}};
-  // Migrate untouched former defaults, while preserving deliberate custom mappings.
-  if(JSON.stringify(saved?.pad?.flask)===JSON.stringify(['button:3',null])&&JSON.stringify(saved?.pad?.gear)===JSON.stringify(['button:2',null]))saved={...saved,pad:{...saved.pad,flask:['button:2',null],gear:['button:3',null]}};
+  // Pre-v2 profiles: migrate only exact former default pairs. Deliberate
+  // remaps, explicit empty slots, and alternate bindings are retained.
+  if(saved&&(saved.controlVersion==null||Number(saved.controlVersion)<CONTROL_VERSION)){
+    const pad={...saved.pad};
+    const eq=(action,pair)=>JSON.stringify(pad[action])===JSON.stringify(pair);
+    // Older untouched defaults before the gear/flask swap.
+    if(eq('flask',['button:3',null])&&eq('gear',['button:2',null])){
+      pad.flask=['button:2',null];pad.gear=['button:3',null];
+    }
+    if(eq('autoAttack',['button:11',null])&&!Array.isArray(pad.salvageGround))pad.autoAttack=[null,null];
+    const old={up:['axis:1:-1','button:12'],down:['axis:1:1','button:13'],
+      left:['axis:0:-1','button:14'],right:['axis:0:1','button:15'],
+      flask:['button:2',null],gear:['button:3',null],map:['button:8',null],salvageGround:['button:11',null]};
+    for(const [action,pair] of Object.entries(old))if(eq(action,pair))delete pad[action];
+    saved={...saved,pad};
+  }
   const bindings={};
   for(const device of ['desktop','pad']){
     const defaults=defaultControls(device);

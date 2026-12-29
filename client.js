@@ -1,7 +1,7 @@
-import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-2chap-121';
-import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-2chap-121';
+import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-mobile-122';
+import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-mobile-122';
 const mobileBudget=useMobileBudget();
-import './ue-glyphs.js?build=portfolio-demo-2chap-121';
+import './ue-glyphs.js?build=portfolio-demo-mobile-122';
 // Legacy icons remain a fallback when an HD card atlas fails on the browser.
 document.addEventListener('error',ev=>{
  const img=ev.target;
@@ -12,55 +12,57 @@ document.addEventListener('error',ev=>{
  for(const [k,v] of Object.entries(values))img.setAttribute(k,v);
  img.setAttribute('href',cover);
 },true);
-import {syncStatusHUD} from './status-art.js?build=portfolio-demo-2chap-121';
-import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-2chap-121';
-import {createRestoration} from './restoration.js?build=portfolio-demo-2chap-121';
-import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-2chap-121';
-import {titleScenes} from './title-scenes.js?build=portfolio-demo-2chap-121';
-import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-2chap-121';
-import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-2chap-121';
-import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-2chap-121';
-import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-2chap-121';
-import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-2chap-121';
-import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-2chap-121';
-import {healingTarget} from './healing-target.js?build=portfolio-demo-2chap-121';
-import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-2chap-121';
-import {createSaveManager} from './save-ui.js?build=portfolio-demo-2chap-121';
-import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-2chap-121';
-import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-2chap-121';
-import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-2chap-121';
-import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-2chap-121';
-import { migrateStorage } from './branding.js?build=portfolio-demo-2chap-121';
-import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-2chap-121';
-import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-2chap-121';
+import {syncStatusHUD} from './status-art.js?build=portfolio-demo-mobile-122';
+import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-mobile-122';
+import {createRestoration} from './restoration.js?build=portfolio-demo-mobile-122';
+import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-mobile-122';
+import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-mobile-122';
+import {titleScenes} from './title-scenes.js?build=portfolio-demo-mobile-122';
+import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-mobile-122';
+import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-mobile-122';
+import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-mobile-122';
+import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-mobile-122';
+import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-mobile-122';
+import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-mobile-122';
+import {healingTarget} from './healing-target.js?build=portfolio-demo-mobile-122';
+import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-mobile-122';
+import {createSaveManager} from './save-ui.js?build=portfolio-demo-mobile-122';
+import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-mobile-122';
+import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-mobile-122';
+import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-mobile-122';
+import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-mobile-122';
+import { migrateStorage } from './branding.js?build=portfolio-demo-mobile-122';
+import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-mobile-122';
+import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-mobile-122';
 import { drawCampaignArt } from './demo-absent.js';
-import { drawBindings } from './controller-map.js?build=portfolio-demo-2chap-121';
-import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-2chap-121';
-import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-2chap-121';
-import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-2chap-121';
-import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-2chap-121';
-import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-2chap-121';
-import * as art from './art.js?build=portfolio-demo-2chap-121';
-import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-2chap-121';
-import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-2chap-121';
-import { itemIcon } from './item-art.js?build=portfolio-demo-2chap-121';
-import { weaponFor } from './weapons.js?build=portfolio-demo-2chap-121';
-import { CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-2chap-121';
-import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-2chap-121';
-import { setScoreScene } from './music.js?build=portfolio-demo-2chap-121';
-import { scoreScene } from './score.js?build=portfolio-demo-2chap-121';
-import { bossRead } from './morcant.js?build=portfolio-demo-2chap-121';
-import { floorName } from './arena.js?build=portfolio-demo-2chap-121';
+import { drawBindings } from './controller-map.js?build=portfolio-demo-mobile-122';
+import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-mobile-122';
+import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-mobile-122';
+import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-mobile-122';
+import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-mobile-122';
+import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-mobile-122';
+import * as art from './art.js?build=portfolio-demo-mobile-122';
+import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-mobile-122';
+import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-mobile-122';
+import { itemIcon } from './item-art.js?build=portfolio-demo-mobile-122';
+import { weaponFor } from './weapons.js?build=portfolio-demo-mobile-122';
+import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-mobile-122';
+import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-mobile-122';
+import { setScoreScene } from './music.js?build=portfolio-demo-mobile-122';
+import { scoreScene } from './score.js?build=portfolio-demo-mobile-122';
+import { bossRead } from './morcant.js?build=portfolio-demo-mobile-122';
+import { floorName } from './arena.js?build=portfolio-demo-mobile-122';
 import { saintRead } from './demo-absent.js';
-import { widowRead } from './coast-combat.js?build=portfolio-demo-2chap-121';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-2chap-121';
-import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-2chap-121';
-import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-2chap-121';
-import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-2chap-121';
+import { widowRead } from './coast-combat.js?build=portfolio-demo-mobile-122';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-mobile-122';
+import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-mobile-122';
+import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-mobile-122';
+import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-mobile-122';
 
 const { createView, drawHero, drawMap, mapPoints }=art;
 
 const $=id=>document.getElementById(id);
+const mobileFullscreen=createMobileFullscreen();
 const create=(name,cls,text)=>{
   const el=document.createElement(name);
   if(cls)el.className=cls;
@@ -286,7 +288,7 @@ async function connect(){
   const info=await getNetworkInfo();
   if(selected!==session)return;
   if(info.browserHost){
-    const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');
+    const engine=await import('./simulation.js?build=portfolio-demo-mobile-122');
     if(selected!==session)return;
     events=new BrowserHostTransport({
       session:selected,request:api,engine,unrealLoadout:metaProfile.unlockedAbilityCards??[],unrealRanks:metaProfile.ranks,waitForLevel:true,onLevelStart:room=>beginLevelLoad(chapterIndex(room)),
@@ -796,12 +798,12 @@ for(const mode of partyModes){
 selectPartyMode('solo');
 meName.addEventListener('input',()=>{meName.removeAttribute('aria-invalid');frontError.textContent='';});
 meName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();enter(partyMode,roomCode.value);}});
-async function startSolo(){
+async function startSolo(event){
  if(!runSlotLoaded||savedRun||runSlotBusy||pending||session||!soloSelecting||partyMode!=='solo'||!chapterOpen(selectedChapter)||!classUnlocked(classProgress,selectedClass)||!difficultyUnlocked(difficultyProgress,selectedChapter+1,chapterDifficulties[selectedChapter]))return;
- pending=true;updateSoloStart();frontError.textContent='';unlockSound();
+ pending=true;updateSoloStart();frontError.textContent='';unlockSound();mobileFullscreen.enter(event);
  try{const load=beginLevelLoad(selectedChapter);await load.painted;
  await metaQueue;await difficultyQueue;if(levelLoad!==load)return;
- metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
+ metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-mobile-122');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
  catch(error){resetSession();frontError.textContent='Could not start solo: '+error.message;}
  finally{pending=false;updateSoloStart();refreshMetaUI();}
 }
@@ -843,14 +845,14 @@ $('save-run-exit').onclick=async()=>{
  }catch(error){if(!committed){host.suspended=false;setText('run-save-status','Save failed: '+error.message);}else{host.close();frontError.textContent='Expedition saved. Return to Solo to resume.';}}
  finally{runSlotBusy=false;$('save-run-exit').disabled=false;$('leave-run').disabled=false;$('close-help').disabled=false;displaySavedRun();}
 };
-$('resume-expedition').onclick=async()=>{
+$('resume-expedition').onclick=async event=>{
  if(!savedRunHeader||!runSlotLoaded||runSlotBusy||session||partyMode!=='solo')return;
- runSlotBusy=true;pending=true;displaySavedRun();frontError.textContent='';
+ runSlotBusy=true;pending=true;displaySavedRun();frontError.textContent='';mobileFullscreen.enter(event);
  try{
   const {run,ownerId}=decodeRunSave(savedRun,{kind:runSlotKind});
   const load=beginLevelLoad(run.chapter-1);await load.painted;await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
   if(levelLoad!==load)throw new Error('Loading interrupted.');
-  const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');
+  const engine=await import('./simulation.js?build=portfolio-demo-mobile-122');
   session={id:ownerId,solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});
   events.suspended=true;events.resumeSolo(run);
   const host=events;host.sendSnapshots(performance.now(),true);
@@ -1231,8 +1233,7 @@ function interactionText(near){
   if(near.kind==='shard')return 'Collect '+near.amount+' Lightshard'+(near.amount===1?'':'s')+' · Party share';
   if(near.kind==='loot'&&near.eligible===false)return near.name+' — '+CLASSES[near.classId]?.name+' only';
   if(near.kind==='loot'){
-    const salvage=touchHUD.compact.matches?null:firstBind('salvageGround');
-    return 'Pick up '+near.name+' ('+RARITIES[near.rarity].name+')'+(salvage&&near.quickSalvage?' · '+controlLabel(salvage,true)+' Salvage':near.salvageReason===stepCloser?'':near.quickSalvage===false?' · Protected gear':'');
+    return 'Pick up '+near.name+' ('+(RARITIES[near.rarity]?.name??'Gear')+')';
   }
   if(near.kind==='revive')return 'Mash to revive '+safeDisplayName(near.name);
   if(near.kind==='ladder'||near.kind==='drop')return near.name;
@@ -1572,7 +1573,7 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
   touchHUD.update(me.down?null:packet.nearby);
   if(packet.nearby&&!me.down)setText('interact-text',interactionText(packet.nearby));
   show('interact',!!packet.nearby&&!me.down&&packet.nearby.kind!=='loot'&&!groundTooltip.focus);
-  $('interact').style.color=packet.nearby?.kind==='loot'?RARITIES[packet.nearby.rarity].color:'';
+  $('interact').style.color=packet.nearby?.kind==='loot'?(RARITIES[packet.nearby.rarity]?.color??'#e2c581'):'';
   const chargeButton=abilityNodes.charge;
   {}
   if(chargeButton){
@@ -1735,13 +1736,8 @@ function refreshPack(open=false,trade=false){
   inventory.hints(padMode,label('equipItem'),padMode?label('roll'):'Esc',label('switchShop'),shoulders,label('salvageItem'),padMode?label('interact'):'Enter');
 }
 const groundTooltip=createGroundLootTooltip($('ground-loot-preview'));
-function currentGroundFocus(me){return touchHUD.compact.matches?null:state.nearby?.kind==='revive'?null:groundLootFocus(state,me,view.project,mouse,device==='pad'||touchAim);}
+function currentGroundFocus(me){return state.nearby?.kind==='revive'?null:groundLootFocus(state,me,view.project,mouse,device==='pad'||touchAim||touchHUD.compact.matches);}
 function updateGroundTooltip(me){
- if(touchHUD.compact.matches){
-   if(groundTooltip.focus)groundTooltip.hide();
-   if(state.nearby?.kind==='loot'&&me&&!me.down&&!activePanel())show('interact',true);
-   return;
- }
  const focus=!state.loot?.length||!me||me.down||activePanel()||document.hidden?null:currentGroundFocus(me);
  if(!focus){if(groundTooltip.focus)groundTooltip.hide();show('interact',!!state?.nearby&&state.nearby.kind!=='loot'&&!!me&&!me.down&&!activePanel());return;}
  // The projected hero and the actual visible HUD take precedence over loot text.
@@ -1750,8 +1746,8 @@ function updateGroundTooltip(me){
    if(!n.getClientRects().length)continue;const r=n.getBoundingClientRect();
    if(r.width&&r.height)blocked.push({left:r.left-5,right:r.right+5,top:r.top-5,bottom:r.bottom+5});
  }
- const pickup=firstBind('interact'),salvage=bindings[device].salvageGround.filter(Boolean).map(t=>controlLabel(t,true)).join(' / ');
- groundTooltip.render(state,me,focus,view.project,{pickupKey:pickup?controlLabel(pickup,true):'Use',salvageKey:salvage,blocked,viewport:{width:innerWidth,height:innerHeight}});
+ const pickup=firstBind('interact'),labels=a=>touchHUD.compact.matches&&device!=='pad'?'Tap':bindings[device][a].filter(Boolean).map(t=>controlLabel(t,true)).join(' / ');
+ groundTooltip.render(state,me,focus,view.project,{pickupKey:touchHUD.compact.matches&&device!=='pad'?'Tap':pickup?controlLabel(pickup,true):'Use',equipKey:labels('equipGround'),salvageKey:labels('salvageGround'),blocked,viewport:{width:innerWidth,height:innerHeight}});
  show('interact',false);
 }
 
@@ -1876,6 +1872,7 @@ $('close-map').onclick=()=>toggleMinimap(false);
 $('bag-button').onclick=$('close-pack').onclick=()=>openPanel('pack');
 touchTap($('touch-interact'),'interact');
 touchTap($('touch-salvage'),'salvageGround');
+touchTap($('touch-equip'),'equipGround');
 $('cast-mode').value=castOnPress?'press':'release';
 $('cast-mode').onchange=()=>{
   castOnPress=$('cast-mode').value==='press';castModeExplicit=true;updateMoveHints();
@@ -1883,7 +1880,7 @@ $('cast-mode').onchange=()=>{
 };
 
 function saveBindings(){
-  write(localStorage,'halflight-demo-controls-v1',{...bindings,groundMouseVersion:1});
+  write(localStorage,'halflight-demo-controls-v1',{...bindings,groundMouseVersion:1,controlVersion:CONTROL_VERSION});
   updateControlHints();
 }
 let bindingsDrawn='';
@@ -2046,15 +2043,15 @@ function queue(key){
     queuedRevive.taps=Math.min(8,queuedRevive.taps+1);
     input(true);return;
   }
-  if((key==='interact'||key==='salvageGround')&&!presses.has(key)){
+  if((key==='interact'||key==='equipGround'||key==='salvageGround')&&!presses.has(key)){
     const me=state?.party.find(p=>p.id===state.me),focus=me&&!activePanel()?currentGroundFocus(me):null;
-    if(key==='salvageGround'){
+    if(key==='equipGround'||key==='salvageGround'){
       // Pin the highlighted item at press time, including controller and touch.
       // A stale request must never salvage the next item in a pile.
       const id=focus?.drop.id??(touchHUD.compact.matches&&state?.nearby?.kind==='loot'?state.nearby.id:null);
       if(!Number.isSafeInteger(id)||!inSalvageRange(me,focus?.drop??state.loot?.find(d=>d.id===id)))return;
       queuedLootTargets.set(key,id);
-    }else queuedLootTargets.set(key,focus?.explicit?focus.drop.id:null);
+    }else queuedLootTargets.set(key,focus?.drop.id??null);
   }
   presses.add(key);input(true);
 }
@@ -2149,7 +2146,7 @@ function input(force=false){
     }
   }).finally(()=>{inFlight=false;});
 }
-const immediateActions=new Set(['attack','roll','interact','salvageGround','flask','autoAttack']);
+const immediateActions=new Set(['attack','roll','interact','equipGround','salvageGround','flask','autoAttack']);
 const interfaceActions=new Set(['menu','gear','map']);
 const modifierKeys=new Set(['Alt','Control','Meta','Shift']);
 function actionFor(token){
@@ -2253,7 +2250,7 @@ document.addEventListener('keydown',e=>{
     if(inventory.confirming){
       e.preventDefault();
       if(!e.repeat){
-        if(e.key==='Enter')inventory.approve();
+        if(packBinding(token)==='salvageItem')inventory.approve();
         else if(e.key==='Escape')inventory.cancel();
       }
       return;
@@ -2386,8 +2383,11 @@ canvas.addEventListener('pointermove',e=>{if(canvasPointers.has(e.pointerId)){ca
 for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(attackHolds.delete('canvas:'+e.pointerId)){canvasPointers.delete(e.pointerId);syncTouchAim();input(true);}});
 const pad=$('touch-stick');
 function movePad(e){
-  const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.max(29,Math.hypot(dx,dy));
-  stick={x:dx/l,y:dy/l};pad.firstElementChild.style.transform='translate('+stick.x*24+'px,'+stick.y*24+'px)';
+  const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.hypot(dx,dy);
+  // A small radial dead zone ignores accidental near-center touch drift;
+  // travel scales with the visible joystick rather than a fixed pixel radius.
+  const travel=Math.max(27,r.width*.31),dead=travel*.13,strength=m>dead?Math.min(1,(m-dead)/(travel-dead)):0;
+  stick=m?{x:dx/m*strength,y:dy/m*strength}:{x:0,y:0};const knob=r.width*.26;pad.firstElementChild.style.transform='translate('+stick.x*knob+'px,'+stick.y*knob+'px)';
   syncTouchAim();
 }
 pad.onpointerdown=e=>{if(activePanel()||movePointer!==null)return;e.preventDefault();movePointer=e.pointerId;pad.setPointerCapture(e.pointerId);unlockSound();movePad(e);input(true);};
@@ -2652,7 +2652,7 @@ function pollGamepad(now){
     }
     if(inventory.confirming){
       if(pressed('roll')||pressed('menu'))inventory.cancel();
-      else if(pressed('interact')||pressed('salvageItem')||newTokens.has('button:3'))inventory.approve();
+      else if(pressed('salvageItem'))inventory.approve();
       return;
     }
     if(packShortcut(PACK_ACTIONS.find(pressed)))return;

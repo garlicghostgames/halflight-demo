@@ -1,5 +1,5 @@
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-2chap-121';
-import {DEFAULT_WEAPONS,LOOT_WEAPONS,WEAPONS,SET_WEAPON_FAMILIES} from './weapons.js?build=portfolio-demo-2chap-121';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-mobile-122';
+import {DEFAULT_WEAPONS,LOOT_WEAPONS,WEAPONS,SET_WEAPON_FAMILIES} from './weapons.js?build=portfolio-demo-mobile-122';
 
 export const ARMOR_SLOTS=Object.freeze(['helmet','chest','gloves','boots']);
 const stats=(power,guard,vital)=>Object.freeze({power,guard,vital});

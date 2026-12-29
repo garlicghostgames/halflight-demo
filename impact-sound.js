@@ -1,4 +1,4 @@
-import {REGION_VOICES} from './region-sound.js?build=portfolio-demo-2chap-121';
+import {REGION_VOICES} from './region-sound.js?build=portfolio-demo-mobile-122';
 
 // The weapon supplies the attack transient. The surface struck supplies the
 // resonance. Keep both short so a volley still has individually audible hits.

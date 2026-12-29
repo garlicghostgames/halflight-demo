@@ -1,10 +1,10 @@
-import {contactTime} from './contact.js?build=portfolio-demo-2chap-121';
-import {soundImpact} from './impact-sound.js?build=portfolio-demo-2chap-121';
-import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-2chap-121';
-import {playRestoration} from './restoration-sound.js?build=portfolio-demo-2chap-121';
-import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-2chap-121';
-import { audioSource } from './game-assets.js?build=portfolio-demo-2chap-121';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-2chap-121';
+import {contactTime} from './contact.js?build=portfolio-demo-mobile-122';
+import {soundImpact} from './impact-sound.js?build=portfolio-demo-mobile-122';
+import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-mobile-122';
+import {playRestoration} from './restoration-sound.js?build=portfolio-demo-mobile-122';
+import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-mobile-122';
+import { audioSource } from './game-assets.js?build=portfolio-demo-mobile-122';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-mobile-122';
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const volcanic={coalhound:119,salamander:288,firemoth:1290,slag:67,censor:463,pyre:208};
@@ -32,7 +32,7 @@ for(const [id,voice] of Object.entries(REGION_VOICES))monsters[id]=voice.hz;
 export function lootSource(drops,listener){
   let best=null;
   for(const d of drops){
-    const tier=d.item.rarity,dx=d.x-listener.x,dy=d.y-listener.y;
+    const tier=Math.max(0,Math.min(4,Number.isInteger(d.item.rarity)?d.item.rarity:0)),dx=d.x-listener.x,dy=d.y-listener.y;
     const distance=Math.hypot(dx,dy),reach=6+2*tier;
     if(distance>=reach)continue;
     const level=[.19,.32,.53,.79,1.15][tier]*(1-distance/reach)**.72;

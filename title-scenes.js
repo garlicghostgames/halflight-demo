@@ -1,6 +1,6 @@
 // Title scenes use the illustration's own coordinates. CSS handles the still
 // artwork and the copy, including reduced motion and chapters with no scene yet.
-import {menuWeather} from './menu-weather.js?build=portfolio-demo-2chap-121';
+import {menuWeather} from './menu-weather.js?build=portfolio-demo-mobile-122';
 const W=910,H=337,TAU=Math.PI*2;
 const cycle=x=>x-Math.floor(x);
 const noise=i=>cycle(Math.sin(15.17*i+3.74)*43837.291);

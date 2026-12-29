@@ -1,50 +1,50 @@
-import {enemyTierFor,enemyTierDefinition,enemyPursuitScale,enemyPatrolScale} from './enemy-tiers.js?build=portfolio-demo-2chap-121';
-import {enemyDensityState,canAdmitEnemy,rememberEnemyAdmission} from './enemy-density.js?build=portfolio-demo-2chap-121';
-import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-2chap-121';
-import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-2chap-121';
-import * as afflict from './afflictions.js?build=portfolio-demo-2chap-121';
-import {contactTime} from './contact.js?build=portfolio-demo-2chap-121';
+import {enemyTierFor,enemyTierDefinition,enemyPursuitScale,enemyPatrolScale} from './enemy-tiers.js?build=portfolio-demo-mobile-122';
+import {enemyDensityState,canAdmitEnemy,rememberEnemyAdmission} from './enemy-density.js?build=portfolio-demo-mobile-122';
+import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-mobile-122';
+import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-mobile-122';
+import * as afflict from './afflictions.js?build=portfolio-demo-mobile-122';
+import {contactTime} from './contact.js?build=portfolio-demo-mobile-122';
 import {ashKeyForged,selectKilns,nextKiln} from './demo-absent.js';
-import {selectLighthouses} from './coast-world.js?build=portfolio-demo-2chap-121';
+import {selectLighthouses} from './coast-world.js?build=portfolio-demo-mobile-122';
 import {prepareAsh,attackAsh} from './demo-absent.js';
-import {mountainTier} from './roaming.js?build=portfolio-demo-2chap-121';
-import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-2chap-121';
-import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-2chap-121';
-import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-2chap-121';
-import {projectilePassable} from './world.js?build=portfolio-demo-2chap-121';
-import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-2chap-121';
-import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-2chap-121';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-2chap-121';
-import {inSalvageRange,quickSalvageAssessment,stepCloser} from './gear-comparison.js?build=portfolio-demo-2chap-121';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-2chap-121';
-import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-2chap-121';
-import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-2chap-121';
-import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-2chap-121';
-import {prepareCoast,attackCoast} from './coast-combat.js?build=portfolio-demo-2chap-121';
-import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-2chap-121';
-import {cycleMultipliers} from './cycle.js?build=portfolio-demo-2chap-121';
-import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-2chap-121';
-import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay} from './chapter-clock.js?build=portfolio-demo-2chap-121';
-import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-2chap-121';
-import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-2chap-121';
-import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-2chap-121';
-import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-2chap-121';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-2chap-121';
-import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-2chap-121';
-import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-2chap-121';
-import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-2chap-121';
-import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-2chap-121';
-import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-2chap-121';
-import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-2chap-121';
+import {mountainTier} from './roaming.js?build=portfolio-demo-mobile-122';
+import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-mobile-122';
+import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-mobile-122';
+import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-mobile-122';
+import {projectilePassable} from './world.js?build=portfolio-demo-mobile-122';
+import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-mobile-122';
+import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-mobile-122';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-mobile-122';
+import {inSalvageRange,groundGearAssessment,stepCloser} from './gear-comparison.js?build=portfolio-demo-mobile-122';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-mobile-122';
+import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-mobile-122';
+import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-mobile-122';
+import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-mobile-122';
+import {prepareCoast,attackCoast} from './coast-combat.js?build=portfolio-demo-mobile-122';
+import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-mobile-122';
+import {cycleMultipliers} from './cycle.js?build=portfolio-demo-mobile-122';
+import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-mobile-122';
+import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay} from './chapter-clock.js?build=portfolio-demo-mobile-122';
+import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-mobile-122';
+import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-mobile-122';
+import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-mobile-122';
+import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-mobile-122';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-mobile-122';
+import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-mobile-122';
+import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-mobile-122';
+import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-mobile-122';
+import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-mobile-122';
+import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-mobile-122';
+import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-mobile-122';
 
 import {NEW_CLASSES} from './demo-absent.js';
-import {useSignature} from './weapon-signatures.js?build=portfolio-demo-2chap-121';
-import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-2chap-121';
-import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-2chap-121';
+import {useSignature} from './weapon-signatures.js?build=portfolio-demo-mobile-122';
+import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-mobile-122';
+import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-mobile-122';
 
-import {placeShrines} from './shrine-sites.js?build=portfolio-demo-2chap-121';
-import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-2chap-121';
-import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-2chap-121';
+import {placeShrines} from './shrine-sites.js?build=portfolio-demo-mobile-122';
+import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-mobile-122';
+import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-mobile-122';
 export {shrineOffer};
 
 const isCoast=zone=>zone==='coast'||zone==='salt';
@@ -164,7 +164,7 @@ function planPacks(run){
 const itemPrefixes=[['Scratched','Threadbare','Ashen'],['Trailwise','Ironroot','Wolfhide'],['Moonwoven','Hearthbound','Cinderforged'],['Dreadward','Starfallen','Thorncrowned'],['Daybreak’s','Sun-Eater’s','First Light’s']];
 const gearChance={enemy:.075,elite:.30,chest:.55,breakable:.10,clear:.30};
 export const ROUTINE_GEAR_LOCAL_CAP=8,ROUTINE_GEAR_LOCAL_RADIUS=28;
-const buttons=new Set(['skill','ultimate','roll','interact','salvageGround','flask','retry']);
+const buttons=new Set(['skill','ultimate','roll','interact','equipGround','salvageGround','flask','retry']);
 const allowedSlots=new Set(Object.keys(GEAR_SLOTS));
 const neutral=()=>({x:0,y:0,aimX:0,aimY:0,attack:false,charge:false,until:0});
 const coordinate=(value,fallback)=>typeof value==='number'&&Number.isFinite(value)?clamp(value,-400,400):fallback;
@@ -695,7 +695,7 @@ function takeGear(run,p,drop){
   if(!slot&&bagSlotsUsed(p.bag)>=BAG_LIMIT)return false;
   p.bag.push(drop.item);
   run.loot=run.loot.filter(item=>item.id!==drop.id);
-  if(!slot||!equip(run,p,drop.item.id,slot,true))say(run,'Picked up '+drop.item.name+' ('+RARITIES[drop.item.rarity].name+').',p.id);
+  if(!slot||!equip(run,p,drop.item.id,slot,true))say(run,'Picked up '+drop.item.name+' ('+(RARITIES[drop.item.rarity]?.name??'Starting gear')+').',p.id);
   return true;
 }
 function collectBossChest(run,activator){
@@ -805,7 +805,7 @@ export function submitInput(run,player,input) {
   if(Array.isArray(input.press)) for(const button of input.press.slice(0,8)) if(buttons.has(button)&&!player.presses.includes(button)){
     player.presses.push(button);
     if(button==='skill'||button==='ultimate')(player.castAims??={})[button]={aimX:player.input.aimX,aimY:player.input.aimY};
-    if(button==='interact'||button==='salvageGround')(player.lootTargets??={})[button]=Object.hasOwn(input,'lootTargetId')?(Number.isSafeInteger(input.lootTargetId)?input.lootTargetId:-1):null;
+    if(button==='interact'||button==='equipGround'||button==='salvageGround')(player.lootTargets??={})[button]=Object.hasOwn(input,'lootTargetId')?(Number.isSafeInteger(input.lootTargetId)?input.lootTargetId:-1):null;
     if(player.classId==='keeper'&&(button==='skill'||button==='ultimate')){
       (player.healingAims??={})[button]={x:coordinate(input.healAimX,player.input.aimX),y:coordinate(input.healAimY,player.input.aimY)};
     }
@@ -2744,22 +2744,42 @@ export function interactable(run,p,lootTargetId=null){
   const nearby=candidates.filter(c=>distance(p,c)<(c.kind==='portal'?2.55:c.kind==='offering'?2.5:c.kind==='loot'?1.72:1.95));
   return nearest(p,nearby.filter(c=>!c.item||canLoot(p,c.item)))??nearest(p,nearby);
 }
-// The exact eligible pickup shown in the normal ground prompt is the only
-// target. Never equip or insert it into a full backpack to salvage it.
+// Both explicit ground actions are pinned to an exact eligible drop.
 function assessGroundGear(run,p,drop){
-  if(!inSalvageRange(p,drop))return {allowed:false,reason:stepCloser};
-  const u=upgradeStats(p,run.time);return quickSalvageAssessment(drop.item,p.equipment,{classId:p.classId,beast:p.beast,totalPower:stats(p,run.time).power,modifiers:{damageMultiplier:u.damage,attackSpeed:u.attackSpeed,rage:p.statuses.rage>run.time}});}
+ if(!inSalvageRange(p,drop))return {allowed:false,reason:stepCloser};
+ return groundGearAssessment(drop.item,p.equipment,p.classId);
+}
+function eligibleGroundAction(run,p,lootTargetId){
+ if(!p?.connected||p.down||p.traverse||p.input?.menuOpen||run.wipe||run.completed||run.campfireVote||cardShield(run,p)||!Number.isSafeInteger(lootTargetId))return null;
+ const drop=run.loot.find(d=>d.id===lootTargetId&&d.zone===p.zone&&visibleLoot(d,run,p));
+ if(!inSalvageRange(p,drop))return null;
+ const assessment=assessGroundGear(run,p,drop);
+ return assessment.allowed?{drop,...assessment}:null;
+}
 export function salvageGround(run,p,lootTargetId=null){
-  if(!p?.connected||p.down||cardShield(run,p))return false;
-  const target=interactable(run,p,lootTargetId);
-  if(target?.kind!=='loot'||!target.item||!allowedSlots.has(target.item.slot)||target.item.potion)return false;
-  const drop=run.loot.find(d=>d.id===target.id&&d.zone===p.zone&&visibleLoot(d,run,p)&&distance(p,d)<1.72);
-  if(!inSalvageRange(p,drop))return false;
-  const assessment=assessGroundGear(run,p,drop);
-  if(!assessment.allowed){say(run,'Protected gear: '+assessment.reason+'. Pick it up to inspect or salvage manually.',p.id);return false;}
-  run.loot=run.loot.filter(d=>d!==drop);
-  animatePlayer(run,p,'interact');
-  return awardSalvagedGear(run,p,drop.item);
+ const target=eligibleGroundAction(run,p,lootTargetId);
+ if(!target)return false;
+ run.loot=run.loot.filter(d=>d!==target.drop);
+ animatePlayer(run,p,'interact');
+ return awardSalvagedGear(run,p,target.drop.item);
+}
+export function equipGround(run,p,lootTargetId=null){
+ const target=eligibleGroundAction(run,p,lootTargetId);
+ if(!target)return false;
+ const {drop,slot,previous}=target,item=drop.item;
+ // Equip immediately, preserving the previous item with its original ID.
+ // At full bag capacity the old gear replaces this ground drop, reserved
+ // to its owner, rather than disappearing or exceeding pack capacity.
+ run.loot=run.loot.filter(d=>d!==drop);
+ let returned='';
+ if(previous){
+  if(bagSlotsUsed(p.bag)<BAG_LIMIT){p.bag.push(previous);returned=' Returned '+previous.name+' to backpack.';}
+  else{run.loot.push({id:previous.id,item:previous,zone:drop.zone,x:drop.x,y:drop.y,owner:p.id});returned=' Backpack full: '+previous.name+' is on the ground for you.';}
+ }
+ if(slot==='weapon')p.chargeStartedAt=null;
+ p.equipment[slot]=item;syncHealth(p,!!previous);
+ animatePlayer(run,p,'interact');say(run,'Equipped '+item.name+'.'+returned,p.id);
+ return true;
 }
 // The browser can submit only the ID and the exact quote it displayed.
 export function acceptShrine(run,p,id,key){
@@ -3065,7 +3085,7 @@ export function tick(run,dt) {
       stepRoll(run,p,dt);
     }else{
       const weapon=weaponFor(p),role=CLASSES[p.classId];
-      const otherAction=presses.includes('skill')||presses.includes('ultimate')||presses.includes('interact')||presses.includes('salvageGround');
+      const otherAction=presses.includes('skill')||presses.includes('ultimate')||presses.includes('interact')||presses.includes('equipGround')||presses.includes('salvageGround');
       const explicitAttack=p.attackUntil>=run.time&&p.attackUntil>0;
       // A fresh attack or skill interrupts charge even if the charge button stays held.
       // Only the interrupted charge requires its own release before charging again.
@@ -3102,9 +3122,10 @@ export function tick(run,dt) {
       if(presses.includes('skill'))useSkill(run,p,false);
       if(presses.includes('ultimate'))useSkill(run,p,true);
     }
-    const salvagedGround=presses.includes('salvageGround')&&salvageGround(run,p,p.lootTargets?.salvageGround);
-    if(!salvagedGround&&presses.includes('interact'))interact(run,p,revival,p.lootTargets?.interact);
-    if(p.lootTargets){delete p.lootTargets.salvageGround;delete p.lootTargets.interact;}
+    const equippedGround=presses.includes('equipGround')&&equipGround(run,p,p.lootTargets?.equipGround);
+    const salvagedGround=!equippedGround&&presses.includes('salvageGround')&&salvageGround(run,p,p.lootTargets?.salvageGround);
+    if(!equippedGround&&!salvagedGround&&presses.includes('interact'))interact(run,p,revival,p.lootTargets?.interact);
+    if(p.lootTargets){delete p.lootTargets.equipGround;delete p.lootTargets.salvageGround;delete p.lootTargets.interact;}
     if(run.campfireVote)return; // Freeze immediately upon opening the popup.
     if(presses.includes('flask')&&p.flasks>0&&p.hp<p.maxHp){
       p.flasks--;
