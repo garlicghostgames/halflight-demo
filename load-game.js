@@ -57,7 +57,7 @@ async function start(){
   finished=loaded.size+1;
   await batch(startupSounds,loadAudio,'Loading music and sounds…');
   report('Gathering the heroes…');
-  await import('./client.js?build=portfolio-demo-1');
+  await import('./client.js?build=portfolio-demo-ui2');
   await frame();await frame();
   report('Ready',1);
   await frame();

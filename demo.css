@@ -17,3 +17,274 @@
 #front #front-play .campaign-levels .campaign-art{min-height:100px!important}
 #front #front-play .campaign-levels .campaign-copy{padding:7px!important}
 }
+
+/* Portfolio-demo UI repair: retain the original visual theme, but remove
+   shared full-roster assumptions and keep primary actions in reach. */
+#front #front-play #class-progression-status:empty,#front #front-play #front-error:empty{display:none!important}
+#front #front-play #start-panel .party-tabs{display:none!important}
+#front #front-play #start-panel{min-height:0!important;align-self:start!important}
+#front #front-play #start-panel .panel-heading{margin-bottom:6px!important}
+#front #front-play #solo-options{display:grid;gap:7px}
+#front #front-play #solo-options .lobby-hint{margin:0}
+#front #front-play #solo-continue,#front #front-play #solo-start{min-height:44px;white-space:normal}
+#front #front-play .campaign-card .campaign-copy .campaign-available,
+#front #front-play .campaign-card .campaign-copy .campaign-number{position:static!important;align-self:flex-start!important;margin:0!important;transform:none!important}
+#front #front-play .campaign-card .campaign-copy{min-width:0;overflow:hidden}
+#front #front-play .campaign-card .campaign-copy strong{overflow-wrap:normal}
+#front #front-play .campaign-selector .campaign-card{overflow:hidden}
+#front #front-play[data-chapters=solo] .campaign-selector{flex:0 1 auto!important;min-height:0!important;overflow:visible!important}
+#front #front-play[data-chapters=solo] .campaign-levels{height:auto!important}
+#front #front-play[data-chapters=solo] .campaign-card{min-height:0!important;height:clamp(125px,20vh,205px)!important;max-height:205px}
+#front #front-play[data-chapters=solo] .campaign-art{min-height:0!important;height:100%!important}
+#front #front-play[data-chapters=solo] .hero{min-height:0!important;height:clamp(100px,15vh,155px)!important;overflow:hidden}
+#front #front-play[data-chapters=solo] .hero-copy{max-width:70%}
+#front #front-play[data-chapters=solo] .difficulty-section{margin-top:8px!important;padding-top:8px!important}
+#front #front-play[data-chapters=solo] #chapter-actions{margin-top:8px!important}
+#front #front-play[data-chapters=solo] #chapter-next{min-height:44px}
+#front #front-play[data-selection=true] .roster .class-picks{
+ contain:none!important;height:auto!important;min-height:88px!important;max-height:none!important;overflow:visible!important;align-content:start
+}
+#front #front-play[data-selection=true] .class-card{min-width:0;min-height:82px!important;overflow:hidden}
+#front #front-play[data-selection=true] .class-card canvas{object-fit:contain;width:min(100%,100px);height:auto;max-height:80px}
+#front #front-play[data-selection=true] #solo-selection-panel{align-self:start!important}
+#front #front-play[data-selection=true] #solo-selection-panel .lobby-hint{margin:3px 0!important}
+#front #front-play[data-selection=true] #class-details{min-width:0;max-width:100%}
+#front #front-play[data-selection=true] #class-details .class-preview-heading{gap:6px;flex-wrap:wrap}
+#front #front-play[data-selection=true] #class-details .class-preview-ability{min-width:0;overflow:hidden}
+@media(min-width:1000px) and (pointer:fine){
+ #front #front-play[data-selection=true] .roster{
+  grid-template-columns:minmax(210px,.52fr) minmax(0,1.48fr)!important;
+  grid-template-rows:auto minmax(0,1fr)!important;
+  align-items:start;align-content:start;overflow:hidden
+ }
+ #front #front-play[data-selection=true] .roster>.panel-heading{grid-column:1;grid-row:1}
+ #front #front-play[data-selection=true] .roster .class-picks{
+  grid-column:1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:minmax(88px,clamp(88px,15vh,146px))!important;max-height:100%!important;
+  overflow-y:auto!important;overflow-x:hidden!important;padding:1px 3px 4px;scrollbar-gutter:stable
+ }
+ #front #front-play[data-selection=true] .class-card:last-child{grid-column:1/-1;max-width:150px;justify-self:center;width:100%}
+ #front #front-play[data-selection=true] #class-details{grid-column:2!important;grid-row:1/3!important;height:100%;overflow-y:auto!important;contain:size}
+ #front #front-play[data-selection=true] #class-details .class-preview-abilities{grid-template-rows:repeat(4,minmax(100px,1fr))!important}
+ #front #front-play[data-chapters=solo]{max-width:1100px!important;align-content:start!important;grid-template-rows:auto auto!important}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-copy{padding:18px!important}
+ #front #front-play[data-chapters=solo] .campaign-card .campaign-copy strong{font-size:clamp(20px,2vw,30px)!important}
+}
+/* The compact touch menu retains full descriptions in the tap-to-view modal.
+   One chapter need not occupy another large card before starting a game. */
+@media(max-width:720px),(pointer:coarse) and (max-width:1100px){
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .campaign-heading,
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .campaign-levels{display:none!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .campaign-selector{height:auto!important;min-height:0!important;margin:0!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .difficulty-section{margin:0!important;padding:6px 0!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .hero{min-height:132px!important;height:auto!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) #start-panel{padding:10px!important;margin:0!important}
+ #front #front-play[data-selection=false] .roster .class-picks{grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:minmax(73px,auto)!important;height:auto!important;min-height:0!important}
+ #front #front-play[data-selection=false] .roster .class-card:last-child{grid-column:auto!important;max-width:none}
+ #front #front-play[data-selection=true] .entry-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;
+  grid-template-areas:"title" "heroes" "start" "details";gap:7px;min-height:0!important
+ }
+ #front #front-play[data-selection=true] .entry-layout .roster{display:contents!important}
+ #front #front-play[data-selection=true] .roster>.panel-heading{grid-area:title!important;padding:9px 11px;background:#121d20e8;border:1px solid #5a5542;margin:0}
+ #front #front-play[data-selection=true] .roster .class-picks{grid-area:heroes!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-rows:76px!important;gap:4px;padding:5px;background:#121e22e6;border:1px solid #5a5542}
+ #front #front-play[data-selection=true] .class-card{min-height:72px!important;gap:3px;padding:3px 1px}
+ #front #front-play[data-selection=true] .class-card canvas{width:48px;max-height:46px}
+ #front #front-play[data-selection=true] .class-card span{font-size:10px!important;white-space:normal}
+ #front #front-play[data-selection=true] #solo-selection-panel{grid-area:start!important;width:100%;margin:0!important;padding:9px 11px!important}
+ #front #front-play[data-selection=true] #class-details{grid-area:details!important;contain:none!important;overflow:visible!important;height:auto!important;margin:0!important;padding:9px 11px!important;background:#121e22e6;border:1px solid #5a5542}
+ #front #front-play[data-selection=true] #class-details .class-preview-ability p{font-size:12px;line-height:1.3}
+ #front #front-play[data-chapters=solo] .hero{display:none!important}
+ #front #front-play[data-chapters=solo] .campaign-card{height:108px!important;min-height:108px!important;max-height:108px!important}
+ #front #front-play[data-chapters=solo] .campaign-art{height:100%!important;min-height:0!important}
+ #front #front-play[data-chapters=solo] .campaign-copy{padding:7px!important}
+ #front #front-play[data-chapters=solo] .campaign-heading h2{font-size:22px!important}
+ #front #front-play[data-chapters=solo] #chapter-actions{gap:6px!important}
+}
+/* On a short landscape screen show the solo entry and all five characters
+   alongside the chapter details instead of below several redundant tiles. */
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #front #front-play[data-selection=false]:not([data-chapters=solo]):not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:6px!important;align-items:start}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .entry-layout{display:contents!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .hero{grid-column:1;grid-row:1;min-height:108px!important;height:108px!important;margin:0!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) #start-panel{grid-column:2;grid-row:1;min-height:108px!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .campaign-selector{grid-column:1;grid-row:2}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .roster{grid-column:2;grid-row:2;min-height:0!important;height:auto!important;padding:6px!important;margin:0!important}
+ #front #front-play[data-selection=false]:not([data-chapters=solo]) .roster .panel-heading{margin-bottom:3px}
+ #front #front-play[data-selection=false] .roster .class-picks{grid-auto-rows:64px!important;gap:3px}
+ #front #front-play[data-selection=false] .roster .class-card{min-height:62px!important;padding:2px}
+ #front #front-play[data-selection=false] .roster .class-card canvas{max-height:38px}
+ #front #front-play .hero .hero-copy{padding:7px 9px!important}
+ #front #front-play .hero .hero-copy h2{font-size:22px!important;line-height:1.05}
+ #front #front-play .hero .hero-text{font-size:11px!important;line-height:1.2}
+ #front #front-play .hero .demo-badge{font-size:9px;margin:3px 0}
+ #front #front-play #start-panel .lobby-hint{font-size:11px}
+ #front #front-play .difficulty-summary{font-size:11px}
+ #front #front-play[data-chapters=solo] .campaign-card{height:82px!important;min-height:82px!important;max-height:82px!important}
+ #front #front-play[data-chapters=solo] .campaign-selector{padding:7px 9px!important}
+ #front #front-play[data-chapters=solo] .campaign-heading{margin:0!important}
+ #front #front-play[data-chapters=solo] .campaign-heading h2{font-size:18px!important}
+ #front #front-play[data-chapters=solo] .difficulty-section{margin-top:5px!important;padding-top:5px!important}
+ #front #front-play[data-chapters=solo] .difficulty-section .difficulty-pick{min-height:42px!important;padding:4px!important}
+ #front #front-play[data-chapters=solo] #chapter-actions{margin-top:4px!important}
+ #front #front-play[data-selection=true] .entry-layout{
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;
+  grid-template-areas:"title start" "heroes start" "details details";grid-template-rows:auto auto auto!important;
+ }
+ #front #front-play[data-selection=true] .selection-heading{padding:5px 10px!important;margin:0!important}
+ #front #front-play[data-selection=true] .selection-heading h1{font-size:20px!important}
+ #front #front-play[data-selection=true] .selection-heading .eyebrow{display:none}
+ #front #front-play[data-selection=true] #class-details .class-preview-abilities{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #front #front-play[data-selection=true] #class-details .class-preview-heading{margin-bottom:5px}
+ #front #front-play[data-selection=true] .class-card{min-height:65px!important}
+ #front #front-play[data-selection=true] .roster .class-picks{grid-auto-rows:68px!important}
+ #front :is(#cards-panel,#meta-panel){padding:6px!important;margin-top:3px!important}
+ #front :is(#cards-panel,#meta-panel) .meta-head h2{font-size:18px!important}
+ #front :is(#cards-panel,#meta-panel) .meta-explain{font-size:11px!important;line-height:1.16!important;margin:3px 0 4px!important}
+ #front .card-library-section{margin:4px 0 8px!important}
+ #front .card-library-heading h3{font-size:15px!important}
+ #front .card-library-explain{margin:1px 0 4px!important;font-size:10px!important;line-height:1.1!important}
+ #front .card-library-tile{height:82px!important;grid-template-rows:32px minmax(22px,1fr) 13px!important;padding:3px!important}
+ #front .card-library-tile .card-library-art{width:31px!important;height:31px!important}
+ #front .card-library-tile .card-library-name{font-size:11px!important;line-height:1.1!important}
+ #front .card-library-tile .mobile-catalog-summary{font-size:10px!important}
+ #front .meta-grid-uniform .meta-tile{height:90px!important;grid-template-rows:32px minmax(20px,1fr) 13px 12px!important;padding:3px!important}
+ #front .meta-grid-uniform .meta-glyph{width:30px!important;height:30px!important}
+ #front .meta-grid-uniform .meta-name{font-size:11px!important}
+}
+#pack #item-error{min-height:1.15em;margin:4px 0;line-height:1.2;overflow-wrap:anywhere}
+#pack #item-error:empty{visibility:hidden}
+#pack .inspection{overflow-anchor:none;scrollbar-gutter:stable}
+#pack .demo-pack-nav{display:none}
+@media(pointer:coarse),(max-width:720px){
+ #pack header{padding:8px 11px!important;gap:4px!important}
+ #pack .demo-pack-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;grid-column:1/-1;flex-basis:100%;margin-top:3px}
+ #pack .demo-pack-nav button{min-width:0;min-height:36px;font-size:11px;line-height:1.1;padding:4px 3px;touch-action:manipulation;color:#e9d9b8;background:#1a293b;border:1px solid #70634e}
+ #pack .demo-pack-nav button:focus-visible{outline:2px solid #f2d294;outline-offset:-2px}
+ #pack :is(.worn,.carried,#item-detail,#pack-total-stats){scroll-margin-top:115px}
+ #pack .inspection{scrollbar-gutter:auto}
+ #pack #bag-items .pack-item{min-height:44px}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #pack .pack-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto auto;align-items:start;gap:6px}
+ #pack .pack-layout .worn{grid-column:1;grid-row:1;border-right:0!important}
+ #pack .pack-layout .carried{grid-column:1;grid-row:2}
+ #pack .pack-layout .inspection{grid-column:2;grid-row:1/3;min-width:0}
+ #pack #gear-slots{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack #bag-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack :is(.worn,.carried,.inspection){padding:7px!important}
+ #pack .demo-pack-nav{max-width:400px;margin-inline:auto}
+}
+/* Offers show only the selected next rank, not the catalog's rank 1-10
+   comparison. A compact stat strip leaves room for all offer choices. */
+.upgrade-rank-change{display:grid;gap:3px;width:100%;text-align:center}
+.upgrade-rank-change .rank-label{font:650 10px/1.2 system-ui;letter-spacing:.08em;text-transform:uppercase;color:#e4c989}
+.upgrade-rank-change .rank-row{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+.upgrade-rank-change .rank-old{font-size:12px;color:#aeb5c1}
+.upgrade-rank-change .rank-new{font:750 17px/1.15 system-ui;color:#f5dfa5}
+.upgrade-rank-change .rank-stat{font:600 11px/1.22 system-ui;color:#e3e2d9}
+.upgrade-rank-change .rank-arrow{font-size:12px;color:#e5bc7a}
+#upgrade-panel .upgrade-choices .upgrade-card{min-width:0}
+#upgrade-panel #upgrade-error{min-height:1.15em;margin:3px 0;overflow-wrap:anywhere}
+#upgrade-panel #upgrade-error:empty{visibility:hidden}
+@media(pointer:coarse) and (max-width:600px),(max-width:600px){
+ #upgrade-panel .upgrade-dialog{padding:8px!important}
+ #upgrade-panel .upgrade-kicker{font-size:10px!important}
+ #upgrade-panel h2{font-size:20px!important;margin:2px 0!important}
+ #upgrade-panel #upgrade-instructions{font-size:12px!important;margin:3px 0 5px!important}
+ #upgrade-panel .upgrade-choices{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;margin:5px 0 8px!important}
+ #upgrade-panel .upgrade-card{
+  display:grid!important;grid-template-columns:46px minmax(0,1fr) minmax(72px,.65fr)!important;
+  grid-template-rows:auto auto minmax(22px,auto) auto!important;
+  grid-template-areas:"art type value" "art title value" "art desc value" "pips pips next";
+  min-height:94px!important;height:auto!important;width:100%!important;max-width:none!important;
+  padding:7px 6px!important;gap:3px 5px!important;text-align:left;--rim:15px
+ }
+ #upgrade-panel .upgrade-art{grid-area:art!important;width:44px!important;height:44px!important;align-self:center;margin:0!important}
+ #upgrade-panel .upgrade-type{grid-area:type!important;font-size:9px!important;line-height:1.1;padding:1px 2px!important;white-space:normal;align-self:end}
+ #upgrade-panel .upgrade-title{grid-area:title!important;font-size:15px!important;line-height:1.12;margin:0!important}
+ #upgrade-panel .upgrade-description{grid-area:desc!important;font-size:11px!important;line-height:1.2;text-align:left;margin:0!important;min-height:0!important}
+ #upgrade-panel .upgrade-value{grid-area:value!important;margin:0!important;padding:2px!important;align-self:center;min-height:0!important;border:0!important}
+ #upgrade-panel .upgrade-pips{grid-area:pips!important;justify-self:start;margin:1px 0!important;align-self:center;gap:3px}
+ #upgrade-panel .upgrade-pips i{width:7px!important;height:7px!important}
+ #upgrade-panel .upgrade-next{grid-area:next!important;font-size:9px!important;align-self:center;text-align:right;margin:0!important;line-height:1.1}
+ #upgrade-panel .rank-label{font-size:9px!important}
+ #upgrade-panel .rank-new{font-size:14px!important}
+ #upgrade-panel .rank-old,#upgrade-panel .rank-stat{font-size:10px!important}
+ #upgrade-panel .upgrade-build-label{margin:4px 0!important}
+ #upgrade-panel .upgrade-build-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+ #upgrade-panel .upgrade-build-slot{min-height:42px!important;padding:3px!important}
+ #upgrade-panel .mini-upgrade-rank{font-size:9px!important}
+ #upgrade-panel .upgrade-footer{position:sticky;bottom:-8px;z-index:3;background:#101927;padding:5px 0;margin:3px 0 0!important}
+ #upgrade-panel .upgrade-footer button{min-height:42px!important;font-size:12px!important}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #upgrade-panel .upgrade-dialog{padding:6px 9px!important}
+ #upgrade-panel h2{font-size:20px!important;margin:0!important}
+ #upgrade-panel .upgrade-kicker{font-size:10px!important}
+ #upgrade-panel #upgrade-instructions{font-size:11px!important;margin:2px 0}
+ #upgrade-panel .upgrade-choices{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:5px 0!important;gap:5px!important}
+ #upgrade-panel .upgrade-card{min-height:150px!important;max-height:none!important;padding:6px!important;gap:3px!important;--rim:18px}
+ #upgrade-panel .upgrade-art{width:40px!important;height:40px!important;margin:0!important}
+ #upgrade-panel .upgrade-title{font-size:14px!important;line-height:1.12!important}
+ #upgrade-panel .upgrade-description{font-size:10px!important;line-height:1.17!important;margin:0!important;min-height:0!important}
+ #upgrade-panel .upgrade-value{min-height:0!important;padding:2px!important;margin:0!important}
+ #upgrade-panel .rank-label,#upgrade-panel .rank-stat{font-size:9px!important}
+ #upgrade-panel .rank-new{font-size:14px!important}
+ #upgrade-panel .upgrade-pips{margin:2px 0!important}
+ #upgrade-panel .upgrade-next{font-size:10px!important;margin:0!important}
+ #upgrade-panel .upgrade-footer{position:sticky;bottom:-6px;z-index:3;background:#101927;padding:3px 0;margin:2px 0!important}
+ #upgrade-panel .upgrade-footer button{min-height:38px!important;font-size:12px!important}
+ #upgrade-panel .upgrade-build{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important}
+ #upgrade-panel .upgrade-build-slot{min-height:36px!important;padding:2px!important}
+}
+
+#front #front-play[hidden],#front #front-play [hidden],#pack[hidden],#upgrade-panel[hidden]{display:none!important}
+
+/* Final rendered audit adjustments. The single chapter is always available;
+   remove its redundant overlay so it cannot cover the temple subtitle. */
+#front #front-play .campaign-card .campaign-available{display:none!important}
+#front #front-play[data-chapters=solo] .hero-text{display:none!important}
+#front #front-play[data-chapters=solo] .hero-copy{padding:9px 14px!important}
+#front #front-play #front-error{display:block!important;min-height:1.2em;max-height:2.6em;overflow-y:auto;margin:2px 0!important;line-height:1.2}
+#front #front-play #front-error:empty{visibility:hidden}
+#pack #item-error,#upgrade-panel #upgrade-error{height:2.4em;min-height:2.4em;max-height:2.4em;overflow-y:auto}
+#pack #item-error:empty,#upgrade-panel #upgrade-error:empty{visibility:hidden}
+#front :is(.class-card,.campaign-card,.card-library-tile,.meta-tile):focus-visible,#play :is(button,.upgrade-card,.pack-item,.worn-item):focus-visible{outline:2px solid #f0d18d;outline-offset:-2px}
+#front :is(.class-card,.campaign-card,.card-library-tile,.meta-tile):is(:hover,:focus-visible),
+#upgrade-panel[data-revealing=false] .upgrade-card:is(:hover,:focus-visible){transform:none!important}
+@media(pointer:coarse),(max-width:720px){
+ #pack .demo-pack-nav{position:relative;flex:0 0 100%;width:100%;max-width:none;margin:3px 0 0!important;order:99}
+ #pack .demo-pack-nav button{min-height:36px!important}
+ #pack :is(#gear-slots,#bag-items,#item-detail,#pack-total-stats){scroll-margin-top:125px}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #pack .pack-layout>.worn,#pack .pack-layout>.carried{display:block!important}
+ #pack .pack-layout>.worn{grid-column:1!important;grid-row:1!important;order:0!important}
+ #pack .pack-layout>.carried{grid-column:1!important;grid-row:2!important;order:0!important}
+ #pack .pack-layout>.inspection{grid-column:2!important;grid-row:1/3!important;order:0!important;padding:8px!important;border-top:none!important;border-left:1px solid #565366!important}
+ #pack .pack-layout #gear-slots{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack .pack-layout #bag-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack .pack-layout #ability-summary{max-height:130px;overflow-y:auto}
+ #pack .pack-layout .bag-heading{margin-bottom:5px}
+ #pack .demo-pack-nav{max-width:none!important}
+ #front #front-play[data-chapters=solo] #chapter-actions{margin-bottom:0!important}
+ #upgrade-panel .upgrade-dialog{scroll-padding-bottom:52px}
+ #upgrade-panel .upgrade-build-slot{min-height:32px!important}
+}
+@media(max-width:600px){
+ #upgrade-panel .upgrade-card[data-scene]::before{width:100%;height:100%;aspect-ratio:auto;inset:0;opacity:.82;background:linear-gradient(90deg,#08111c52,#080f19d9 24%,#080f19ec 73%,#08111cbf),var(--card-scenes) var(--scene-pos) / 200% 300% no-repeat}
+ #upgrade-panel .upgrade-next{white-space:nowrap!important;justify-content:flex-end!important;letter-spacing:.07em!important}
+ #upgrade-panel .upgrade-next::before,#upgrade-panel .upgrade-next::after{display:none}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:550px),(min-width:650px) and (max-width:940px) and (max-height:520px){
+ #upgrade-panel .upgrade-card[data-scene]::before{height:100%;aspect-ratio:auto;background:linear-gradient(180deg,#07111d26,#080f19aa 36%,#0b1422 84%),var(--card-scenes) var(--scene-pos) / 200% 300% no-repeat}
+}
+
+#front #front-play #front-error:empty{display:block!important;visibility:hidden}
+
+@media(pointer:coarse) and (max-height:550px){#front .card-library-tile[data-scene]::before{opacity:.68}}
+
+/* Explicitly reserve these status lines even when empty. */
+#pack #item-error:empty,#upgrade-panel #upgrade-error:empty{display:block!important;visibility:hidden}
+#pack #item-error,#upgrade-panel #upgrade-error{flex:0 0 2.4em!important;margin:3px 0!important}

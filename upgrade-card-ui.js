@@ -56,9 +56,25 @@ function levelComparison(id){
  }
  return range;
 }
+// In an actual run show what the offered rank grants, not the entire
+// catalog's level 1–10 comparison. The library still shows full progression.
+function offerComparison(id,rank){
+ const current=rank>1?cardStatLines(id,rank-1):[],next=cardStatLines(id,rank);
+ const group=el('span','upgrade-rank-change');
+ group.setAttribute('role','group');
+ group.setAttribute('aria-label',(rank>1?'Rank '+(rank-1)+' to rank '+rank:'Rank '+rank)+' — '+next.map((a,i)=>(current[i]?current[i].value+' to ':'')+a.value+' '+a.label).join(', '));
+ group.append(el('span','rank-label',rank>1?'Rank '+(rank-1)+' → '+rank:'Rank '+rank));
+ for(const [i,a] of next.entries()){
+  const row=el('span','rank-row');
+  if(current[i])row.append(el('span','rank-old',current[i].value),el('span','rank-arrow','→'));
+  row.append(el('strong','rank-new',a.value));
+  group.append(row,el('span','rank-stat',a.label));
+ }
+ return group;
+}
 export function renderUpgradeCard(choice,choose){
  const c=CARDS[choice.cardId];if(!c)return null;
- const rank=choice.rank,button=el('button','upgrade-card'),range=levelComparison(c.id);button.type='button';
+ const rank=choice.rank,button=el('button','upgrade-card'),range=offerComparison(c.id,rank);button.type='button';
  paintCard(button,c);
  const category=cardCategory(c),categoryLabel=category==='ability'?'ABILITY':'SUPPORT';
  button.dataset.exclusive=String(!!c.classId);button.dataset.ability=String(!!c.ability);button.dataset.category=category;button.setAttribute('aria-label',c.name+', '+categoryLabel+', rank '+rank+' of '+MAX_CARD_RANK+', '+cardText(c.id,rank)+'. '+c.description+' '+range.getAttribute('aria-label'));
@@ -67,12 +83,6 @@ export function renderUpgradeCard(choice,choose){
  const title=el('strong','upgrade-title',c.name),desc=el('span','upgrade-description',c.description);
  const stat=el('span','upgrade-value');
  stat.append(range);
- if(rank>1){
-  const step=c.ability?abilityRankIncreaseText(c.id,rank):cardText(c.id,rank-1)+' → '+cardText(c.id,rank);
-  const gain=el('span','rank-increase');
-  gain.append(el('span','card-level-heading','Upgrade to level '+rank),el('span','upgrade-step',step));
-  stat.append(gain);
- }
  const pips=el('span','upgrade-pips');for(let i=1;i<=MAX_CARD_RANK;i++){const pip=el('i');if(i<rank)pip.className='current';if(i===rank)pip.className='next';pips.append(pip)}
  const next=el('span','upgrade-next',rank===1?'SELECT CARD':'UPGRADE CARD');
  const back=el('span','upgrade-card-back');back.setAttribute('aria-hidden','true');

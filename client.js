@@ -52,7 +52,7 @@ import { bossRead } from './morcant.js?build=portfolio-demo-1';
 import { floorName } from './arena.js?build=portfolio-demo-1';
 import { saintRead } from './demo-absent.js';
 import { widowRead } from './demo-absent.js';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-1';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-ui2';
 import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-1';
 import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-1';
 import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-1';
@@ -990,7 +990,16 @@ const abilityConfig=[
   {key:'flask',icon:'♜',name:'Flask'},
 ];
 const abilityNodes={};
-let chargeThumb=null;
+let chargeThumb=null,chargePointer=null,movePointer=null;
+const canvasPointers=new Map(),castPointers=new Map(),castAims=new Map();
+function syncTouchAim(){const point=[...canvasPointers.values()].at(-1);if(point){mouse=point;touchAim=false;}else touchAim=true;}
+function touchTap(button,action){
+  let owner=null;
+  button.onpointerdown=e=>{if(e.pointerType!=='touch'||e.button!==0||owner!==null||activePanel()||button.disabled)return;e.preventDefault();owner=e.pointerId;button.setPointerCapture(owner);syncTouchAim();queue(action);};
+  const release=e=>{if(owner===e.pointerId)owner=null;};
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=release;
+  button.onclick=e=>{if(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)return;syncTouchAim();queue(action);};
+}
 const touchHUD=mobileHUD(toggleMinimap);
 matchMedia('(pointer: coarse)').addEventListener('change',event=>{
  if(castModeExplicit)return;
@@ -1043,11 +1052,12 @@ function makeHotbar(role,classId){
     if(a.key==='charge'){
       const hold=value=>{
         chargeHeld=value;
-        if(value){unlockSound();touchAim=true;}
+        if(value){unlockSound();syncTouchAim();}
         input(true);
       };
       button.onpointerdown=e=>{
-        if(e.button!==0||button.disabled)return;
+        if(e.button!==0||button.disabled||activePanel()||chargePointer!==null)return;
+        e.preventDefault();chargePointer=e.pointerId;
         chargeThumb=e.pointerType==='touch'?{id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0}:null;
         button.setPointerCapture(e.pointerId);hold(true);
       };
@@ -1056,6 +1066,7 @@ function makeHotbar(role,classId){
         chargeThumb.dx=e.clientX-chargeThumb.x;chargeThumb.dy=e.clientY-chargeThumb.y;
       };
       button.onpointerup=e=>{
+        if(chargePointer!==e.pointerId)return;chargePointer=null;
         if(chargeThumb?.id===e.pointerId){
           button.onpointermove(e);
           const me=state?.party?.find(p=>p.id===state.me);
@@ -1063,7 +1074,8 @@ function makeHotbar(role,classId){
         }
         chargeThumb=null;hold(false);
       };
-      button.onpointercancel=button.onlostpointercapture=()=>{
+      button.onpointercancel=button.onlostpointercapture=e=>{
+        if(chargePointer!==e.pointerId)return;chargePointer=null;
         if(!chargeHeld)return;
         cancelCharge=true;chargeThumb=null;hold(false);
       };
@@ -1072,7 +1084,7 @@ function makeHotbar(role,classId){
     }else if(a.key==='attack'){
       button.onpointerdown=e=>{
         if(e.button!==0||activePanel())return;
-        e.preventDefault();button.setPointerCapture(e.pointerId);touchAim=true;
+        e.preventDefault();button.setPointerCapture(e.pointerId);syncTouchAim();
         attackHolds.add('bar:'+e.pointerId);queue('attack');
       };
       const release=e=>{if(attackHolds.delete('bar:'+e.pointerId))input(true);};
@@ -1085,33 +1097,41 @@ function makeHotbar(role,classId){
       button.onkeyup=e=>{if(e.key==='Enter'||e.key===' '){attackHolds.delete('bar:key');input(true);}};
       button.onblur=()=>{if(attackHolds.delete('bar:key'))input(true);};
     }else if(secondaryActions.includes(a.key)){
-      const source='bar:'+a.key;
-      let thumb=null;
+      const keySource='bar:key:'+a.key;
       function aimDrag(e){
-        if(thumb?.id===e.pointerId){
-          if(!thumb.press)dragPoint={relative:true,dx:e.clientX-thumb.x,dy:e.clientY-thumb.y};
-          return;
+        const contact=castPointers.get(a.key);
+        if(contact?.id!==e.pointerId||contact.press)return;
+        if(contact.touch)contact.aim={relative:true,dx:e.clientX-contact.x,dy:e.clientY-contact.y};
+        else {
+          const b=button.getBoundingClientRect();
+          if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)contact.aim={x:e.clientX,y:e.clientY};
         }
-        if(!button.hasPointerCapture(e.pointerId)||castOnPress)return;
-        const b=button.getBoundingClientRect();
-        if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)
-          dragPoint={x:e.clientX,y:e.clientY};
+        dragPoint=contact.aim;
       }
       button.onpointerdown=e=>{
-        if(e.button!==0||activePanel())return;
+        if(e.button!==0||activePanel()||button.disabled||castPointers.has(a.key))return;
         e.preventDefault();button.setPointerCapture(e.pointerId);
-        touchAim=true;dragPoint=null;
-        thumb=e.pointerType==='touch'?{id:e.pointerId,x:e.clientX,y:e.clientY,press:castModeExplicit&&castOnPress}:null;
-        beginCast(a.key,source,thumb?thumb.press:castOnPress);
+        syncTouchAim();dragPoint=null;
+        const touch=e.pointerType==='touch',press=touch?castModeExplicit&&castOnPress:castOnPress;
+        const contact={id:e.pointerId,source:'bar:'+a.key+':'+e.pointerId,x:e.clientX,y:e.clientY,touch,press,aim:null};
+        castPointers.set(a.key,contact);beginCast(a.key,contact.source,press);
       };
       button.onpointermove=aimDrag;
-      button.onpointerup=e=>{aimDrag(e);endCast(source);thumb=null;dragPoint=null;};
-      button.onpointercancel=button.onlostpointercapture=()=>{casts.cancel(source);dragPoint=null;};
-      button.onkeydown=e=>{
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)beginCast(a.key,source);}
+      button.onpointerup=e=>{
+        const contact=castPointers.get(a.key);if(contact?.id!==e.pointerId)return;
+        aimDrag(e);dragPoint=contact.aim;endCast(contact.source);castPointers.delete(a.key);
+        dragPoint=castPointers.get(casts.preview)?.aim??null;
       };
-      button.onkeyup=e=>{if(e.key==='Enter'||e.key===' ')endCast(source);};
-    }else button.onclick=()=>{touchAim=true;queue(a.key);};
+      button.onpointercancel=button.onlostpointercapture=e=>{
+        const contact=castPointers.get(a.key);if(contact?.id!==e.pointerId)return;
+        casts.cancel(contact.source);castPointers.delete(a.key);dragPoint=castPointers.get(casts.preview)?.aim??null;
+      };
+      button.onkeydown=e=>{
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)beginCast(a.key,keySource);}
+      };
+      button.onkeyup=e=>{if(e.key==='Enter'||e.key===' ')endCast(keySource);};
+      button.onblur=()=>casts.cancel(keySource);
+    }else touchTap(button,a.key);
     return button;
   }));
   updateControlHints();
@@ -1792,8 +1812,8 @@ $('mini-button').onclick=event=>{
 };
 $('close-map').onclick=()=>toggleMinimap(false);
 $('bag-button').onclick=$('close-pack').onclick=()=>openPanel('pack');
-$('touch-interact').onclick=()=>{touchAim=true;queue('interact');};
-$('touch-salvage').onclick=()=>{touchAim=true;queue('salvageGround');};
+touchTap($('touch-interact'),'interact');
+touchTap($('touch-salvage'),'salvageGround');
 $('cast-mode').value=castOnPress?'press':'release';
 $('cast-mode').onchange=()=>{
   castOnPress=$('cast-mode').value==='press';castModeExplicit=true;updateMoveHints();
@@ -1946,7 +1966,7 @@ function activePanel(){
   return null;
 }
 function stopInput(hard=false){
-  casts.cancel();castPoint=null;dragPoint=null;chargeThumb=null;
+  casts.cancel();castPoint=null;dragPoint=null;chargeThumb=null;chargePointer=null;movePointer=null;canvasPointers.clear();castPointers.clear();castAims.clear();
   for(const token of keys)if(hard||!continuousActions.has(actionFor(token)))keys.delete(token);
   queuedRevive=null;presses.clear();queuedLootTargets.clear();attackHolds.clear();chargeHeld=false;cancelCharge=true;
   stick={x:0,y:0};$('touch-stick').firstElementChild.style.transform='';
@@ -1977,13 +1997,14 @@ function queue(key){
   presses.add(key);input(true);
 }
 function castTarget(me,action=null){
-  const relative=dragPoint?.relative?thumbAim(me,dragPoint.dx,dragPoint.dy):null;
+  const point=castPointers.has(action)?castPointers.get(action).aim:action?null:dragPoint;
+  const relative=point?.relative?thumbAim(me,point.dx,point.dy):null;
   const values=device==='pad'?padInput:desktopValues(bindings.desktop,keys);
   const movement=screenVector(values);
   const aimed=Math.hypot(...Object.values(screenVector(values,AIM_ACTIONS)))>.02;
-  const target=relative??(dragPoint&&!dragPoint.relative?view.pointer(dragPoint.x,dragPoint.y):aimFor(me,values,movement.x+stick.x,movement.y+stick.y));
+  const target=relative??(point&&!point.relative?view.pointer(point.x,point.y):aimFor(me,values,movement.x+stick.x,movement.y+stick.y,!action));
   if(me.classId==='keeper'&&(action==='skill'||action==='ultimate')){
-    const automatic=(!dragPoint||dragPoint.relative&&!relative)&&(device==='pad'||touchAim)&&!aimed;
+    const automatic=(!point||point.relative&&!relative)&&(device==='pad'||touchAim)&&!aimed;
     return healingTarget(me,state.party,automatic?null:target,action==='ultimate',state.progress,device==='pad'&&aimed);
   }
   return target;
@@ -1994,7 +2015,7 @@ function commitCast(action){
   if(!me||me.down)return;
   // Lock the release position even when the previous input is in flight.
   const target=castTarget(me,action);
-  castPoint={x:target.x,y:target.y,healing:me.classId==='keeper'};
+  castAims.set(action,{x:target.x,y:target.y,healing:me.classId==='keeper'});
   queue(action);
 }
 function beginCast(action,source,onPress=castOnPress){
@@ -2003,7 +2024,7 @@ function beginCast(action,source,onPress=castOnPress){
 }
 function endCast(source){commitCast(casts.release(source));}
 function aimFor(me,values,x=0,y=0,weapon=false){
-  if(chargeThumb&&chargeHeld){
+  if(chargeThumb&&chargeHeld&&weapon){
     const aimed=thumbAim(me,chargeThumb.dx,chargeThumb.dy);
     if(aimed)return aimed;
   }
@@ -2030,8 +2051,12 @@ function input(force=false){
   const values=Object.fromEntries(Object.entries(desktop).map(([action,value])=>[action,Math.max(value,padInput[action]??0)]));
   const movement=screenVector(values);
   const x=blocked?0:movement.x+stick.x,y=blocked?0:movement.y+stick.y;
-  const aim=castPoint&&!castPoint.healing?castPoint:blocked?{x:0,y:0}:aimFor(me,values,x,y,true),worldMove=screenToWorldInput(x,y);
   const sending=[...presses].filter(key=>!blocked||key==='retry');
+  const firstCast=castPoint?null:sending.find(key=>castAims.has(key));
+  const deferredCasts=sending.filter(key=>castAims.has(key)&&key!==firstCast);
+  for(const action of deferredCasts)sending.splice(sending.indexOf(action),1);
+  const actionAim=firstCast?castAims.get(firstCast):castPoint;
+  const aim=actionAim&&!actionAim.healing?actionAim:blocked?{x:0,y:0}:aimFor(me,values,x,y,true),worldMove=screenToWorldInput(x,y);
   const revival=!blocked&&!me.down&&state.nearby?.kind==='revive'&&queuedRevive?.id===state.nearby.id?queuedRevive:null;
   queuedRevive=null;
   if(revival)sending.unshift(...Array(revival.taps).fill('interact'));
@@ -2041,16 +2066,17 @@ function input(force=false){
   const now=performance.now();
   const auto=autoAttackReady({enabled:autoAttack,blocked:blocked||cancelCharge,focused:document.hasFocus(),held:values.attack>.48||attackHolds.size>0,charging:chargeHeld||values.charge>.48||me.charging,rolling:me.rolling,down:me.down,casting:!!casts.preview,otherAction:sending.length>0,time:state.time,cooldown:state.self.cooldown.attack??0,now,last:lastAutoAttack});
   if(auto||sending.includes('attack'))lastAutoAttack=now;
-  const payload={menuOpen:blocked,...(Number.isFinite(aim.weaponAngle)?{weaponAngle:aim.weaponAngle}:{}),...(revival?{reviveTargetId:revival.id}:{}),x:worldMove.x,y:worldMove.y,aimX:Math.round(aim.x*100)/100,aimY:Math.round(aim.y*100)/100,...(castPoint?.healing?{healAimX:castPoint.x,healAimY:castPoint.y}:{}),...(Number.isSafeInteger(lootTarget)?{lootTargetId:lootTarget}:{}),attack:auto||sending.includes('attack'),charge:!blocked&&!cancelCharge&&(chargeHeld||values.charge>.48),cancelCharge:blocked||cancelCharge,press:auto?[...sending,'attack']:sending};
+  const payload={menuOpen:blocked,...(Number.isFinite(aim.weaponAngle)?{weaponAngle:aim.weaponAngle}:{}),...(revival?{reviveTargetId:revival.id}:{}),x:worldMove.x,y:worldMove.y,aimX:Math.round(aim.x*100)/100,aimY:Math.round(aim.y*100)/100,...(actionAim?.healing?{healAimX:actionAim.x,healAimY:actionAim.y}:{}),...(Number.isSafeInteger(lootTarget)?{lootTargetId:lootTarget}:{}),attack:auto||sending.includes('attack'),charge:!blocked&&!cancelCharge&&(chargeHeld||values.charge>.48),cancelCharge:blocked||cancelCharge,press:auto?[...sending,'attack']:sending};
   const key=JSON.stringify(payload);
   if(!force&&!x&&!y&&!payload.attack&&!payload.charge&&!cancelCharge&&!sending.length&&key===lastInput)return;
   const sentAim=castPoint;
-  lastInput=key;presses.clear();for(const action of deferredLoot)presses.add(action);for(const action of sending)queuedLootTargets.delete(action);if(blocked)queuedLootTargets.clear();castPoint=null;inFlight=true;cancelCharge=false;
+  lastInput=key;presses.clear();if(firstCast)castAims.delete(firstCast);for(const action of deferredCasts)presses.add(action);for(const action of deferredLoot)presses.add(action);for(const action of sending)queuedLootTargets.delete(action);if(blocked)queuedLootTargets.clear();castPoint=null;inFlight=true;cancelCharge=false;
   command('input',{input:payload}).catch(()=>{
     lastInput='';
     if(payload.cancelCharge)cancelCharge=true;
     if(!activePanel()){
       if(!castPoint)castPoint=sentAim;
+      if(firstCast&&!castAims.has(firstCast))castAims.set(firstCast,actionAim);
       if(revival){
         sending.splice(0,revival.taps);
         if(state?.nearby?.kind==='revive'&&state.nearby.id===revival.id){
@@ -2291,20 +2317,20 @@ canvas.addEventListener('pointerdown',e=>{
   e.preventDefault();
   const panel=activePanel();
   if(panel){closePanel(panel);return;}
-  mouse={x:e.clientX,y:e.clientY};touchAim=false;
+  canvasPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});syncTouchAim();
   canvas.setPointerCapture(e.pointerId);attackHolds.add('canvas:'+e.pointerId);queue('attack');
 });
-canvas.addEventListener('pointermove',e=>{if(attackHolds.has('canvas:'+e.pointerId)){mouse={x:e.clientX,y:e.clientY};touchAim=false;}});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(attackHolds.delete('canvas:'+e.pointerId))input(true);});
+canvas.addEventListener('pointermove',e=>{if(canvasPointers.has(e.pointerId)){canvasPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});syncTouchAim();}});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{if(attackHolds.delete('canvas:'+e.pointerId)){canvasPointers.delete(e.pointerId);syncTouchAim();input(true);}});
 const pad=$('touch-stick');
 function movePad(e){
   const r=pad.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,l=Math.max(29,Math.hypot(dx,dy));
   stick={x:dx/l,y:dy/l};pad.firstElementChild.style.transform='translate('+stick.x*24+'px,'+stick.y*24+'px)';
-  touchAim=true;
+  syncTouchAim();
 }
-pad.onpointerdown=e=>{if(activePanel())return;e.preventDefault();pad.setPointerCapture(e.pointerId);unlockSound();movePad(e);input(true);};
-pad.onpointermove=e=>{if(pad.hasPointerCapture(e.pointerId))movePad(e);};
-pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>{stick={x:0,y:0};pad.firstElementChild.style.transform='';input(true);};
+pad.onpointerdown=e=>{if(activePanel()||movePointer!==null)return;e.preventDefault();movePointer=e.pointerId;pad.setPointerCapture(e.pointerId);unlockSound();movePad(e);input(true);};
+pad.onpointermove=e=>{if(movePointer===e.pointerId)movePad(e);};
+pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{if(movePointer!==e.pointerId)return;movePointer=null;stick={x:0,y:0};pad.firstElementChild.style.transform='';input(true);};
 
 function setPadStatus(message){
   if(padStatus===message)return;
@@ -2660,3 +2686,6 @@ requestAnimationFrame(animate);
 
 setupMenuLayout();
 refreshMetaUI();
+
+// Demo-only touch navigation within the existing inventory scroll panel.
+for(const button of document.querySelectorAll('[data-pack-section]'))button.addEventListener('click',()=>{const section=document.querySelector(button.dataset.packSection);if(section)section.scrollIntoView({block:'start',behavior:'instant'});});

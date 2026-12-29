@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-1">
 <link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-1">
 <link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./demo.css">
+<link rel="stylesheet" href="./demo.css?ui=2">
 </head>
 <body data-loading>
 <img id="cursor-ring" src="./art/menu-ring.png" alt="" width="48" height="48" fetchpriority="high" hidden>
@@ -100,7 +100,7 @@
     </section>
 
     <section class="panel start-panel" id="start-panel" aria-labelledby="party-heading">
-      <div class="panel-heading"><h2 id="party-heading">Gather your party</h2></div>
+      <div class="panel-heading"><h2 id="party-heading">Solo expedition</h2></div>
       <div class="party-tabs" role="tablist" aria-label="Lobby mode">
         <button id="solo-tab" type="button" role="tab" aria-selected="false" aria-controls="solo-options">Solo</button>
         <button id="host-tab" type="button" role="tab" aria-selected="true" aria-controls="host-options">Host</button>
@@ -108,7 +108,7 @@
       </div>
       <div id="party-name-fields"><label for="player-name">Player name <span class="required-mark">*</span></label>
       <input id="player-name" placeholder="Pilgrim" maxlength="20" autocomplete="nickname" required aria-describedby="front-error"></div>
-      <div id="solo-options" role="tabpanel" aria-labelledby="solo-tab" hidden><p class="lobby-hint">Choose a chapter, then pick your character.</p><button type="button" id="solo-continue" class="gold lobby-start" disabled>Prepare Expedition</button><p id="solo-entry-hint" class="lobby-hint" role="status">Choose an available chapter.</p></div>
+      <div id="solo-options" role="tabpanel" aria-labelledby="solo-tab" hidden><p class="lobby-hint">Explore Hollowwood with one of five original heroes.</p><button type="button" id="solo-continue" class="gold lobby-start" disabled>Prepare Expedition</button><p id="solo-entry-hint" class="lobby-hint" role="status">Choose an available chapter.</p></div>
       <div id="host-options" role="tabpanel" aria-labelledby="host-tab">
         <p id="host-chapter" class="chapter-host-hint"></p>
         <div class="host-line"><button class="gold" id="host" type="button">Host lobby</button><button type="button" id="lobby-visibility" role="switch" aria-label="Public lobby" aria-checked="false" value="private" title="Private · Invite code only"><span class="lobby-switch" aria-hidden="true"></span><span id="visibility-label">Private</span></button></div>
@@ -155,7 +155,7 @@
     <div class="save-current"><h3>Current progress on this device</h3><div class="save-totals" id="save-current-totals"></div></div>
     <div class="save-actions">
       <article class="save-action"><h3>Export save</h3><p>Download a portable .halflight file containing your banked Lightshards, Boons, card unlocks, class progression and chapter clears.</p><button class="gold" id="save-export" type="button">Download save</button></article>
-      <article class="save-action"><h3>Import save</h3><p>Choose a Halflight file from another device. Review its progress before replacing this device's save. It does not add balances together.</p><button class="plain" id="save-import" type="button">Choose save file</button><input type="file" id="save-file" accept=".halflight,.json,application/json" hidden></article>
+      <article class="save-action"><h3>Import save</h3><p>Choose a Halflight Portfolio Demo save from another device. Review its progress before replacing this device's save. It does not add balances together.</p><button class="plain" id="save-import" type="button">Choose save file</button><input type="file" id="save-file" accept=".halflight,.json,application/json" hidden></article>
     </div>
     <p class="save-transfer-note">This demo uses a separate save format and never changes full-game progress. Transfer the demo save to your other device using your preferred file sharing method, then open Progress and choose Import save. Finish or leave any active expedition and close other Halflight tabs before importing. Active expeditions, unbanked resources, controls and audio settings are not included.</p>
     <button id="save-previous" class="plain" type="button" hidden>Download previous backup</button>
@@ -218,6 +218,9 @@
       <span id="inventory-gold" title="Your gold"></span><span id="inventory-shards" class="menu-resource-mirror" aria-label="Pending Lightshards">0 pending</span>
       <button class="plain" id="give-gold" hidden>Give gold</button>
       <button class="plain close" id="close-pack" aria-label="Close inventory">×</button>
+      <nav class="demo-pack-nav" aria-label="Inventory sections">
+        <button type="button" data-pack-section="#gear-slots">Equipped</button><button type="button" data-pack-section="#bag-items">Backpack</button><button type="button" data-pack-section="#item-detail">Details</button><button type="button" data-pack-section="#pack-total-stats">Total stats</button>
+      </nav>
     </header>
     <section id="gift" hidden>
       <h3 class="pack-label">Choose a teammate</h3>
@@ -323,6 +326,6 @@
   <canvas id="restoration-scene" aria-hidden="true"></canvas>
   <button type="button" id="skip-restoration" class="plain">Skip</button>
 </dialog>
-<script type="module" src="./load-game.js?build=portfolio-demo-1"></script>
+<script type="module" src="./load-game.js?build=portfolio-demo-ui2"></script>
 </body>
 </html>
