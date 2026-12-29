@@ -14,6 +14,14 @@ foe('Glimmer Moth',1,'arcane','arcane','#d29aff',81,3.57,12,6.43,.64,.98,0,true)
 foe('Gravebinder',1,'curse','curse','#ca98ff',136,2.17,17,7.1,.89,1.2,0,true);
 foe('Hexmire Hound',1,'curse','curse','#fd82bf',98,3.84,14,3.5,.54,.72);
 
+foe('Surgewake Eel',2,'water','water','#6ef2f0',99,3.73,14,3.8,.58,.79);
+foe('Wavebound Mariner',2,'water','water','#71b7ff',136,2.89,16,2.26,.62,.83,.17);
+foe('Siltback Tortoise',2,'slow','slow','#e0bd7b',228,1.82,20,2.85,.97,1.3,.25,false,true);
+foe('Kelpbound Diver',2,'slow','slow','#89cda4',158,2.84,17,3.64,.72,.97,.18);
+foe('Rimewake Wight',2,'freezing','ice','#9eeaff',134,3.04,17,2.91,.7,.95);
+foe('Frostspine Urchin',2,'freezing','ice','#a3cef7',114,1.9,13,5.83,.81,1.18,.17,true);
+foe('Pearlbound Cultist',2,'curse','curse','#c7a0fe',122,2.22,16,7.61,.85,1.16,0,true);
+foe('Anchor Wraith',2,'curse','curse','#b689ff',173,2.41,20,3.39,.92,1.24);
 
 export const REGION_ENEMIES=Object.freeze(bestiary);
 export const REGION_RECOVERY=Object.freeze(Object.fromEntries(Object.entries(bestiary).map(([id,def])=>[id,def.recovery])));

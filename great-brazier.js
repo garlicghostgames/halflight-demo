@@ -120,7 +120,33 @@ function forge(zone){
         const x=54+random()*30,y=-44+random()*8;
         oval(s[1],x,y,5,3);px(s[3],x-3,y-3,5,2);if(j%3===1)px('#f4cb8e',x,y-4,2,2);
       }
-    }else {
+    }else if(zone==='salt'){
+      // Radiating nautilus fins with curled, pearl-bearing tips.
+      for(let i=0;i<5;i++){
+        const x=79+round(40*sin(i*.55)),y=-159+i*15;
+        face(ink,51,-58,x-10,y+16,x,y,x+1,y+28,85,-57);
+        face(s[2],58,-61,x-8,y+15,x-1,y+4,x-2,y+27,84,-60);
+        stroke(m[3],3,73,-66,x-5,y+21,x,y);
+        stroke(m[4],1,75,-67,x-4,y+23,x,y+2);
+        for(let j=0;j<4;j++){
+          const u=j*.13;
+          stroke(s[1],2,x-5+(76-x)*u,y+20+(-85-y)*u,x-1+(79-x)*u,y+22+(-85-y)*u);
+        }
+      }
+      for(const [x,y,r] of [[88,-87,22],[68,-55,15]]){
+        for(const [tint,width] of [[ink,14],[s[2],10],[m[3],5],[m[4],1]]){
+          for(let j=0;j<49;j++){
+            const a=j*.167+1.6,d=r*(1-j/62);
+            px(tint,x+cos(a)*d-(width>>1),y+sin(a)*d-(width>>1)-1,width,width);
+          }
+        }
+        oval('#67bbce',x,y,5,5);oval('#dcf9f5',x-1,y-1,4,3);px('#fff',x-2,y-3,2,2);
+      }
+      for(let j=0;j<20;j++){
+        const x=54+random()*42,y=-40-random()*14;
+        oval(s[0],x,y,4,3);oval(m[2],x,y-1,3,2);px(m[4],x-2,y-2,3);px(s[1],x,y-1,2);
+      }
+    }else{
       for(const [x,y] of [[76,-161],[102,-131],[57,-102]]){
         face(ink,x-17,-41,x-12,y+36,x,y,x+12,y+36,x+14,-40);
         face(s[2],x-14,-42,x-10,y+35,x,y+4,x+10,y+36,x+10,-42);
@@ -172,7 +198,12 @@ function forge(zone){
   if(zone==='temple'){
     oval(m[3],0,-68,15,15);oval(s[0],0,-74,13,15);
     jewel(0,-72,5);stroke(m[4],2,-9,-58,0,-55,10,-59);
-  }else {
+  }else if(zone==='salt'){
+    stroke(m[3],3,-11,-73,-8,-65,0,-62,8,-65,11,-73);
+    stroke(m[4],3,0,-79,0,-54);
+    for(const x of [-11,0,11])face(m[4],x-4,-73,x,-80-(x===0?3:0),x+4,-73);
+    jewel(0,-62,4);
+  }else{
     mirror(()=>{
       face(m[3],2,-74,12,-71,16,-81,16,-68,9,-65,7,-57,2,-54);
       face(ink,2,-62,4,-68,11,-70,7,-63);
@@ -234,10 +265,10 @@ export function prepareGreatBrazier(zone){
   return cache.get(zone);
 }
 
-import {vesselHD} from './ue-kindle.js?build=portfolio-demo-1';
+import {vesselHD} from './ue-kindle.js?build=portfolio-demo-2chap-121';
 export function drawGreatBrazier(ctx,x,y,zone,time,ignite=0){
   if(vesselHD(ctx,x,y,zone,time,ignite))return;
-  zone='temple';
+  if(zone!=='salt'&&zone!=='ash')zone='temple';
   const f=themes[zone].fire,k=Math.max(0,Math.min(1,ignite));
   ctx.save();ctx.translate(round(x),round(y));ctx.imageSmoothingEnabled=false;
   glow(ctx,0,-20,158,58,f[1],.13+.45*k);

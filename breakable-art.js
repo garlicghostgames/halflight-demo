@@ -139,8 +139,30 @@ export function paintBreakable(c,zone,kind){
         }
         gem(0,-10,3,5,m);gem(0,-10,1,3,a);gem(0,-24,1,3,m);
         break;
-      
-      
+      case 'coast':
+        vessel(b,[[1,11],[10,11],[16,7]],true);
+        lip(b,-16,7,ink);
+        for(let y=-12;y<-4;y+=4)for(let x=-9;x<=6;x+=5){
+          line(b[3],x,y,x+4,y+4);line(b[1],x,y+4,x+4,y);
+        }
+        band(b,-3,12,2);band(b,-12,11,2);
+        for(const s of [-1,1]){
+          line(m[2],s*2,-17,s*6,-20);paint(m[3],s*6-1,-22,3,3);paint(m[4],s*6,-22);
+          paint(ink,s*2,-22,2,2);paint('#fffeb4',s*2,-22);
+          paint(a[1],s*10,-13,2,6);
+        }
+        oval(m[2],0,-18,4,2);paint(m[4],-2,-20,4);paint(a[3],-10,-12,1,4);
+        break;
+      case 'salt':
+        vessel(b,[[1,6],[5,9],[18,9],[21,6]],true);
+        for(let i=-7;i<=7;i+=3)paint(a[0],i,-17,2,12);
+        pearl(0,-12,5);
+        for(const s of [-1,1]){
+          line(b[3],s*6,-5,s*4,-17);line(b[2],s*8,-5,s*7,-18);
+        }
+        band(b,-5,9,2,true);band(b,-17,9,2,true);lip(b,-21,7,a[0]);
+        coral(-5,-21,1);coral(4,-20,-1);
+        break;
       
       
     }
@@ -167,8 +189,22 @@ export function paintBreakable(c,zone,kind){
         for(const s of [-1,1])line(m[2],s*5,-12,0,-8);
         gem(0,-11,2,4,m);gem(0,-11,1,2,b);
         break;
-      
-      
+      case 'coast':
+        handle(1,-18,11,b);
+        vessel(a,[[1,5],[7,9],[12,8],[17,4],[21,4]]);
+        band(b,-3,7);lip(b,-21,6,a[0]);coral(-2,-21,-1);
+        for(let i=-7;i<6;i+=4){line(a[4],i,-12,i+2,-10);line(a[3],i+2,-10,i+4,-12);}
+        for(const x of [-4,0,4])paint(b[4],x,-8,2);
+        break;
+      case 'salt':
+        vessel(a,[[1,4],[7,9],[14,8],[19,4]]);
+        for(let i=-3;i<=3;i++){
+          const x=i*3,y=-25+Math.abs(i)*2;
+          line(a[1],x,y,0,-11);line(a[4],x-1,y,0,-12);gem(x,y,1,2,m);
+        }
+        band(b,-3,6);band(m,-14,8);pearl(0,-10,4);
+        coral(8,-5,1);
+        break;
       
       
     }

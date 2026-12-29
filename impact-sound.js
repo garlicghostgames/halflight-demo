@@ -1,4 +1,4 @@
-import {REGION_VOICES} from './region-sound.js?build=portfolio-demo-1';
+import {REGION_VOICES} from './region-sound.js?build=portfolio-demo-2chap-121';
 
 // The weapon supplies the attack transient. The surface struck supplies the
 // resonance. Keep both short so a volley still has individually audible hits.
@@ -10,7 +10,7 @@ const surfaces={
 };
 
 export function strikeSurface(enemy,zone){
-  if(enemy==='boss')return 'bark';
+  if(enemy==='boss')return zone==='salt'?'brine':'bark';
   return surfaces[enemy]??REGION_VOICES[enemy]?.surface??'flesh';
 }
 

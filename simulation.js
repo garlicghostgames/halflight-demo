@@ -1,48 +1,50 @@
-import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-1';
-import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-1';
-import * as afflict from './afflictions.js?build=portfolio-demo-1';
-import {contactTime} from './contact.js?build=portfolio-demo-1';
+import {enemyTierFor,enemyTierDefinition,enemyPursuitScale,enemyPatrolScale} from './enemy-tiers.js?build=portfolio-demo-2chap-121';
+import {enemyDensityState,canAdmitEnemy,rememberEnemyAdmission} from './enemy-density.js?build=portfolio-demo-2chap-121';
+import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-2chap-121';
+import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-2chap-121';
+import * as afflict from './afflictions.js?build=portfolio-demo-2chap-121';
+import {contactTime} from './contact.js?build=portfolio-demo-2chap-121';
 import {ashKeyForged,selectKilns,nextKiln} from './demo-absent.js';
-import {selectLighthouses} from './demo-absent.js';
+import {selectLighthouses} from './coast-world.js?build=portfolio-demo-2chap-121';
 import {prepareAsh,attackAsh} from './demo-absent.js';
-import {mountainTier} from './roaming.js?build=portfolio-demo-1';
-import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-1';
-import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-1';
-import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-1';
-import {projectilePassable} from './world.js?build=portfolio-demo-1';
-import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-1';
-import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-1';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-1';
-import {inSalvageRange,quickSalvageAssessment,stepCloser} from './gear-comparison.js?build=portfolio-demo-1';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-1';
-import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-1';
-import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-1';
-import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-1';
-import {prepareCoast,attackCoast} from './demo-absent.js';
-import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-1';
-import {cycleMultipliers} from './cycle.js?build=portfolio-demo-1';
-import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-1';
-import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay} from './chapter-clock.js?build=portfolio-demo-1';
-import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-1';
-import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-1';
-import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-1';
-import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-1';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-1';
-import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-1';
-import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-1';
-import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-1';
-import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-1';
-import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-1';
-import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-1';
+import {mountainTier} from './roaming.js?build=portfolio-demo-2chap-121';
+import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-2chap-121';
+import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-2chap-121';
+import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-2chap-121';
+import {projectilePassable} from './world.js?build=portfolio-demo-2chap-121';
+import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-2chap-121';
+import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-2chap-121';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-2chap-121';
+import {inSalvageRange,quickSalvageAssessment,stepCloser} from './gear-comparison.js?build=portfolio-demo-2chap-121';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-2chap-121';
+import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-2chap-121';
+import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-2chap-121';
+import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-2chap-121';
+import {prepareCoast,attackCoast} from './coast-combat.js?build=portfolio-demo-2chap-121';
+import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-2chap-121';
+import {cycleMultipliers} from './cycle.js?build=portfolio-demo-2chap-121';
+import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-2chap-121';
+import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay} from './chapter-clock.js?build=portfolio-demo-2chap-121';
+import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-2chap-121';
+import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-2chap-121';
+import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-2chap-121';
+import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-2chap-121';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-2chap-121';
+import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-2chap-121';
+import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-2chap-121';
+import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-2chap-121';
+import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-2chap-121';
+import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-2chap-121';
+import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-2chap-121';
 
 import {NEW_CLASSES} from './demo-absent.js';
-import {useSignature} from './weapon-signatures.js?build=portfolio-demo-1';
-import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-1';
-import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-1';
+import {useSignature} from './weapon-signatures.js?build=portfolio-demo-2chap-121';
+import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-2chap-121';
+import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-2chap-121';
 
-import {placeShrines} from './shrine-sites.js?build=portfolio-demo-1';
-import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-1';
-import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-1';
+import {placeShrines} from './shrine-sites.js?build=portfolio-demo-2chap-121';
+import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-2chap-121';
+import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-2chap-121';
 export {shrineOffer};
 
 const isCoast=zone=>zone==='coast'||zone==='salt';
@@ -172,8 +174,8 @@ export function createPlayer(id,name,classId) {
   return {id,name,classId,ready:false,connected:true,kos:0};
 }
 export function createRun(players,seed,cycle=1,levels=null,difficulty='halflight',chapter=1){
- if(chapter!==1||[...players.values()].some(p=>!Object.hasOwn(CLASSES,p.classId)))throw Error("Demo content not available.");
-  const start='forest',origin=REGIONS[start].spawn;
+ if(!([1,2].includes(chapter))||[...players.values()].some(p=>!Object.hasOwn(CLASSES,p.classId)))throw Error("Demo content not available.");
+  const start=chapter===2?'coast':'forest',origin=REGIONS[start].spawn;
   const run={time:0,runId:globalThis.crypto.randomUUID(),seed,random:seeded(seed),next:1,players,enemies:[],shots:[],hazards:[],loot:[],goldDrops:[],shardDrops:[],effects:[],notes:[],encounters:{},progress:{seals:{},runes:false,braziers:false,altar:false,caches:{},campfires:{},campfireSites:[],campfireCooldowns:{}},campfireVote:null,runes:0,wicks:{},wipe:0,chapter:chapterOf(start),checkpoint:{zone:start,...origin}};
 
   const count=clamp([...players.values()].filter(p=>p.connected).length,1,6);
@@ -241,7 +243,7 @@ export function createRun(players,seed,cycle=1,levels=null,difficulty='halflight
     Object.assign(player,{traverse:null,ventWarning:false,zone:start,x:origin.x+Math.cos(spawnAngle)*spread,y:origin.y+Math.sin(spawnAngle)*spread,hp:Math.ceil(role.health*permanent.health),maxHp:Math.ceil(role.health*permanent.health),flasks:permanent.flasks,equipment:{weapon},gearHealth:null,bag:[],chargeStartedAt:null,weaponAttackAt:-10,weaponAttackKind:'attack',poseAction:'idle',poseAt:-10,cooldown:{attack:0,relic:0,setTechnique:0,charge:0,skill:0,ultimate:0,roll:0},statuses:{},facing:-Math.PI/2,input:neutral(),presses:[],down:false,reviveTaps:0,pendingRevive:null,kos:0});
     if(levels){syncHealth(player);player.hp=player.maxHp;}
   }
-  const site='ward-seal';
+  const site=run.chapter===2?'lighthouse':'ward-seal';
   run.regionHazards=placeRegionHazards(run);
   say(run,'Clear both matching areas for each '+site+'. Open the map to track a pair.',null);
   return run;
@@ -406,7 +408,9 @@ export function dispelUpgrade(run,p,id){
  say(run,CARDS[choice.cardId].name+' dispelled for this expedition.',p.id);
  return true;
 }
-export function levelXPBonus(level){return 1+.04*Math.max(0,level-1);}
+// A modest capped level bonus rewards momentum without runaway XP compounding.
+// Boons, sigils, difficulty, cycle and contributor eligibility still stack.
+export function levelXPBonus(level){return 1+.35*(1-Math.exp(-Math.max(0,level-1)/18));}
 export function grantXP(run,amount,scaleLevel=false,recipients=null){
   if(!Number.isSafeInteger(amount)||amount<=0)return;
   for(const p of run.players.values()){
@@ -458,9 +462,13 @@ export function morcantScaling(run){
   });
   const average=key=>ratings.length?ratings.reduce((n,r)=>n+r[key],0)/ratings.length:1;
   const averagePower=average('power'),averageDefense=average('defense');
-  // Each additional hero adds 50,000 HP per bar. Gear and difficulty still
-  // affect damage without pushing any phase over the six-player ceiling.
-  return {partySize:count,averagePower,averageDefense,healthMultiplier:1+.25*clamp(count-1,0,5),
+  // The 200k authored base produced a very long solo fight at the new
+  // progression pace, but short six-player fights. Scale HP by party size,
+  // with a shallow bounded power response frozen at entrance. Extra damage
+  // investment always pays off; do not normalize it away.
+  const partyHealth=Math.pow(clamp(count,1,6),1.32);
+  const powerHealth=clamp(Math.pow(averagePower/12,.22),.80,1.24);
+  return {partySize:count,averagePower,averageDefense,healthMultiplier:.30*partyHealth*powerHealth,
     damageMultiplier:clamp(1+.35*(averageDefense-1),1,1.65)*(1+.10*(count-1))};
 }
 // All three bosses commit damage at windup. Summoned creatures retain
@@ -965,7 +973,7 @@ function enemyDamage(run,enemy,n,player,status=0,sourceCard=null,options={}){
         }
       }
     }
-    say(run,'Morcant has fallen. Clear his pack and light the Everthorn Brazier.');
+    say(run,run.chapter===2?'The Brine Widow sinks beneath the tide. Clear her brood and light the Tideheart Brazier.':'Morcant has fallen. Clear his pack and light the Everthorn Brazier.');
   }else if(enemy.guardian||run.random()<routineGearChance(run,enemy,player)){
     dropItem(run,enemy.zone,enemy.x,enemy.y,enemy.guardian?2:enemy.elite?1:0,player.classId);
   }
@@ -1713,7 +1721,7 @@ function routeAvailable(run,encounter){
 function sameRoom(p,id){
   {}
   {}
-  {}
+  if(p.zone==='salt')return id==='widow'?p.y<66:p.y>89;
   if(p.zone!=='temple')return true;
   if(id==='sanctum')return p.y<MORCANT_GATE_Y;
   if(id==='wickhall')return p.y<37*MAP_SCALE&&p.y>23*MAP_SCALE;
@@ -1723,22 +1731,28 @@ function sameRoom(p,id){
 export function enemyLevelScaling(run){
  const heroes=[...run.players.values()].filter(p=>p.connected),averageLevel=heroes.length?heroes.reduce((n,p)=>n+(p.level??1),0)/heroes.length:1;
  const broken=Object.values(run.progress.seals??{}).filter(Boolean).length;
- return {averageLevel,healthMultiplier:1+.06*(averageLevel-1)+.045*broken,damageMultiplier:1+.015*(averageLevel-1)+.02*broken};
+ // Keep HP close to the authored level curve while shifting later pressure
+ // toward damage. Elapsed pressure is bounded and cannot snowball with XP.
+ const elapsed=clamp((run.time-run.chapterClock.start)/run.chapterClock.duration,0,1);
+ const rank=Math.max(0,averageLevel-1);
+ return {averageLevel,healthMultiplier:1+.05*rank+.24*elapsed+.045*broken,damageMultiplier:1+.022*rank+.26*elapsed+.02*broken};
 }
-function spawnEnemy(run,zone,kind,x,y,group,encounter,index,guardian=null){
+export function spawnEnemy(run,zone,kind,x,y,group,encounter,index,guardian=null){
   const def=ENEMIES[kind], elite=kind==='boss'||kind==='slag'||kind==='brute'||kind==='leviathan'||((kind==='knight'||def.champion===true)&&index===0);
   const scaling=kind==='boss'?morcantScaling(run):null;
+  const rewardKey=[encounter,run.encounters[encounter]?.wave,kind,index].join('/');
+  const tier=enemyTierFor(run.seed,rewardKey,kind,guardian),grade=enemyTierDefinition(tier);
   const enemyScaling=kind==='boss'?null:enemyLevelScaling(run);
+  if(grade)enemyScaling.damageMultiplier*=grade.damage;
   const scale=scaling?.healthMultiplier??(bossRoom(encounter)?1+(group-1)*.44:group)*enemyScaling.healthMultiplier;
   const baseHP=guardian?.hp??def.hp;
   const scaledHP=2*Math.round(baseHP*.5*scale*(elite&&(kind==='knight'||def.champion)?1.28:1));
-  const hp=kind==='boss'?Math.round(baseHP*scale):Math.round(scaledHP*eclipseMultiplier(run.chapterClock)*cycleMultipliers(run.cycle).health*difficultyFor(run.difficulty).health);
+  const hp=kind==='boss'?Math.round(baseHP*scale):Math.round(scaledHP*(grade?.health??1)*eclipseMultiplier(run.chapterClock)*cycleMultipliers(run.cycle).health*difficultyFor(run.difficulty).health);
   if(kind==='boss')reachChapterBoss(run.chapterClock,run.time);
-  const rewardKey=[encounter,run.encounters[encounter]?.wave,kind,index].join('/');
   const summonAt=run.time,summonUntil=run.time+(kind==='boss'?entranceSeconds:guardian?1.18:.92);
-  const enemy={id:uid(run),zone,kind,x,y,hp,maxHp:hp,...(scaling?{scaling}:{enemyScaling}),groupSize:group,rewardKey,encounter,elite,guardian,summonAt,summonUntil,facing:0,next:summonUntil+.18+run.random()*.38,castUntil:0,castStart:0,recoveryUntil:0,attackAt:-10,slow:0,stun:0,pattern:0,phase:1,homeX:x,homeY:y};
+  const enemy={id:uid(run),zone,kind,x,y,hp,maxHp:hp,...(scaling?{scaling}:{enemyScaling}),groupSize:group,rewardKey,encounter,elite,guardian,...(tier==null?{}:{tier}),summonAt,summonUntil,facing:0,next:summonUntil+.18+run.random()*.38,castUntil:0,castStart:0,recoveryUntil:0,attackAt:-10,slow:0,stun:0,pattern:0,phase:1,homeX:x,homeY:y};
   if(def.regional){enemy.element=def.element;enemy.armor=def.armor;}
-  run.enemies.push(enemy);effect(run,zone,'spawn',x,y,{r:kind==='boss'?2.8:1.1,color:guardian?.color??def.color,enemyKind:kind,summonDuration:summonUntil-summonAt});
+  run.enemies.push(enemy);rememberEnemyAdmission(run,enemy);effect(run,zone,'spawn',x,y,{r:kind==='boss'?2.8:1.1,color:guardian?.color??def.color,enemyKind:kind,summonDuration:summonUntil-summonAt});
   return enemy;
 }
 // Concentric ranks keep the expanded six-player formations distinct. Only
@@ -1760,29 +1774,96 @@ function formation(run,encounter,count,turn,allies,avoid=2.25){
   }
   return points;
 }
+// Ordinary spawns are separate from boss entrance and cast-specific summons.
+// A per-tick shared ceiling bounds bursts even when several POIs wake together.
+const ORDINARY_SPAWNS_PER_TICK=4;
+function scatterSeed(run,encounter,wave,index,attempt=0){
+ let key=run.seed^0x6e617475;
+ for(const c of String(encounter))key=Math.imul(key^c.charCodeAt(0),0x85ebca6b);
+ return (key^Math.imul(wave+1,0x9e3779b9)^Math.imul(index+1,0xc2b2ae35)^Math.imul(attempt+1,0x27d4eb2d))>>>0;
+}
+function ordinarySpawnBudget(run){return run.ordinarySpawnBudget??ORDINARY_SPAWNS_PER_TICK;}
+function spendOrdinarySpawn(run){run.ordinarySpawnBudget=ordinarySpawnBudget(run)-1;}
+function encounterPending(run,encounter,state,kinds){
+ const count=kinds.length,span=Math.min(2.35,Math.max(.48,count*.055));
+ const random=seeded(scatterSeed(run,encounter.id,state.wave,0));
+ const due=kinds.map((kind,index)=>({kind,index,due:run.time+(index===0?0:span*(index+random()*.55)/Math.max(1,count-1+.55)),attempt:0}));
+ return due;
+}
+function scatteredEncounterPoint(run,encounter,state,entry){
+ const heroes=[...run.players.values()].filter(p=>p.connected&&p.zone===encounter.zone);
+ const taken=run.enemies.filter(e=>e.zone===encounter.zone&&e.hp>0&&distance(e,encounter)<24);
+ const rand=seeded(scatterSeed(run,encounter.id,state.wave,entry.index,entry.attempt));
+ const maxRadius=Math.min(21,14.6+entry.attempt*.7);
+ for(let i=0;i<28;i++){
+   // Vary the direction and distance independently; no visible rings or ranks.
+   const a=rand()*Math.PI*2,r=2.7+Math.sqrt(rand())*(maxRadius-2.7),q={x:encounter.x+Math.cos(a)*r,y:encounter.y+Math.sin(a)*r};
+   if(!sameRoom({zone:encounter.zone,y:q.y},encounter.id)||heroes.some(p=>distance(p,q)<2.65)||taken.some(e=>distance(e,q)<1.35)||!passable(encounter.zone,q.x,q.y,run.progress,.5)||!roamLineClear(encounter.zone,encounter,q,run.progress))continue;
+   return q;
+ }
+ // Narrow rooms may have only a few legal gaps. A safe existing formation
+ // search is a last resort; never substitute the encounter center or reuse an
+ // occupied position. Leave this entry pending until such a gap opens.
+ if(entry.attempt>=3){
+  const q=formation(run,encounter,1,rand()*Math.PI*2,heroes,2.65)[0];
+  if(q&&passable(encounter.zone,q.x,q.y,run.progress,.5)&&!taken.some(e=>distance(e,q)<1.35))return q;
+ }
+ return null;
+}
+function releaseEncounterScatter(run,encounter,state){
+ const pending=state.pendingSpawns;if(!pending?.length)return;
+ // Do not spawn out of the player's current area after they have left it.
+ if(!living(run,encounter.zone).some(p=>distance(p,encounter)<=encounter.radius+16&&sameRoom(p,encounter.id)))return;
+ const defending=!['coast','cinder'].includes(encounter.zone)||run.progress.sealSites.some(s=>s.guard===encounter.id);
+ const group=state.group;
+ for(let tries=0;tries<3&&ordinarySpawnBudget(run)>0&&pending.length;tries++){
+  const next=pending.findIndex(p=>p.due<=run.time+1e-9);if(next<0)break;
+  const entry=pending[next];
+  const guardian=defending&&entry.index===0&&state.wave===encounter.waves.length?SEAL_GUARDIANS[encounter.id]:null;
+  const density=enemyDensityState(run);
+  const progressSlot=()=>!run.enemies.some(e=>e.hp>0&&e.encounter===encounter.id);
+  if(!guardian&&density.blockedEncounters.has(encounter.id))return;
+  if(!guardian&&!canAdmitEnemy(run,encounter.zone,encounter,21)&&!progressSlot()){
+    density.blockedEncounters.add(encounter.id);return;
+  }
+  const q=scatteredEncounterPoint(run,encounter,state,entry);
+  if(!q){entry.attempt++;entry.due=run.time+.18+Math.min(.2,entry.attempt*.02);continue;}
+  if(!guardian&&!canAdmitEnemy(run,encounter.zone,q)&&!progressSlot()){
+    density.blockedEncounters.add(encounter.id);return;
+  }
+  pending.splice(next,1);spendOrdinarySpawn(run);
+  spawnEnemy(run,encounter.zone,entry.kind,q.x,q.y,group,encounter.id,entry.index,guardian);
+  if(guardian)say(run,guardian.name+' emerges to defend the '+(run.chapter===3?'kiln.':run.chapter===2?'lighthouse.':'seal.'));
+ }
+}
+function allowOrdinaryOverlap(run,encounter,state){
+ // Encounters that own a seal/guardian, gate or temple sequence keep their
+ // original wave-clear contract. Ordinary packs can trickle in as the last
+ // few foes remain, without ever overlapping a guardian-specific wave.
+ return state.wave<encounter.waves.length&&!bossRoom(encounter.id)&&!templeZone(encounter.zone)&&!SEAL_GUARDIANS[encounter.id]&&!ROUTE_WARDS[encounter.id]&&!Object.values(ROUTE_WARDS).some(ids=>ids.includes(encounter.id))&&!run.progress.sealSites.some(x=>x.guard===encounter.id||poiRequirements(x).includes(encounter.id));
+}
+
 function spawnWave(run,encounter,state){
   if(bossRoom(encounter.id)){
     const {zone,x,y}=encounter;
     run.progress.arena={zone,x,y,r:arenaRadius(zone),start:run.time,end:run.time+entranceSeconds};
     run.progress.morcantArenaLocked=zone==='temple';
     for(const p of run.players.values())if(p.connected)p.dash=null;
-    say(run,'Ancient roots seal the arena around Morcant.');
+    say(run,zone==='salt'?'The tide rises. The Brine Widow seals the apse.':'Ancient roots seal the arena around Morcant.');
   }
   state.active=true;
   state.wave++;
   const kinds=encounter.waves[state.wave-1];
   const group=state.group??=Math.max(1,[...run.players.values()].filter(p=>p.connected).length);
-  const allies=living(run,encounter.zone);
-  const positions=bossRoom(encounter.id)?[encounter]:formation(run,encounter,kinds.length,state.wave*.53,allies);
-  const defending=!['coast','cinder'].includes(encounter.zone)||run.progress.sealSites.some(s=>s.guard===encounter.id);
-  for(const [index,kind] of kinds.entries()){
-    const {x,y}=positions[index%positions.length]??encounter;
-    const guardian=defending&&index===0&&state.wave===encounter.waves.length?SEAL_GUARDIANS[encounter.id]:null;
-    spawnEnemy(run,encounter.zone,kind,x,y,group,encounter.id,index,guardian);
-    if(guardian)say(run,guardian.name+' emerges to defend the '+('seal.'));
+  if(bossRoom(encounter.id)){
+    // Boss entrance, arena lock, and its authored summon location stay intact.
+    for(const [index,kind] of kinds.entries())spawnEnemy(run,encounter.zone,kind,encounter.x,encounter.y,group,encounter.id,index,null);
+  }else{
+    state.pendingSpawns=encounterPending(run,encounter,state,kinds);
+    releaseEncounterScatter(run,encounter,state);
   }
-  if(state.wave===1)say(run,encounter.name+(kinds[0]==='boss'?' awakens.':' • Encounter started.'));
-  else say(run,encounter.name+' • Wave '+state.wave+' of '+encounter.waves.length);
+  if(state.wave===1)say(run,encounter.name+(kinds[0]==='boss'?' awakens.':' encounter started.'));
+  else say(run,encounter.name+' - more creatures emerge.');
 }
 function updateEncounters(run){
   for(const encounter of run.fights){
@@ -1811,8 +1892,17 @@ function updateEncounters(run){
       }
       spawnWave(run,encounter,state);continue;
     }
-    if(!state.active||run.enemies.some(e=>e.encounter===encounter.id&&e.hp>0))continue;
+    if(!state.active)continue;
+    if(state.pendingSpawns?.length){
+      releaseEncounterScatter(run,encounter,state);
+      if(state.pendingSpawns.length)continue; // All promised foes count, even if none are materialized yet.
+    }
+    let alive=0;for(const e of run.enemies)if(e.encounter===encounter.id&&e.hp>0)alive++;
+    const overlap=allowOrdinaryOverlap(run,encounter,state);
+    const remainingLimit=overlap?Math.max(1,Math.min(3,Math.floor((encounter.waves[state.wave-1]?.length??1)*.12))):0;
+    if(alive>remainingLimit)continue;
     if(state.wave===encounter.waves.length){
+      if(alive)continue;
       state.done=true;
       run.progress[encounter.id]=true;
       if(bossRoom(encounter.id))delete run.progress.arena;
@@ -1832,8 +1922,8 @@ function updateEncounters(run){
       }
       continue;
     }
-    // Count from the last kill, so a slow clear never overlaps the next pack.
-    if(!state.next)state.next=run.time+(run.progress.sealSites.some(s=>s.guard===encounter.id)?1.25:1.75);
+    // Only ordinary packs get a short rolling transition; gated/guardian battles retain their clear timing.
+    if(!state.next)state.next=run.time+(overlap?.35:(run.progress.sealSites.some(s=>s.guard===encounter.id)?1.25:1.75));
     if(state.next<=run.time&&living(run,encounter.zone).some(p=>distance(p,encounter)<=encounter.radius+16&&sameRoom(p,encounter.id))){
       state.next=0;
       spawnWave(run,encounter,state);
@@ -1852,7 +1942,7 @@ function planSummons(run,e){
   const alive=run.enemies.filter(a=>a.encounter===e.encounter&&a.hp>0&&a.kind!=='boss').length;
   const count=Math.min(cap-alive,2+e.phase+group);
   if(count<=0)return [];
-  const pool=['wolf','husk','wisp','spider','bat'];
+  const pool=e.zone==='salt'?['crab','medusa','drowned','skater','siren']:['wolf','husk','wisp','spider','bat'];
   return formation(run,{x:e.x,y:e.y,zone:e.zone,id:e.encounter},count,e.castDir,allies,2.5)
     .map((q,i)=>({...q,kind:pool[(i+e.phase-1)%pool.length]}));
 }
@@ -1915,12 +2005,13 @@ function advanceMorcantPhase(run,e){
   Object.assign(e,{pattern:0,cast:null,rush:null,castUntil:0,castStart:0,recoveryUntil:e.transitionUntil,next:e.transitionUntil+.30,stun:0,slow:0,rooted:0,frozen:0,attackAt:-10});
   clearMorcantAttacks(run,e);
   effect(run,e.zone,'bossShift',e.x,e.y,{phase:e.phase,color:e.phase===2?'#bfa0fa':'#ffac70',r:6});
-  say(run,e.phase===2?'Phase II: The Unfettered · Morcant restores his full health.':'Phase III: Last Dark · Morcant restores his full health.');
+  if(e.zone==='salt')say(run,e.phase===2?'Phase II • The Undertow pulls the drowned from the deep.':'Phase III • The Black Tide rises. Find the gaps in the waves.');
+  else say(run,e.phase===2?'Phase II: The Unfettered · Morcant restores his full health.':'Phase III: Last Dark · Morcant restores his full health.');
   const group=Math.max(1,living(run,e.zone).length);
   for(let i=0;i<(e.phase===2?2:3);i++){
     const a=i*2.4+e.phase*.4;
     const x=e.x+Math.cos(a)*7,y=e.y+Math.sin(a)*5;
-    if(passable(e.zone,x,y,run.progress,.3))spawnEnemy(run,e.zone,i%2?'husk':'wisp',x,y,group,e.encounter,e.phase*10+i);
+    if(passable(e.zone,x,y,run.progress,.3))spawnEnemy(run,e.zone,e.zone==='salt'?(i%2?'crab':'medusa'):(i%2?'husk':'wisp'),x,y,group,e.encounter,e.phase*10+i);
   }
 }
 function prepareMorcant(run,e){
@@ -2137,10 +2228,11 @@ function insideOccupiedSeal(run,p){for(const bubble of run.sealSpawnBubbles?.val
 function protectedSealSpawn(run,zone,point){for(const bubble of run.sealSpawnBubbles?.values()??[])if(inSealBubble({...point,zone},bubble,SEAL_SPAWN_BUFFER))return true;return false;}
 function updateRoaming(run){
   if(!run.roamSites?.length)return;
-  const groups=Object.create(null),exploring=Object.create(null);
+  const groups=Object.create(null),exploring=Object.create(null),occupants=Object.create(null);
   const delay=patrolRespawnDelay(run.chapterClock,run.time,enemyLevelScaling(run).averageLevel);
   for(const site of run.roamSites){
     const zone=site.zone??'forest',allPlayers=groups[zone]??=enemyTargets(run,zone);
+    const allOccupants=occupants[zone]??=[...run.players.values()].filter(p=>p.connected&&p.zone===zone);
     if(!allPlayers.length||templeZone(zone))continue;
     // Most side trails lie outside the active camera area. Check range
     // before doing any collision probes, and skip already occupied sites.
@@ -2154,9 +2246,19 @@ function updateRoaming(run){
       if(!respawn&&(member.spawned||member.defeated))continue;
       // Keep the previous corpse slot until the wave is due AND its point is
       // free, rather than spawning directly on a hero or existing living enemy.
-      if(protectedSealSpawn(run,zone,member)||!players.some(p=>distance(p,member)<ROAM_ACTIVATE_RADIUS&&roamLineClear(zone,p,member,run.progress))||allPlayers.some(p=>distance(p,member)<2.4)||run.enemies.some(e=>e.hp>0&&e.zone===zone&&distance(e,member)<1.4)||!passable(zone,member.x,member.y,run.progress,.5))continue;
+      if(!canAdmitEnemy(run,zone,member))continue;
+      if(protectedSealSpawn(run,zone,member)||!players.some(p=>distance(p,member)<ROAM_ACTIVATE_RADIUS&&roamLineClear(zone,p,member,run.progress))||allOccupants.some(p=>distance(p,member)<2.4)||run.enemies.some(e=>e.hp>0&&e.zone===zone&&distance(e,member)<1.4)||!passable(zone,member.x,member.y,run.progress,.5))continue;
+      if(ordinarySpawnBudget(run)<=0)continue;
+      const generation=member.generation+(respawn?1:0);
+      if(member.scatterGeneration!==generation){
+        const random=seeded(scatterSeed(run,'roam'+site.id,generation,index));
+        member.scatterGeneration=generation;
+        member.scatterAt=run.time+(index===0?0:.17+random()*.3);
+      }
+      if(run.time+1e-9<member.scatterAt)continue;
       if(respawn){member.generation++;member.defeated=false;member.defeatedAt=null;}
-      member.spawned=true;
+      delete member.scatterAt;delete member.scatterGeneration;
+      member.spawned=true;spendOrdinarySpawn(run);
       const group=Math.max(1,Math.ceil(players.length*.65));
       const e=spawnEnemy(run,zone,member.kind,member.x,member.y,group,'roam:'+site.id,index);
       e.roamSite=site.id;e.roamMember=index;e.roamGeneration=member.generation;
@@ -2182,38 +2284,51 @@ export function hordePressure(run,clusterSize){
 }
 function updateHordes(run){
   if(run.chapterClock.bossReachedAt!==null||run.completed||run.wipe)return;
-  if(run.time<run.hordeNext)return;
-  const pressure=hordePressure(run),solo=run.partySize===1;
-  run.hordeNext=run.time+pressure.interval;
-  const heroes=[...run.players.values()].filter(p=>p.connected&&!p.down);
-  // Remove distant reinforcements to bound simulation cost; patrols persist.
-  run.enemies=run.enemies.filter(e=>!e.horde||heroes.some(p=>p.zone===e.zone&&distance(e,p)<(solo?25:58)));
+  if(run.time<run.hordeNext||ordinarySpawnBudget(run)<=0)return;
+  const pressure=hordePressure(run),solo=run.partySize===1,slices=3;
+  run.hordeNext=run.time+pressure.interval/slices;
+  const occupants=[...run.players.values()].filter(p=>p.connected),heroes=occupants.filter(p=>!p.down);
+  // Keep the original cleanup rate; tiny spawn pulses must not triple this scan.
+  if(run.time>=(run.hordePruneAt??0)){
+    run.hordePruneAt=run.time+pressure.interval;
+    run.enemies=run.enemies.filter(e=>!e.horde||heroes.some(p=>p.zone===e.zone&&distance(e,p)<(solo?25:58)));
+  }
+  const credits=run.hordeScatterCredits??=new Map(),mixCredits=run.hordeScatterMixCredits??=new Map();
   let count=run.enemies.filter(e=>e.horde&&e.hp>0).length;
   if(count>=pressure.globalCap)return;
   const kinds=PATROL_POOLS;
   const served=[];let spawned=0;
   for(const p of heroes){
     if(cardShield(run,p)||insideOccupiedSeal(run,p))continue;
-    if(count>=pressure.globalCap)break;
+    if(count>=pressure.globalCap||ordinarySpawnBudget(run)<=0)break;
     if(!kinds[p.zone]||templeZone(p.zone)||roamSafe(p,0,p.zone)||(run.progress.shopSites??[]).some(f=>f.zone===p.zone&&distance(f,p)<13)||run.progress.campfireSites.some(f=>f.zone===p.zone&&distance(f,p)<12)||served.some(q=>q.zone===p.zone&&distance(p,q)<16))continue;
     served.push(p);
+    if(!canAdmitEnemy(run,p.zone,p))continue;
     const clusterSize=heroes.filter(h=>h.zone===p.zone&&!cardShield(run,h)&&!insideOccupiedSeal(run,h)&&distance(h,p)<23).length;
     const localPressure=hordePressure(run,clusterSize);
     let nearby=run.enemies.filter(e=>e.hp>0&&e.zone===p.zone&&distance(e,p)<23).length;
-    const batch=Math.min(localPressure.batch,localPressure.localCap-nearby,pressure.globalCap-count);
+    // Fractional credits preserve the old density/average spawn rate for each
+    // nearby party cluster while distributing the old burst into three pulses.
+    const key=p.id,credit=(credits.get(key)??0)+localPressure.batch/slices;
+    const allotment=Math.floor(credit+1e-8);credits.set(key,Math.max(0,credit-allotment));
+    const mixCredit=Math.min(1,(mixCredits.get(key)??0)+1/slices);mixCredits.set(key,mixCredit);
+    const batch=Math.min(allotment,localPressure.localCap-nearby,pressure.globalCap-count,ordinarySpawnBudget(run));
     if(batch<=0)continue;
     // hordeEnemy's role is determined by serial, independently of its
     // species roll. Forecast those slots without consuming spawn RNG.
     const start=run.hordeSerial;
-    const line=mixRegionalPack(Array.from({length:batch},(_,i)=>hordeEnemy(p.zone,start+i,run.seed,0)),p,run.regionRandom);
-    for(let i=0;i<localPressure.batch&&nearby<localPressure.localCap&&count<pressure.globalCap;i++){
+    const line=Array.from({length:batch},(_,i)=>hordeEnemy(p.zone,start+i,run.seed,0));
+    // The region-specific replacement chance is still once per original interval.
+    if(mixCredit>=1-1e-8){mixCredits.set(key,0);mixRegionalPack(line,p,run.regionRandom);}
+    for(let i=0;i<batch&&nearby<localPressure.localCap&&count<pressure.globalCap&&ordinarySpawnBudget(run)>0;i++){
       let spot=null;
       for(let j=0;j<28;j++){
         // Seed the first attempts across the party's path, then try all sides.
         const moving=solo&&j<6&&i<2&&Math.hypot(p.input.x,p.input.y)>.2;
         const a=moving?Math.atan2(p.input.y,p.input.x)+(i?1:-1)*(.18+run.random()*.65):run.random()*Math.PI*2;
         const r=solo?8.5+run.random()*4.5:10+run.random()*5,q={x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r};
-        if(protectedSealSpawn(run,p.zone,q)||!passable(p.zone,q.x,q.y,run.progress,.55)||!roamSameRoom(p.zone,p,q)||!roamLineClear(p.zone,p,q,run.progress)||roamSafe(q,0,p.zone)||run.progress.campfireSites.some(f=>f.zone===p.zone&&distance(f,q)<10)||(run.progress.shopSites??[]).some(f=>f.zone===p.zone&&distance(f,q)<12)||heroes.some(h=>h.zone===p.zone&&distance(h,q)<7)||run.enemies.some(e=>e.hp>0&&e.zone===p.zone&&distance(e,q)<1.4))continue;
+        if(!canAdmitEnemy(run,p.zone,q))continue;
+        if(protectedSealSpawn(run,p.zone,q)||!passable(p.zone,q.x,q.y,run.progress,.55)||!roamSameRoom(p.zone,p,q)||!roamLineClear(p.zone,p,q,run.progress)||roamSafe(q,0,p.zone)||run.progress.campfireSites.some(f=>f.zone===p.zone&&distance(f,q)<10)||(run.progress.shopSites??[]).some(f=>f.zone===p.zone&&distance(f,q)<12)||occupants.some(h=>h.zone===p.zone&&distance(h,q)<7)||run.enemies.some(e=>e.hp>0&&e.zone===p.zone&&distance(e,q)<1.4))continue;
         spot=q;break;
       }
       if(!spot)continue;
@@ -2221,17 +2336,17 @@ function updateHordes(run){
       const planned=line[run.hordeSerial-start];
       const kind=ENEMIES[planned]?.regional?planned:original;
       const e=spawnEnemy(run,p.zone,kind,spot.x,spot.y,1+.12*(clusterSize-1),'horde',run.hordeSerial++);
-      e.horde=true;e.rewardKey='horde/'+run.hordeSerial;count++;nearby++;spawned++;
+      e.horde=true;e.rewardKey='horde/'+run.hordeSerial;count++;nearby++;spawned++;spendOrdinarySpawn(run);
     }
   }
-  // Check for a safe location again promptly after a group leaves a refuge.
-  if(!spawned)run.hordeNext=run.time+1;
+  // No accumulated backlog for separated/disconnected groups or blocked terrain.
+  for(const key of credits.keys())if(!heroes.some(p=>p.id===key)){credits.delete(key);mixCredits.delete(key);}
 }
 function roamPatrol(run,e,dt){
   const home={x:e.homeX,y:e.homeY},a=run.time*.59+e.id*2.399;
   const point=distance(e,home)>6?home:{x:home.x+Math.cos(a)*4.1,y:home.y+Math.sin(a)*4.1};
   const d=distance(e,point);if(d<.3)return;
-  const dir=angle(e,point),step=Math.min(d,ENEMIES[e.kind].speed*dt*.46);
+  const dir=angle(e,point),step=Math.min(d,ENEMIES[e.kind].speed*enemyPatrolScale(e.tier,!!e.guardian||e.kind==='boss')*dt*.46);
   e.facing=dir;move(run,e,Math.cos(dir)*step,Math.sin(dir)*step);
 }
 // Ordinary pursuit uses the current target's class speed. Temporary speed
@@ -2370,7 +2485,7 @@ function updateEnemies(run,dt){
       }
     }
     // Normalize after separation so a dense pack cannot accelerate a unit.
-    const speed=speedFor.get(target.id)*dt*(e.slow>run.time?.42:1)/Math.max(1,Math.hypot(dx,dy));
+    const speed=(speedFor.get(target.id)??0)*enemyPursuitScale(def,e.tier,!!e.guardian||e.kind==='boss')*dt*(e.slow>run.time?.42:1)/Math.max(1,Math.hypot(dx,dy));
     const prevX=e.x,prevY=e.y;
     move(run,e,dx*speed,dy*speed);
     if((dx||dy)&&prevX===e.x&&prevY===e.y){
@@ -2592,7 +2707,7 @@ function activateBeacon(run,p,prop){
   if(run.progress.campfires[prop.id]){say(run,'This campfire is spent for the expedition.',p.id);return;}
   if(run.completed||run.wipe||p.down)return;
   if(campfireCooldown(run,prop)>0){say(run,'Campfire cooling down: '+Math.ceil(campfireCooldown(run,prop))+'s left.',p.id);return;}
-  if(prop.sealId&&!run.progress.seals[prop.sealId]){say(run,'Break the nearby ward-seal before resting.',p.id);return;}
+  if(prop.sealId&&!run.progress.seals[prop.sealId]){say(run,run.chapter===2?'Relight the nearby lighthouse before resting.':'Break the nearby ward-seal before resting.',p.id);return;}
   if(unsafeFire(run,prop)){say(run,'Drive nearby enemies away before resting.',p.id);return;}
   if(run.campfireVote){say(run,'A campfire vote is already in progress.',p.id);return;}
   const required=connectedIds(run);
@@ -2695,20 +2810,21 @@ function interact(run,p,revival,lootTargetId=null){
   }
   const missing=missingPOIs(run,prop);
   if(missing.length){
-    tell('Clear '+missing.map(e=>e.badge?e.badge+' '+e.name:e.name).join(' and ')+' to '+(prop.kind==='seal'?('break ')+prop.name:prop.kind==='portal'?'enter '+prop.name:'unlock '+prop.name)+'.');
+    tell('Clear '+missing.map(e=>e.badge?e.badge+' '+e.name:e.name).join(' and ')+' to '+(prop.kind==='seal'?(run.chapter===2?'relight ':'break ')+prop.name:prop.kind==='portal'?'enter '+prop.name:'unlock '+prop.name)+'.');
     return;
   }
   if(prop.kind==='seal'){
-    if(run.progress.seals[prop.id]){tell(prop.name+(' is already broken.'));return;}
+    if(run.progress.seals[prop.id]){tell(prop.name+(run.chapter===2?' is already lit.':' is already broken.'));return;}
     run.progress.seals[prop.id]=true;
     // The ritual never shortens a wilderness pack's active cooldown.
-    say(run,'The broken seal draws more enemies. Reinforcements intensify.');
+    say(run,run.chapter===2?'The lighthouse draws more enemies. Reinforcements intensify.':'The broken seal draws more enemies. Reinforcements intensify.');
     grantXP(run,60,true);
     const relic=Object.keys(run.progress.seals).length===1;
     sealChests(run,p.zone,prop,relic);
-    say(run,relic?'Your class relic awaits in your own chest.':'A personal chest awaits each hero beside '+('the seal.'));
+    say(run,relic?'Your class relic awaits in your own chest.':'A personal chest awaits each hero beside '+(run.chapter===2?'the lighthouse.':'the seal.'));
     effect(run,p.zone,'burst',prop.x,prop.y,{r:3,color:'#ffc979',seal:prop.id});
-    say(run,prop.name+' broken • '+Object.keys(run.progress.seals).length+' / '+run.progress.activeSeals.length+' ward-seals');
+    if(run.chapter===2)say(run,prop.name+' relit • '+Object.keys(run.progress.seals).length+' / '+run.progress.activeSeals.length);
+    else say(run,prop.name+' broken • '+Object.keys(run.progress.seals).length+' / '+run.progress.activeSeals.length+' ward-seals');
     return;
   }
   if(prop.kind==='portal'){
@@ -2722,7 +2838,7 @@ function interact(run,p,revival,lootTargetId=null){
     p.chargeStartedAt=null;
     p.statuses.evade=run.time+.7;
     {}
-    {}
+    if(p.zone==='salt'&&run.checkpoint.zone!=='salt')run.checkpoint={zone:'salt',...REGIONS.salt.spawn};
     if(p.zone==='temple'&&run.checkpoint.zone!=='temple')run.checkpoint={zone:'temple',...REGIONS.temple.spawn};
     tell(REGIONS[p.zone].name);
     return;
@@ -2795,13 +2911,13 @@ function interact(run,p,revival,lootTargetId=null){
   }
   if(prop.kind==='altar'&&!run.progress.altar){
     {}
-    {}
+    if(run.chapter===2&&!run.encounters.widow.done){tell('Defeat the Brine Widow and her brood first.');return;}
     if(run.chapter===1&&!run.encounters.sanctum.done){tell('Defeat Morcant and his remaining minions first.');return;}
     if(run.bossChest&&!collectBossChest(run,p))return;
     for(const shard of [...run.shardDrops])if(shard.boss&&shard.zone===p.zone)collectShardDrop(run,shard,p);
     // Record distant survivors once for the map-wide light wave. They are
     // banished, not credited as kills or used to trigger more card effects.
-    const outer=run.chapter===1?'forest':'cinder';
+    const outer=run.chapter===1?'forest':run.chapter===2?'coast':'cinder';
     run.restorationEnemies=run.enemies.filter(e=>e.hp>0&&e.zone===outer).slice(0,64)
       .map(e=>({x:roundPosition(e.x),y:roundPosition(e.y),kind:e.kind}));
     run.enemies=[];run.shots=[];run.hazards=[];
@@ -2810,7 +2926,7 @@ function interact(run,p,revival,lootTargetId=null){
     for(const member of run.players.values()){member.metaSettlement={gold:convertibleGold(member)};member.gold-=member.metaSettlement.gold;}
     run.expeditionResults=captureExpeditionResults(run,member=>combatTotals(member,run.time,stats(member,run.time)));
     effect(run,p.zone,'burst',prop.x,prop.y,{r:6,color:'#ffcf78'});
-    say(run,'First Light returns to Hollowwood.');
+    say(run,run.chapter===2?'The Temple of Salt shines. The lighthouses of Gullhaven guide the fleet home.':'First Light returns to Hollowwood.');
     run.cycleVote={required:[...run.players.values()].filter(a=>a.connected).map(a=>a.id),yes:[]};
   }
 }
@@ -2820,13 +2936,14 @@ function retry(run){
   if(run.campfireVote)cancelCampfireVote(run,'The party fell.');
   run.wipe=0;
   run.enemies=[];
-  for(const site of run.roamSites??[])for(const member of site.members)member.spawned=member.defeated;
+  for(const site of run.roamSites??[])for(const member of site.members){member.spawned=member.defeated;delete member.scatterAt;delete member.scatterGeneration;}
+  run.hordeScatterCredits?.clear();run.hordeScatterMixCredits?.clear();delete run.hordePruneAt;delete run.enemyDensity;
   run.shots=[];
   run.techniques=[];
   run.echoes=[];
   run.abilityActors=[];
   run.hazards=[];
-  for(const state of Object.values(run.encounters))if(!state.done)Object.assign(state,{active:false,next:0,wave:0});
+  for(const state of Object.values(run.encounters))if(!state.done){Object.assign(state,{active:false,next:0,wave:0});delete state.pendingSpawns;}
   for(const [index,p] of [...run.players.values()].entries()){
     const x=run.checkpoint.x+(index%3-1)*2.3,y=run.checkpoint.y+Math.floor(index/3)*2.3;
     const spot=passable(run.checkpoint.zone,x,y,run.progress)?{x,y}:run.checkpoint;
@@ -2997,6 +3114,7 @@ export function tick(run,dt) {
     updateAbilityCards(run,p,dt,cardEngine);
   }
   updateAbilityActors(run,dt,cardEngine);
+  run.ordinarySpawnBudget=ORDINARY_SPAWNS_PER_TICK;
   updateEncounters(run);
   updateSealSpawnBubbles(run);
   updateRoaming(run);
@@ -3024,7 +3142,19 @@ export function objective(run,hero=null) {
     {title:'Approach the center',detail:'Move closer to the center to awaken the boss.'}:
     {title:'Gather the party',detail:'Bring everyone inside and revive fallen allies. Waiting for '+fight.waitingFor+'.'};
   {}
-  {}
+  if(run.chapter===2){
+    const remaining=run.progress.sealSites.filter(s=>!run.progress.seals[s.id]);
+    const total=run.progress.activeSeals.length;
+    if(run.progress.altar)return {title:'The tide recedes',detail:'The Temple of Salt shines over Gullhaven.'};
+    if(run.encounters.widow.done)return {title:'Restore the Temple of Salt',detail:'Light the Tideheart Brazier at the north end of the chamber.'};
+    if(run.progress.runes)return {title:'Defeat the Brine Widow',detail:'Rest beyond the gate, then gather the party in the apse to the north.'};
+    if(run.checkpoint.zone==='salt')return run.encounters.choir.done?
+      {title:'Ring the bells • '+run.runes+' / 3',detail:'Read the inscription south of the choir. Ring the three bells in order.'}:
+      {title:'Silence the drowned choir',detail:'Clear the chamber of bells north of the nave.'};
+    if(!remaining.length)return {title:'Enter the Temple of Salt',detail:'Follow the central causeway north to Widow’s Landing.'};
+    const detail=remaining.length>3?'Clear each marked shore and relight its lighthouse.':remaining.map(s=>s.name).join(' · ');
+    return {title:'Relight the lighthouses • '+(total-remaining.length)+' / '+total,detail};
+  }
   if(run.progress.altar)return {title:'First Light restored',detail:'Hollowwood is free. One of five temples shines.'};
   if(run.encounters.sanctum.done)return {title:'Restore the light',detail:'Follow the opened eastern gate into the First Light Sanctuary. Light the Everthorn Brazier to complete the expedition.'};
   if(run.progress.morcantArenaLocked)return {title:'Defeat Morcant',detail:'The roots have sealed the arena. Defeat Morcant and his remaining minions.'};
@@ -3054,7 +3184,7 @@ export function requiredEncounterAreas(run){
   return run.fights.filter(e=>required.has(e.id)).map(e=>{
     const state=run.encounters[e.id];
     const total=e.waves.reduce((n,w)=>n+w.length,0);
-    const unspawned=e.waves.slice(state.wave).reduce((n,w)=>n+w.length,0);
+    const unspawned=(state.pendingSpawns?.length??0)+e.waves.slice(state.wave).reduce((n,w)=>n+w.length,0);
     const remaining=state.done?0:Math.min(total,unspawned+(alive.get(e.id)??0));
     const seal=run.progress.sealSites?.find(s=>s.guard===e.id&&distance(s,e)<.01);
     return {id:e.id,zone:e.zone,x:e.x,y:e.y,radius:e.radius,name:e.name,color:e.color,badge:e.badge,objectiveId:e.objectiveId,sealId:seal?.id,sealName:seal?.name,prerequisite:e.id==='archive'&&!run.encounters.vestibule?.done?'The Sunless Vestibule':e.id==='wickhall'&&!run.progress.runes?'Solve the rune tablets':undefined,total,remaining,status:state.done?'cleared':state.active?'active':routeAvailable(run,e)?'ready':'locked'};
@@ -3067,7 +3197,7 @@ export function sharedSnapshot(run){
   const party=[...run.players.values()].map(a=>({...armorAppearance(a.equipment,a.classId),...afflict.view(a,run.time),level:a.level,weaponId:weaponFor(a).id,weaponRarity:a.equipment.weapon?.rarity??-1,charging:a.chargeStartedAt!=null,charge:a.chargeStartedAt!=null?clamp((run.time-a.chargeStartedAt)*upgradeStats(a,run.time).attackSpeed/weaponFor(a).chargeTime,0,1):0,weaponAttackAt:a.weaponAttackAt,weaponAttackKind:a.weaponAttackKind,poseAction:a.poseAction,poseAt:a.poseAt,id:a.id,name:a.name,classId:a.classId,zone:a.zone,x:a.x,y:a.y,hp:a.hp,maxHp:a.maxHp,down:a.down,reviveTaps:a.reviveTaps??0,reviveGoal:REVIVE_GOAL,connected:a.connected,facing:a.facing,rolling:!!a.dash,...(a.traverse?{traverse:{...a.traverse}}:{}),dashFacing:a.dash?.direction,ward:a.statuses.ward>run.time,cardShield:cardShield(run,a),beast:a.beast,rage:a.statuses.rage>run.time}));
   return {party,objective:objective(run),requiredAreas:requiredEncounterAreas(run),sealRequirements:Object.fromEntries((run.progress.sealSites??[]).map(s=>[s.id,run.progress.seals[s.id]?[]:missingPOIs(run,s)]))};
 }
-const visualEnemyKeys=['id','kind','zone','hp','maxHp','encounter','elite','guardian','summonAt','summonUntil','facing','attackAt','castUntil','castStart','castDir','cast','recoveryUntil','phase','rush','lunge','fan','frozen','rooted','transitionStart','transitionUntil','abilityCurse','widow','saint','pattern','roamSite'];
+const visualEnemyKeys=['id','kind','zone','hp','maxHp','encounter','elite','guardian','tier','summonAt','summonUntil','facing','attackAt','castUntil','castStart','castDir','cast','recoveryUntil','phase','rush','lunge','fan','frozen','rooted','transitionStart','transitionUntil','abilityCurse','widow','saint','pattern','roamSite'];
 const roundPosition=n=>Math.round(n*1000)/1000;
 function visualEnemy(e,now){
  // Never ship pursuit/respawn/XP/simulation-only state to every render client.
@@ -3095,6 +3225,6 @@ export function snapshot(run,p,shared=null){
     checkpoint:run.checkpoint,encounters:run.encounters,requiredAreas:common.requiredAreas,sealRequirements:common.sealRequirements,campfireVote:run.campfireVote?{...run.campfireVote,required:[...run.campfireVote.required],yes:[...run.campfireVote.yes]}:null,
     self:{...(p.dash?{rollTarget:{x:p.dash.tx,y:p.dash.ty,until:p.dash.until}}:{}),level:p.level,xp:p.xp,xpNeeded:xpNeeded(p.level),sigils:p.sigils,shopSeed:p.shopSeed,flaskCapacity:permanentStats(p).flasks,haste:p.statuses.haste,stoneblood:p.statuses.stoneblood,fortune:p.statuses.fortune,upgradeRanks:p.upgradeRanks,unlockedAbilityCards:[...p.unlockedAbilityCards],abilityCooldowns:{...(p.abilityRuntime?.cooldowns??{})},upgradeOffer:p.upgradeOffer,upgradePending:p.upgradePending,upgradeActions:p.upgradeActions,upgradeActionMax:p.upgradeActionMax,upgradeBanished:p.upgradeBanished,metaSettlement:p.metaSettlement,lightshardLoot:p.lightshardLoot,lightshardGainRank:p.metaRanks?.lightshardGain??0,convertibleGold:convertibleGold(p),flasks:p.flasks,equipment:p.equipment,bag:p.bag,cooldown:p.cooldown,stats:stats(p,run.time),combatStats:combatTotals(p,run.time,stats(p,run.time)),shopVisit:p.shopVisit,atShop:atShop(run,p),iron:p.statuses.iron,ember:p.statuses.ember,weaponId:weaponFor(p).id,beast:p.beast,rage:p.statuses.rage},
     claimedShrines:[...p.claimedShrines],
-    nearby:nearby?{kind:nearby.kind,id:nearby.id,...(nearby.kind==='offering'?{cursed:nearby.cursed,offer:p.shrineVisit?.id===nearby.id?shrineOffer(run,p,nearby):null,visit:p.shrineVisit?.id===nearby.id?p.shrineVisit.serial:0}:{}),...(nearby.kind==='revive'?{reviveTaps:nearby.reviveTaps,reviveGoal:REVIVE_GOAL}:{}),requiredPOIs:missingPOIs(run,nearby),name:nearby.kind==='chest'?(nearby.seal?'Open your '+(nearby.relic?'relic':'seal')+' chest':'Open treasure chest'):nearby.name??nearby.item?.name??'Read inscription',amount:nearby.kind==='gold'||nearby.kind==='shard'?nearby.amount:undefined,rarity:nearby.item?.rarity,classId:nearby.item?.classId,weaponId:nearby.item?.weaponId,eligible:!nearby.item||canLoot(p,nearby.item),quickSalvage:salvageAssessment?.allowed,salvageReason:salvageAssessment?.reason,...(nearby.kind==='beacon'?{spent:!!run.progress.campfires[nearby.id],sealed:!!nearby.sealId&&!run.progress.seals[nearby.sealId],restCooldown:Math.ceil(campfireCooldown(run,nearby)),partyNearby:campfireNearbyCount(run,nearby),partyTotal:connectedIds(run).length}:{})}:null,
+    nearby:nearby?{kind:nearby.kind,id:nearby.id,...(nearby.kind==='offering'?{cursed:nearby.cursed,offer:p.shrineVisit?.id===nearby.id?shrineOffer(run,p,nearby):null,visit:p.shrineVisit?.id===nearby.id?p.shrineVisit.serial:0}:{}),...(nearby.kind==='revive'?{reviveTaps:nearby.reviveTaps,reviveGoal:REVIVE_GOAL}:{}),requiredPOIs:missingPOIs(run,nearby),name:nearby.kind==='chest'?(nearby.seal?'Open your '+(nearby.relic?'relic':run.chapter===2?'lighthouse':'seal')+' chest':'Open treasure chest'):nearby.name??nearby.item?.name??'Read inscription',amount:nearby.kind==='gold'||nearby.kind==='shard'?nearby.amount:undefined,rarity:nearby.item?.rarity,classId:nearby.item?.classId,weaponId:nearby.item?.weaponId,eligible:!nearby.item||canLoot(p,nearby.item),quickSalvage:salvageAssessment?.allowed,salvageReason:salvageAssessment?.reason,...(nearby.kind==='beacon'?{spent:!!run.progress.campfires[nearby.id],sealed:!!nearby.sealId&&!run.progress.seals[nearby.sealId],restCooldown:Math.ceil(campfireCooldown(run,nearby)),partyNearby:campfireNearbyCount(run,nearby),partyTotal:connectedIds(run).length}:{})}:null,
   };
 }

@@ -1,6 +1,6 @@
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-1';
-import { MAPS, seeded } from './world.js?build=portfolio-demo-1';
-import { mountainTier } from './roaming.js?build=portfolio-demo-1';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-2chap-121';
+import { MAPS, seeded } from './world.js?build=portfolio-demo-2chap-121';
+import { mountainTier } from './roaming.js?build=portfolio-demo-2chap-121';
 
 const names={
   forest:['Thornlight Shrine','Shrine of the Pale Hart','Hallowed Yew','Shrine of the Lost Lantern','Blackroot Shrine'],
@@ -37,7 +37,7 @@ function clearings(zone){
   // between nodes, including corners of circular collision footprints.
   for(const list of blockerCells.values())for(const p of list)exclude(blocked,w,h,p,p.r+.65);
   for(const p of props){
-    exclude(occupied,w,h,p,p.id?14:large.has(p.kind)?8:4.25);
+    exclude(occupied,w,h,p,p.id?14:large.has(p.kind)?8:zone==='coast'?3.25:4.25);
     if(p.arrival&&['ladder','drop'].includes(p.kind))exclude(occupied,w,h,p.arrival,10);
   }
   exclude(occupied,w,h,spawn,23);
@@ -52,7 +52,7 @@ function clearings(zone){
   const ladders=new Map(props.filter(p=>p.kind==='ladder').map(p=>[p.y*w+p.x,p.arrival.y*w+p.arrival.x]));
   // The coast has narrow, winding sandbars. Use every node there and keep
   // a three-unit landing circle. Other biomes have room for four.
-  const radius=4;
+  const radius=zone==='coast'?3:4;
   const out=[];
   for(let head=0;head<n;head++){
     const i=queue[head],x=i%w,y=Math.floor(i/w);
@@ -90,7 +90,7 @@ export function placeShrines(run){
   const rng=seeded(Math.imul(chapterSeed^0x967cb617,0x9e3779b9));
   const curses=seeded(Math.imul(chapterSeed^0x8c07ebd5,0x85ebca6b));
   const count=3+Math.floor(rng()*3),result=[];
-  const zones=['forest','cave'];
+  const zones=run.chapter===2?['coast']:['forest','cave'];
   const candidates=Object.fromEntries(zones.map(z=>[z,pool(run,z)]));
   for(let i=0;i<count;i++){
     const zone=zones[i]??zones[0];

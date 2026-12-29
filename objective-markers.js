@@ -1,7 +1,7 @@
-import {pinnedObjective} from './poi-markers.js?build=portfolio-demo-1';
-import {mountainTier} from './roaming.js?build=portfolio-demo-1';
+import {pinnedObjective} from './poi-markers.js?build=portfolio-demo-2chap-121';
+import {mountainTier} from './roaming.js?build=portfolio-demo-2chap-121';
 import {ashKeyForged,nextKiln} from './demo-absent.js';
-import {REGIONS} from './world.js?build=portfolio-demo-1';
+import {REGIONS} from './world.js?build=portfolio-demo-2chap-121';
 
 function nextPortal(from,to,regions){
  if(from===to)return null;
@@ -50,16 +50,16 @@ export function objectiveTargets(state,hero,regions=REGIONS){
    if(portal)return [{...portal,marker:'route',label:portal.name,color:focus.color,count:1}];
  }
  {}
- const final=state.encounters?.sanctum?.done;
+ const final=chapter===2?state.encounters?.widow?.done:state.encounters?.sanctum?.done;
  if(final){
-  const finalZone='temple';
+  const finalZone=chapter===2?'salt':'temple';
   if(zone!==finalZone){
    const portal=nextPortal(zone,finalZone,regions);
    return portal?[{...portal,marker:'final',label:portal.name,count:1}]:[];
   }
   // The sanctuary is east of the arena; the actual entrance is the safe waypoint.
   const gate=chapter===1&&prop(regions,'temple','firstLightGate');
-  const altar=prop(regions,finalZone,'altar');
+  const altar=prop(regions,finalZone,chapter===2?'saltAltar':'altar');
   const target=gate&&hero.x<gate.x+3?gate:altar;
   return target?[{...target,marker:'final',label:target===gate?'First Light Sanctuary':target.name,count:1}]:[];
  }
@@ -84,8 +84,8 @@ export function objectiveTargets(state,hero,regions=REGIONS){
   }
  }
  // Once all required seals are cleared, guide the party toward the temple entrance.
- if(!remaining.length&&active.size&&zone!==('temple')){
-  const portal=nextPortal(zone,'temple',regions);
+ if(!remaining.length&&active.size&&zone!==(chapter===2?'salt':'temple')){
+  const portal=nextPortal(zone,chapter===2?'salt':'temple',regions);
   if(portal)routed.set(portal.id,{...portal,marker:'route',label:portal.name,count:1});
  }
  return targets.concat([...routed.values()]);

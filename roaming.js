@@ -1,6 +1,6 @@
 
-import {REGIONS,MAPS,MAP_SCALE,seeded,distance,passable,tileAt} from './world.js?build=portfolio-demo-1';
-import {PATROL_POOLS,balancePatrolPack} from './enemy-mix.js?build=portfolio-demo-1';
+import {REGIONS,MAPS,MAP_SCALE,seeded,distance,passable,tileAt} from './world.js?build=portfolio-demo-2chap-121';
+import {PATROL_POOLS,balancePatrolPack} from './enemy-mix.js?build=portfolio-demo-2chap-121';
 
 export const ROAM_ACTIVATE_RADIUS=22;
 const forest=REGIONS.forest;
@@ -13,7 +13,7 @@ export function roamSafe(p,padding=0,zone=p.zone??'forest'){
 // Patrols do not cross a temple gate into the next room, even after unlock.
 const templeRoom=y=>y<23*MAP_SCALE?0:y<37*MAP_SCALE?1:y<46*MAP_SCALE?2:3;
 export function mountainTier(y){return y>=278?0:y>=166?1:2;}
-export function roamSameRoom(zone,a,b){return zone!=='temple'||templeRoom(a.y)===templeRoom(b.y);}
+export function roamSameRoom(zone,a,b){return zone==='ash'||zone==='salt'?(a.y<89)===(b.y<89):zone!=='temple'||templeRoom(a.y)===templeRoom(b.y);}
 export function roamLineClear(zone,a,b,progress){
   if(!roamSameRoom(zone,a,b))return false;
   if(zone==='forest')return true;
@@ -48,7 +48,11 @@ function candidateBins(){
 }
 const kinds=PATROL_POOLS.forest;
 export function placeRoamSites(run){
-  {}
+  if(run.chapter===2||run.chapter===3){
+    const patrols=[];
+    addRegionalPatrols(run,'coast',patrols);
+    return patrols;
+  }
   const rand=seeded(run.seed^0x7ec5a896),sites=[],fights=run.fights.filter(e=>e.zone==='forest');
   const safe=p=>!roamSafe(p,3)&&(run.progress.shopSites??[]).every(shop=>shop.zone!=='forest'||distance(shop,p)>=20)&&fights.every(e=>distance(e,p)>=e.radius+ROAM_ACTIVATE_RADIUS+2)&&
     run.progress.campfireSites.every(f=>f.zone!=='forest'||distance(f,p)>=17)&&

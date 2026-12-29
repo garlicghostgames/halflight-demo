@@ -1,7 +1,7 @@
-import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-1';
-import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-1';
-import {regionalTheme} from './regional-packs.js?build=portfolio-demo-1';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-1';
+import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-2chap-121';
+import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-2chap-121';
+import {regionalTheme} from './regional-packs.js?build=portfolio-demo-2chap-121';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-2chap-121';
 
 // The server owns the complete pulse. Warnings and hit windows use the same
 // run clock in each client, regardless of local animation or network speed.
@@ -15,7 +15,13 @@ const forest={
   curse:field('cursed-graves','shadow','rot',2.45,1.45,1.9,9,12)
 };
 const regions={forest,
-cave:forest};
+cave:forest,
+coast:{
+    water:field('riptide-surges','water','drenched',2.6,1.35,.7,7,13,2.4),
+    slow:field('sucking-silt','earth','slowed',2.95,1.15,2.5,8,7,-1.3),
+    freezing:field('rime-vents','ice','chilled',2.25,1.5,.68,7,16),
+    curse:field('drowned-relics','shadow','weakened',2.55,1.55,1.8,9,12)
+  }};
 export const REGION_HAZARDS=Object.fromEntries(Object.values(regions).flatMap(region=>Object.values(region).map(d=>[d.kind,d])));
 
 // Keep the encounter links and per-pulse victim list off the wire.
@@ -98,7 +104,7 @@ export function placeRegionHazards(run){
   }
   // A camp or a busy chest cluster can crowd out an entire coastal theme.
   // Retry closer to known walkable anchors, keeping every safety check.
-  const outdoor='forest';
+  const outdoor=run.chapter===2?'coast':'forest';
   const missing=new Set(Object.values(regions[outdoor]).map(d=>d.kind));
   for(const h of placed)if(h.zone===outdoor)missing.delete(h.kind);
   if(missing.size)for(const anchor of [...run.fights,...patrols]){

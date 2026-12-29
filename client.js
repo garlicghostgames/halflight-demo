@@ -1,6 +1,7 @@
-import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-1';
+import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-2chap-121';
+import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-2chap-121';
 const mobileBudget=useMobileBudget();
-import './ue-glyphs.js?build=portfolio-demo-1';
+import './ue-glyphs.js?build=portfolio-demo-2chap-121';
 // Legacy icons remain a fallback when an HD card atlas fails on the browser.
 document.addEventListener('error',ev=>{
  const img=ev.target;
@@ -11,51 +12,51 @@ document.addEventListener('error',ev=>{
  for(const [k,v] of Object.entries(values))img.setAttribute(k,v);
  img.setAttribute('href',cover);
 },true);
-import {syncStatusHUD} from './status-art.js?build=portfolio-demo-1';
-import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-1';
-import {createRestoration} from './restoration.js?build=portfolio-demo-1';
-import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-1';
-import {titleScenes} from './title-scenes.js?build=portfolio-demo-1';
-import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-1';
-import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-1';
-import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-1';
-import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-1';
-import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-1';
-import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-1';
-import {healingTarget} from './healing-target.js?build=portfolio-demo-1';
-import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-1';
-import {createSaveManager} from './save-ui.js?build=portfolio-demo-1';
-import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-1';
-import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-1';
-import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-1';
-import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-1';
-import { migrateStorage } from './branding.js?build=portfolio-demo-1';
-import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-1';
-import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-1';
+import {syncStatusHUD} from './status-art.js?build=portfolio-demo-2chap-121';
+import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-2chap-121';
+import {createRestoration} from './restoration.js?build=portfolio-demo-2chap-121';
+import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-2chap-121';
+import {titleScenes} from './title-scenes.js?build=portfolio-demo-2chap-121';
+import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-2chap-121';
+import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-2chap-121';
+import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-2chap-121';
+import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-2chap-121';
+import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-2chap-121';
+import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-2chap-121';
+import {healingTarget} from './healing-target.js?build=portfolio-demo-2chap-121';
+import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-2chap-121';
+import {createSaveManager} from './save-ui.js?build=portfolio-demo-2chap-121';
+import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-2chap-121';
+import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-2chap-121';
+import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-2chap-121';
+import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-2chap-121';
+import { migrateStorage } from './branding.js?build=portfolio-demo-2chap-121';
+import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-2chap-121';
+import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-2chap-121';
 import { drawCampaignArt } from './demo-absent.js';
-import { drawBindings } from './controller-map.js?build=portfolio-demo-1';
-import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-1';
-import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-1';
-import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-1';
-import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-1';
-import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-1';
-import * as art from './art.js?build=portfolio-demo-1';
-import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-1';
-import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-1';
-import { itemIcon } from './item-art.js?build=portfolio-demo-1';
-import { weaponFor } from './weapons.js?build=portfolio-demo-1';
-import { CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-1';
-import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-1';
-import { setScoreScene } from './music.js?build=portfolio-demo-1';
-import { scoreScene } from './score.js?build=portfolio-demo-1';
-import { bossRead } from './morcant.js?build=portfolio-demo-1';
-import { floorName } from './arena.js?build=portfolio-demo-1';
+import { drawBindings } from './controller-map.js?build=portfolio-demo-2chap-121';
+import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-2chap-121';
+import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-2chap-121';
+import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-2chap-121';
+import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-2chap-121';
+import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-2chap-121';
+import * as art from './art.js?build=portfolio-demo-2chap-121';
+import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-2chap-121';
+import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-2chap-121';
+import { itemIcon } from './item-art.js?build=portfolio-demo-2chap-121';
+import { weaponFor } from './weapons.js?build=portfolio-demo-2chap-121';
+import { CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-2chap-121';
+import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-2chap-121';
+import { setScoreScene } from './music.js?build=portfolio-demo-2chap-121';
+import { scoreScene } from './score.js?build=portfolio-demo-2chap-121';
+import { bossRead } from './morcant.js?build=portfolio-demo-2chap-121';
+import { floorName } from './arena.js?build=portfolio-demo-2chap-121';
 import { saintRead } from './demo-absent.js';
-import { widowRead } from './demo-absent.js';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-ui2';
-import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-1';
-import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-1';
-import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-1';
+import { widowRead } from './coast-combat.js?build=portfolio-demo-2chap-121';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-2chap-121';
+import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-2chap-121';
+import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-2chap-121';
+import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-2chap-121';
 
 const { createView, drawHero, drawMap, mapPoints }=art;
 
@@ -91,6 +92,8 @@ let selectedClass='',classChangePending=false,requestedClass='';
 let classProgress=readClassProgress(localStorage),classUnlockChoice='',classUnlockPending=false,classProgressQueue=Promise.resolve();
 let difficultyProgress=readDifficultyProgress(localStorage,classProgress.completed.length),difficultyQueue=Promise.resolve();
 let metaProfile=readMetaProfile(localStorage),metaQueue=Promise.resolve(),metaBusy=false,lastMetaKey='';
+const runSlotKind='demo';
+let savedRun=null,savedRunHeader=null,runSlotLoaded=false,runSlotBusy=false,runSlotChecking=false,runSlotError='',discardRunConfirm=false;
 let session=null;
 let events=null,lobby=null,state=null,networkInfo=null,levelLoad=null;
 const DEFAULT_CHAPTER=0; // Hollowwood. Active lobbies follow the host instead.
@@ -101,9 +104,9 @@ const inSelection=()=>!!(lobby?.preparing&&!lobby.choosingChapter)||soloSelectin
 const isPreparing=()=>choosingChapter()||inSelection();
 const canChooseChapter=()=>!lobby||lobby.choosingChapter&&lobby.id===lobby.host;
 const chapterProfile=()=>lobby?.partyProgress??difficultyProgress;
-const chapterIndex=packet=>packet?.chapter===3?2:packet?.chapter===2?1:0;
-const chapterAvailable=index=>index===0;
-const chapterOpen=index=>index===0;
+const chapterIndex=packet=>packet?.chapter===2?1:0;
+const chapterAvailable=index=>index===0||index===1;
+const chapterOpen=index=>chapterUnlocked(chapterProfile(),index+1);
 const chapterDifficulties=Array(5).fill('halflight');
 let pending=false,lastInput='',inFlight=false,chargeHeld=false,cancelCharge=false,touchAim=false,stick={x:0,y:0},showedWin=false,wipeOverlay=false;
 let mouse={x:innerWidth*.55,y:innerHeight*.48},lastFrame=performance.now(),inviteOrigin=null;
@@ -283,7 +286,7 @@ async function connect(){
   const info=await getNetworkInfo();
   if(selected!==session)return;
   if(info.browserHost){
-    const engine=await import('./simulation.js?build=portfolio-demo-1');
+    const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');
     if(selected!==session)return;
     events=new BrowserHostTransport({
       session:selected,request:api,engine,unrealLoadout:metaProfile.unlockedAbilityCards??[],unrealRanks:metaProfile.ranks,waitForLevel:true,onLevelStart:room=>beginLevelLoad(chapterIndex(room)),
@@ -359,14 +362,14 @@ function renderRestoration(now){
     draw(ctx,w,h,t,reduced);
   }catch(error){console.warn('Restoration interrupted',error);endRestoration();}
 }
-function resetSession(){
+function resetSession({preserveRun=false}={}){
   shrinePanel.close();
   endRestoration();
   endLevelLoad();
   view.resetGuestMotion();
   combatTimeline.reset(combat,sound);
   clearTimeout(cycleQuitTimer);cycleQuitTimer=0;cycleSending=false;
-  if(state)void syncMetaRewards(state,true);
+  if(state&&!preserveRun)void syncMetaRewards(state,true);
   events?.close();
   events=null;session=null;lobby=null;state=null;soloSelecting=false;soloChoosing=false;readyPending=false;showedWin=false;wipeOverlay=false;lastNote=0;lastHudAt=-Infinity;
   write(sessionStorage,'halflight-demo-session-v5',null);
@@ -383,6 +386,7 @@ function resetSession(){
   setText('front-error','');selectFrontTab('play');selectChapter(DEFAULT_CHAPTER);refreshMetaUI();
 }
 async function leave(){
+  if(runSlotBusy)return;
   if(state)await syncMetaRewards(state,true);
   try{if(session)await command('leave');}catch{}
   resetSession();
@@ -624,7 +628,7 @@ function updateClassCards(){
   }
 }
 const roman=['I','II','III','IV','V'];
-const chapterDescriptions=['Cross the haunted forest and rekindle the Everthorn Brazier.'];
+const chapterDescriptions=['Cross the haunted forest and rekindle the Everthorn Brazier.','Restore the lighthouses and defeat the Brine Widow.'];
 const cards=TEMPLES.map((temple,index)=>{
   const locked=!chapterAvailable(index),card=create('button','campaign-card');card.type='button';card.dataset.available=String(!locked);card.dataset.chapter=String(index+1);
   card.setAttribute('aria-label','Chapter '+roman[index]+': '+temple.land+', '+temple.name+'. '+chapterDescriptions[index]+(locked?', Coming Soon':', Available'));
@@ -664,7 +668,7 @@ function renderDifficulty(){
  for(const b of box.children){const id=b.dataset.difficulty,locked=!difficultyUnlocked(profile,selectedChapter+1,id),cleared=difficultyCleared(profile,selectedChapter+1,id);b.setAttribute('aria-pressed',String(id===current));b.disabled=!canChooseChapter()||locked;b.dataset.locked=String(locked);b.title=difficultyDescription(difficultyFor(id))+(locked?' · '+difficultyRequirement(id):cleared?' · Cleared on this chapter':'');b.setAttribute('aria-label',b.title);b.querySelector('small').textContent=locked?'🔒 '+(id==='eclipsed'?'Clear Halflight':'Clear Eclipsed'):difficultyFor(id).label+(cleared?' · Cleared':'');}
 }
 const playTitleScene=titleScenes(document.querySelector('#front .hero'));
-const chapterThemes=['green'];
+const chapterThemes=['green','blue'];
 function refreshChapterCards(){
   cards.forEach((card,i)=>{
     const locked=!chapterOpen(i),future=!chapterAvailable(i),badge=card.querySelector('.campaign-locked'),status=card.querySelector('.campaign-available');
@@ -766,8 +770,8 @@ selectCard(selectedClass);
 function updateSoloStart(){
   const b=$('solo-start'),entry=$('solo-continue');if(!b)return;
   const unlocked=classUnlocked(classProgress,selectedClass),playable=chapterOpen(selectedChapter);
-  const allowed=!pending&&!session&&playable&&difficultyUnlocked(difficultyProgress,selectedChapter+1,chapterDifficulties[selectedChapter]);
-  b.disabled=!allowed||!soloSelecting||!unlocked;entry.disabled=!allowed;
+  const allowed=runSlotLoaded&&!savedRun&&!runSlotBusy&&!pending&&!session&&playable&&difficultyUnlocked(difficultyProgress,selectedChapter+1,chapterDifficulties[selectedChapter]);
+  b.disabled=!allowed||!soloSelecting||!unlocked;entry.disabled=!allowed;  show("resume-expedition",!!savedRunHeader);show("discard-expedition",!!savedRun);show("expedition-slot-status",!!savedRun||!!runSlotError);$("resume-expedition").disabled=!!session||pending||runSlotBusy||!runSlotLoaded;$("discard-expedition").disabled=!!session||pending||runSlotBusy||!runSlotLoaded;
   setText('solo-entry-hint',playable?'Enter '+TEMPLES[selectedChapter].land+' on '+difficultyFor(chapterDifficulties[selectedChapter]).name+'.':chapterRequirement(selectedChapter+1));
   setText('solo-selection-class',unlocked?'Selected: '+CLASSES[selectedClass].name:'Choose an available class.');
   setText('solo-hint',!playable?chapterRequirement(selectedChapter+1):!unlocked?'Choose a class to begin.':'Enter '+TEMPLES[selectedChapter].land+' as '+CLASSES[selectedClass].name+'.');
@@ -781,7 +785,7 @@ function selectPartyMode(mode,focus=false){
     const tab=$(item+'-tab');tab.setAttribute('aria-selected',String(mode===item));
     show(item+'-options',mode===item);
   }
-  updateSoloStart();if(focus)$(mode+'-tab').focus({preventScroll:true});
+  updateSoloStart();if(mode==='solo'&&!runSlotLoaded)void refreshRunSlot();if(focus)$(mode+'-tab').focus({preventScroll:true});
   meName.removeAttribute('aria-invalid');frontError.textContent='';
 }
 const partyModes=['solo'];
@@ -793,15 +797,72 @@ selectPartyMode('solo');
 meName.addEventListener('input',()=>{meName.removeAttribute('aria-invalid');frontError.textContent='';});
 meName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();enter(partyMode,roomCode.value);}});
 async function startSolo(){
- if(pending||session||!soloSelecting||partyMode!=='solo'||!chapterOpen(selectedChapter)||!classUnlocked(classProgress,selectedClass)||!difficultyUnlocked(difficultyProgress,selectedChapter+1,chapterDifficulties[selectedChapter]))return;
+ if(!runSlotLoaded||savedRun||runSlotBusy||pending||session||!soloSelecting||partyMode!=='solo'||!chapterOpen(selectedChapter)||!classUnlocked(classProgress,selectedClass)||!difficultyUnlocked(difficultyProgress,selectedChapter+1,chapterDifficulties[selectedChapter]))return;
  pending=true;updateSoloStart();frontError.textContent='';unlockSound();
  try{const load=beginLevelLoad(selectedChapter);await load.painted;
  await metaQueue;await difficultyQueue;if(levelLoad!==load)return;
- metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-1');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
+ metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
  catch(error){resetSession();frontError.textContent='Could not start solo: '+error.message;}
  finally{pending=false;updateSoloStart();refreshMetaUI();}
 }
 $('solo-start').onclick=startSolo;
+function displaySavedRun(){
+  show('expedition-slot-status',!!savedRun||!!runSlotError);
+  if(savedRunHeader){const {run,ownerId}=savedRunHeader,p=run.players.get(ownerId);setText('expedition-slot-status',TEMPLES[run.chapter-1].land+' • '+CLASSES[p.classId].name+' • Lv '+p.level);}
+  else if(savedRun)setText('expedition-slot-status','Saved expedition is incompatible or damaged. Discard to start a new one.');
+  else if(runSlotError)setText('expedition-slot-status',runSlotError+' Select Solo again to retry.');
+  setText('discard-expedition',discardRunConfirm?'Confirm discard (cannot undo)':'Discard saved expedition');
+  updateSoloStart();
+}
+async function refreshRunSlot(){
+  if(runSlotChecking||runSlotBusy)return;runSlotChecking=true;runSlotLoaded=false;runSlotError='';
+  try{savedRun=await readRunSlot(runSlotKind);savedRunHeader=null;if(savedRun)try{savedRunHeader=decodeRunSave(savedRun,{kind:runSlotKind});}catch{};runSlotLoaded=true;}
+  catch(error){runSlotLoaded=false;runSlotError='Expedition storage: '+error.message;}
+  finally{runSlotChecking=false;displaySavedRun();}
+}
+$('discard-expedition').onclick=async()=>{
+ if(!savedRun||runSlotBusy||session||partyMode!=='solo'||!runSlotLoaded)return;
+ if(!discardRunConfirm){discardRunConfirm=true;displaySavedRun();return;}
+ runSlotBusy=true;displaySavedRun();
+ try{await consumeRunSlot(runSlotKind,savedRun);savedRun=null;savedRunHeader=null;discardRunConfirm=false;}
+ catch(error){frontError.textContent=error.message;}
+ finally{runSlotBusy=false;displaySavedRun();}
+};
+$('save-run-exit').onclick=async()=>{
+ if(runSlotBusy||!runSlotLoaded||savedRun||session?.solo!==true||!(events instanceof BrowserHostTransport)||events.solo!==true||!state||state.completed||state.wipe||levelLoad||events.levelGate)return;
+ const host=events;runSlotBusy=true;stopInput(true);host.suspended=true;
+ $('save-run-exit').disabled=true;$('leave-run').disabled=true;$('close-help').disabled=true;show('run-save-status',true);setText('run-save-status','Saving expedition…');
+ let committed=false;
+ try{
+  await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
+  const serialized=encodeRunSave(host.run,{ownerId:session.id,kind:runSlotKind});
+  const header=decodeRunSave(serialized,{kind:runSlotKind});
+  await writeRunSlot(runSlotKind,serialized);committed=true;
+  savedRun=serialized;savedRunHeader=header;discardRunConfirm=false;
+  resetSession({preserveRun:true});displaySavedRun();
+ }catch(error){if(!committed){host.suspended=false;setText('run-save-status','Save failed: '+error.message);}else{host.close();frontError.textContent='Expedition saved. Return to Solo to resume.';}}
+ finally{runSlotBusy=false;$('save-run-exit').disabled=false;$('leave-run').disabled=false;$('close-help').disabled=false;displaySavedRun();}
+};
+$('resume-expedition').onclick=async()=>{
+ if(!savedRunHeader||!runSlotLoaded||runSlotBusy||session||partyMode!=='solo')return;
+ runSlotBusy=true;pending=true;displaySavedRun();frontError.textContent='';
+ try{
+  const {run,ownerId}=decodeRunSave(savedRun,{kind:runSlotKind});
+  const load=beginLevelLoad(run.chapter-1);await load.painted;await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
+  if(levelLoad!==load)throw new Error('Loading interrupted.');
+  const engine=await import('./simulation.js?build=portfolio-demo-2chap-121');
+  session={id:ownerId,solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});
+  events.suspended=true;events.resumeSolo(run);
+  const host=events;host.sendSnapshots(performance.now(),true);
+  await new Promise((resolve,reject)=>{const until=performance.now()+90000;const check=()=>{if(levelLoad!==load||events!==host||!host.suspended||load.error||performance.now()>until)reject(new Error('Could not prepare saved expedition.'));else if(load.ready)resolve();else setTimeout(check,50);};check();});
+  // Scene is prepared while the save remains durable. Disable cancellation during the atomic consume.
+  $('level-return').disabled=true;clearTimeout(load.escape);show('level-return',false);
+  await consumeRunSlot(runSlotKind,savedRun);
+  savedRun=null;savedRunHeader=null;discardRunConfirm=false;events.suspended=false;events.frameAt=performance.now();events.advance();
+ }catch(error){resetSession({preserveRun:true});frontError.textContent='Could not resume: '+error.message;}
+ finally{runSlotBusy=false;pending=false;$('level-return').disabled=false;displaySavedRun();refreshMetaUI();}
+};
+void refreshRunSlot();
 $('solo-continue').onclick=()=>{
   if($('solo-continue').disabled||session)return;
   soloChoosing=true;
@@ -927,7 +988,7 @@ $('lobby-action').onclick=async()=>{
 $('leave-lobby').onclick=()=>setLobbyExit($('selection-leave-confirm').hidden,true);
 $('host-ready').onclick=()=>void toggleLobbyReady();
 async function toggleLobbyReady(){if(!lobby||readyPending||classChangePending||!selectedClass||!classUnlocked(classProgress,selectedClass))return;readyPending=true;try{const result=await command('setup',{classId:selectedClass,ready:!lobby.players.find(p=>p.id===lobby.id)?.ready});if(result.lobby)drawLobby(result.lobby);}catch(error){sessionText(error.message);}finally{readyPending=false;if(lobby)drawLobby(lobby);updateClassCards();}}
-function requestLeave(){if(!state||$('leave-confirm-dialog').open)return;setText('leave-confirm-party',state.party.filter(p=>p.connected).length>1?'Other party members keep playing.':'Your solo expedition stays paused while you decide.');$('leave-confirm-dialog').showModal();stopInput();$('leave-stay').focus({preventScroll:true});}
+function requestLeave(){if(runSlotBusy||!state||$('leave-confirm-dialog').open)return;setText('leave-confirm-party',state.party.filter(p=>p.connected).length>1?'Other party members keep playing.':'Your solo expedition stays paused while you decide.');$('leave-confirm-dialog').showModal();stopInput();$('leave-stay').focus({preventScroll:true});}
 function cancelLeave(){if($('leave-confirm-dialog').open)$('leave-confirm-dialog').close();stopInput();if(controls.open)$('leave-run').focus({preventScroll:true});else $('outcome-actions').querySelector('button')?.focus({preventScroll:true});}
 $('leave-run').onclick=requestLeave;
 $('leave-stay').onclick=cancelLeave;
@@ -1178,13 +1239,13 @@ function interactionText(near){
   if(near.kind==='valve')return state.progress.runes?'Pipes cooled':'Turn '+near.name+' wheel · '+(state.progress.valves[Number(near.id.at(-1))]?'Hot':'Cool');
   if(near.kind==='merchant')return state.chapter>1?'Trade at '+near.name:'Trade with Orrin';
   if(near.kind==='portal')return 'Enter '+near.name.replace('Return to ','');
-  if(near.kind==='beacon')return near.spent?'Campfire spent: '+near.name:near.sealed?('Break the nearby ward-seal first'):near.restCooldown>0?'Campfire cooling down: '+near.restCooldown+'s':near.partyNearby<near.partyTotal?'Gather the party ('+near.partyNearby+'/'+near.partyTotal+')':'Rest at '+near.name;
+  if(near.kind==='beacon')return near.spent?'Campfire spent: '+near.name:near.sealed?(state.chapter===2?'Relight the nearby lighthouse first':'Break the nearby ward-seal first'):near.restCooldown>0?'Campfire cooling down: '+near.restCooldown+'s':near.partyNearby<near.partyTotal?'Gather the party ('+near.partyNearby+'/'+near.partyTotal+')':'Rest at '+near.name;
   if(near.kind==='npc')return 'Speak with '+near.name;
   if(near.kind==='cache')return 'Open '+near.name;
   if(near.kind==='bell')return 'Ring the '+near.name+' bell';
   if(near.kind==='rune')return 'Touch the '+near.name+' rune';
   if(near.kind==='brazier'||near.kind==='altar')return 'Light '+near.name;
-  if(near.kind==='seal')return 'Break '+near.name;
+  if(near.kind==='seal')return state.chapter===2?'Relight '+near.name:'Break '+near.name;
   return near.name;
 }
 let campfireVoteId=null,campfireSending=false;
@@ -1380,7 +1441,7 @@ function endLevelLoad(){
   lastFrame=performance.now();
   if(state)canvas.focus({preventScroll:true});
 }
-$('level-return').onclick=()=>void leave();
+$('level-return').onclick=()=>{if($('level-return').disabled)return;if(runSlotBusy&&pending){resetSession({preserveRun:true});return;}void leave();};
 function checkLevelParty(){
   if(!levelLoad?.ready)return;
   const group=state.levelLoad;
@@ -1424,7 +1485,7 @@ async function prepareLevelScene(packet){
     checkLevelParty();
   }catch(error){
     if(!current())return;
-    console.error('Level preparation failed',error);
+    load.error=error;console.error('Level preparation failed',error);
     setText('level-message','Could not prepare this chapter.');
     show('level-return',true);
   }
@@ -1625,8 +1686,8 @@ function drawOutcome(won){
   if(won){show('meta-run-reward',true);setText('meta-run-reward',metaRewardText(state));}
   const chapter=chapterIndex(state);
   setText('outcome-kicker',won?'CHAPTER '+roman[chapter]+' COMPLETE':'THE PARTY FELL');
-  setText('outcome-title',won?(chapter===1?'The Tide Recedes':'First Light Restored'):'Darkness closed in');
-  setText('outcome-text',won?(chapter===1?'The Brine Widow has fallen. The bells of the Temple of Salt guide ships home.':'Morcant has fallen. Hollowwood’s temple is lit.')+' Expedition time '+timeText(state.completed)+'.':'Regroup at the last fire with your gear and completed objectives.');
+  setText('outcome-title',won?(chapter===2?'Embers of Dawn':chapter===1?'The Tide Recedes':'First Light Restored'):'Darkness closed in');
+  setText('outcome-text',won?(chapter===2?'The Furnace Saint has fallen. A single flame burns for the lost in the Temple of Ash.':chapter===1?'The Brine Widow has fallen. The bells of the Temple of Salt guide ships home.':'Morcant has fallen. Hollowwood’s temple is lit.')+' Expedition time '+timeText(state.completed)+'.':'Regroup at the last fire with your gear and completed objectives.');
   const list=$('temple-list');list.replaceChildren();
   if(won){
     const next=state.nextCycleMultipliers??{health:1.5,damage:1.25,reward:1.5},mult=n=>'×'+Number(n.toFixed(2));
@@ -1713,7 +1774,7 @@ function menuHeading(){
 }
 function openHelp(){
   menuHeading();
-  show('leave-run',!!state);
+  show('leave-run',!!state);show('save-run-exit',!!state&&session?.solo===true&&events instanceof BrowserHostTransport&&events.solo===true&&!state.completed&&!state.wipe&&!savedRun&&runSlotLoaded&&!levelLoad&&!events.levelGate);if(!runSlotBusy)show('run-save-status',false);
   syncEffectsVolume();
   syncAutoAttack();
   if(!controls.open){
@@ -1727,7 +1788,8 @@ function openHelp(){
   }
 }
 $('front-help').onclick=$('gear-help').onclick=openHelp;
-$('close-help').onclick=()=>controls.close();
+$('close-help').onclick=()=>{if(!runSlotBusy)controls.close();};
+controls.addEventListener('cancel',e=>{if(runSlotBusy)e.preventDefault();});
 controls.addEventListener('close',()=>{
   endCapture();
   if(state){stopInput();canvas.focus({preventScroll:true});}
@@ -2467,7 +2529,7 @@ function expeditionAction(){
   }
   if(session)return null;
   if(soloSelecting)return $('solo-start');
-  if(partyMode==='solo')return $('solo-continue');
+  if(partyMode==='solo')return savedRunHeader?$('resume-expedition'):$('solo-continue');
   if(!meName.value.trim())return null;
   return partyMode==='host'?$('host'):roomCode.value.trim()?$('join'):null;
 }

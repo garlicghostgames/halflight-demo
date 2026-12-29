@@ -1,5 +1,5 @@
-import {MAPS,REGIONS,distance,passable} from './world.js?build=portfolio-demo-1';
-import {mountainTier,roamLineClear} from './roaming.js?build=portfolio-demo-1';
+import {MAPS,REGIONS,distance,passable} from './world.js?build=portfolio-demo-2chap-121';
+import {mountainTier,roamLineClear} from './roaming.js?build=portfolio-demo-2chap-121';
 
 // Pair letters remain readable on a crowded map and without color perception.
 const colors=['#68eddb','#ffad69','#da9aff','#b4ed72','#ff869e','#77b7ff','#ffe275','#80e9ff','#ffa3dd','#c3b8ff'];
@@ -72,7 +72,7 @@ function approach(run,seal,local,used,index){
     if(gap<7||!passable(zone,p.x,p.y,empty,.8))continue;
     value+=Math.max(0,15-gap)*13;
     // Leave space for subsequent approaches on a narrow peninsula.
-    {}
+    if(zone==='coast'&&seal.guard!=='shrouds'&&distance(p,{x:267,y:246})<30)value+=70;
     if(value>=score)continue;
     const rays=roomForPack(zone,p);
     if(rays<6)continue;

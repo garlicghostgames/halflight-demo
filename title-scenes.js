@@ -1,12 +1,12 @@
 // Title scenes use the illustration's own coordinates. CSS handles the still
 // artwork and the copy, including reduced motion and chapters with no scene yet.
-import {menuWeather} from './menu-weather.js?build=portfolio-demo-1';
+import {menuWeather} from './menu-weather.js?build=portfolio-demo-2chap-121';
 const W=910,H=337,TAU=Math.PI*2;
 const cycle=x=>x-Math.floor(x);
 const noise=i=>cycle(Math.sin(15.17*i+3.74)*43837.291);
 const {sin,cos,round}=Math;
 export function bannerFrame(w,h,px=.5,py=.5,chapter=0){
- const sw=W,sh=H,scale=Math.max(w/sw,h/sh);
+ const sw=chapter===2?2172:W,sh=chapter===2?724:H,scale=Math.max(w/sw,h/sh);
  return {scale,x:(w-sw*scale)*px,y:(h-sh*scale)*py};
 }
 export function cloudVeil(){
@@ -147,9 +147,38 @@ function surf(c,t){
  }
  c.globalAlpha=1;
 }
+function drownedCoast(c,t){
+ surf(c,t);
+ lanterns(c,t,coastLamps);
+ // The beacon turns about its lantern, widening as it faces the viewer.
+ const phase=t*.84,dx=cos(phase),sweep=sin(phase);
+ // The still painting shows the lamp pointing east. Return the sky
+ // behind it to twilight as the light swings away from that bearing.
+ c.save();c.translate(680,64);c.scale(11.2,1);
+ const night=c.createRadialGradient(9,0,2,9,0,17);
+ night.addColorStop(0,'#13224a');night.addColorStop(.57,'#14264afc');night.addColorStop(1,'#15244800');
+ c.globalAlpha=.99-Math.max(0,dx)**20*.96;c.fillStyle=night;c.fillRect(-.2,-18,21,36);c.restore();
+ c.save();c.translate(663,63);c.rotate(Math.atan2(sweep*.23,dx));
+ const span=245*Math.hypot(dx,sweep*.23),spread=8+23*Math.abs(sweep);
+ const beam=c.createLinearGradient(0,0,span,0);
+ beam.addColorStop(0,'#ffe8a1b0');beam.addColorStop(.36,'#ffd16d55');beam.addColorStop(1,'#ffce7d00');
+ c.globalCompositeOperation='lighter';c.fillStyle=beam;c.globalAlpha=.78+.21*sweep;
+ trail(c,[[0,-3],[span,-spread],[span,spread],[0,3]],true);c.fill();
+ c.restore();
+ glow(c,663,64,39,'#ffcd67',.48+.26*sweep);
+ for(const [i,[x,y]] of [[515,212],[602,222],[696,246],[886,188],[745,292]].entries()){
+  const a=sin(t*1.3+i);
+  glow(c,x,y,17,'#a557ff',.22+.13*a);
+  for(let j=0;j<7;j++){
+   const p=cycle(i+noise(j)+t*.35);
+   c.globalAlpha=.8*sin(Math.PI*p);c.fillStyle='#c790ff';
+   c.fillRect(round(x+11*sin(p*3+j)+a*5),round(y-p*23),1.4,1.6);
+  }
+  c.globalAlpha=1;
+ }
+}
 
-
-export function drawTitleScene(c,chapter,time,frame,cloud){c.clearRect(0,0,c.canvas.width,c.canvas.height);if(chapter!==0)return;c.save();c.translate(frame.x,frame.y);c.scale(frame.scale,frame.scale);sky(c,time,false,cloud);hollowwood(c,time);c.restore();}
+export function drawTitleScene(c,chapter,time,frame,cloud){c.clearRect(0,0,c.canvas.width,c.canvas.height);if(chapter!==0&&chapter!==1)return;c.save();c.translate(frame.x,frame.y);c.scale(frame.scale,frame.scale);sky(c,time,chapter===1,cloud);if(chapter===0)hollowwood(c,time);else drownedCoast(c,time);c.restore();}
 export function titleScenes(banner){
  if(!banner||typeof IntersectionObserver==='undefined'||typeof ResizeObserver==='undefined')return ()=>{};
  const canvas=document.createElement('canvas'),context=canvas.getContext('2d');
@@ -164,7 +193,7 @@ export function titleScenes(banner){
  const weather=menuWeather(banner.closest('#front'),reduced,paintBanner);
  function sync(){
   const w=banner.clientWidth,h=banner.clientHeight;
-  const on=visible&&!document.hidden&&!reduced.matches&&window.hfMenuMotion!==false&&w&&h&&chapter===0;
+  const on=visible&&!document.hidden&&!reduced.matches&&window.hfMenuMotion!==false&&w&&h&&(chapter===0||chapter===1);
   canvas.hidden=!on;
   if(!on)return;
   const scale=Math.min(devicePixelRatio||1,2,2172/w);

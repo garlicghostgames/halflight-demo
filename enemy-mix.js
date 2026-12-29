@@ -1,13 +1,15 @@
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-1';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-2chap-121';
 import {ashMelee} from './demo-absent.js';
-import {coastMelee} from './demo-absent.js';
+import {coastMelee} from './coast-combat.js?build=portfolio-demo-2chap-121';
 // Classify ordinary attacks, not the custom moves of named seal guardians or bosses.
 const woodlandMelee=new Set(['wolf','husk','bat','knight','brute']);
 export const meleeEnemy=kind=>REGION_ENEMIES[kind]?!REGION_ENEMIES[kind].ranged:woodlandMelee.has(kind)||coastMelee(kind)||ashMelee(kind);
 const weighted=(melee,ranged)=>[...melee,...ranged];
 const repertoire={forest:{melee:['wolf','husk','wolf','husk','knight','wolf'],ranged:['wisp','spider']},
 cave:{melee:['bat','knight','bat','husk','wolf','bat'],ranged:['spider','wisp']},
-temple:{melee:['knight','husk','knight'],ranged:['wisp']}};
+temple:{melee:['knight','husk','knight'],ranged:['wisp']},
+coast:{melee:['skater','crab','drowned','skater','crab','drowned'],ranged:['medusa','siren']},
+salt:{melee:['drowned','crab','skater','drowned','crab','skater'],ranged:['medusa','siren']}};
 export const PATROL_POOLS=Object.fromEntries(Object.entries(repertoire).map(([z,{melee,ranged}])=>[z,weighted(z==='forest'?melee:z==='temple'?melee.slice(0,2):melee.slice(0,4),ranged)]));
 export function hordeEnemy(zone,serial,seed,roll){
  const group=repertoire[zone];if(!group)return null;

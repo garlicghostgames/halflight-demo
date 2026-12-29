@@ -1,10 +1,10 @@
-import {contactTime} from './contact.js?build=portfolio-demo-1';
-import {soundImpact} from './impact-sound.js?build=portfolio-demo-1';
-import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-1';
-import {playRestoration} from './restoration-sound.js?build=portfolio-demo-1';
-import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-1';
-import { audioSource } from './game-assets.js?build=portfolio-demo-1';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-1';
+import {contactTime} from './contact.js?build=portfolio-demo-2chap-121';
+import {soundImpact} from './impact-sound.js?build=portfolio-demo-2chap-121';
+import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-2chap-121';
+import {playRestoration} from './restoration-sound.js?build=portfolio-demo-2chap-121';
+import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-2chap-121';
+import { audioSource } from './game-assets.js?build=portfolio-demo-2chap-121';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-2chap-121';
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const volcanic={coalhound:119,salamander:288,firemoth:1290,slag:67,censor:463,pyre:208};
@@ -563,6 +563,14 @@ export function createCombatMixer(ctx){
           if(at+.065<elapsed)continue;
           ring(at,hz,Math.min(.69,duration-Math.max(elapsed,at)),i===0?.08:.05);
         }
+      }else if(boss&&event.zone==='salt'){
+        // Tension in the rigging, then a deep sonar return. Each Widow
+        // pattern has its own direction and pitch before any pearls fly.
+        const [from,to,hz]=widowWarnings[variant]??[123,310,511];
+        tone(elapsed,remaining,from,to,.083,remaining*.72);
+        swell(from*3,to*5,.264,1.64);
+        ring(elapsed,hz,Math.min(.61,remaining),.049);
+        if(remaining>.17)tone(duration-.17,.17,hz*1.34,hz*.82,.059,.058);
       }else if(boss){
         const [from,to,grain]=morcantWarnings[variant]??[48,112,740];
         tone(elapsed,remaining,from,to,.121,remaining*.76);
@@ -714,7 +722,43 @@ export function createCombatMixer(ctx){
             for(let i=0;i<3;i++)tone(t+.12*i,.42,sea?540:182,sea?240:55,.057);
             break;
           }
-          {}
+          if(event.zone==='salt'){
+            thump(t,1.21,.46);air(t,.56,2150,136,.29,.07);
+            switch(mode){
+              case 'breaker':
+                volley(2,.54,d=>{
+                  layer('lowpass',d,.61,2540,109,.32,.028);
+                  air(d,.49,412,4280,.24,.173);
+                  tone(d,.376,142,39,.121);
+                });
+                break;
+              case 'net':
+                volley(phase+1,.32,(d,i)=>{
+                  tone(d,.235,694+i*134,135,.064);
+                  air(d,.164,3930,1170,.208,.007,1.4);
+                });break;
+              case 'maelstrom':
+                volley(5,.235,(d,i)=>{
+                  air(d,.207,i%2?430:4090,i%2?5190:370,.235,.029,2.1);
+                  layer('triangle',d,.154,441+i*67,97,.069);
+                });break;
+              // Coral/brine contacts are independently emitted as hazardHit.
+              // The moving water here accents the triggering cast.
+              case 'undertow':
+                air(t+.04,.841,162,3890,.251,.45,1.84);
+                tone(t+.04,.743,165,528,.059,.31);
+                ring(t+.77,293,.48,.043);break;
+              case 'pearls':
+                for(const d of phase===3?[.06,.78,1.26]:[.06,.78])tone(t+d,.216,219,1128,.062,.034);
+                ring(t,717,.46,.052);break;
+              case 'harpoon':
+                layer('triangle',t,.124,910,127,.092,.002);
+                for(let i=1;i<=5;i++)air(t+i*.13,.091,4760-i*435,310,.173,.004);
+                break;
+              default:ring(t,311,.86,.06);
+            }
+            break;
+          }
           thump(t,1.15,.49);
           layer('sawtooth',t,.334,137+phase*16,39,.062,.022);
           if(['rush','riftRush','darkRush'].includes(mode)){
@@ -795,7 +839,7 @@ export function createCombatMixer(ctx){
         air(.01,.32,3120,229,.29,.004);
       }
     }else if(kind==='treasure'&&event.containerKind==='bossChest'){
-      const pitch=416;
+      const pitch=listener.zone==='salt'?540:416;
       thump(0,1.42,.39);air(.01,.46,240,3500,.26,.008);
       air(.12,.78,2350,470,.105,.11);
       for(const [i,k] of [1,2.04,3.12,4.57,5.4].entries())ring(.04+.054*i,pitch*k,.91-i*.07,.11-i*.013);
@@ -804,7 +848,9 @@ export function createCombatMixer(ctx){
       thump(t,.67,.15);air(t,.14,clay?3900:1370,370,.19);
       if(clay)ring(t+.01,1970,.15,.035);
       if(kind==='shatter'){
-        {
+        if(event.zone==='salt'||event.zone==='coast'){
+          air(t+.015,.191,1930,299,.212,.022);tone(t+.047,.126,265,873,.048);
+        }else{
           for(const d of [.011,.043,.094])air(t+d,.069,clay?5430:2160,456,.148,.001,2);
         }
       }

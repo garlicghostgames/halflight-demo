@@ -1,8 +1,8 @@
 // The on-map altar and the four-second lighting close-up use the same bowl.
 // All placement and animation are functions of the existing synchronized clock.
 const {PI,sin,cos,exp,abs,min,max}=Math,TAU=PI*2;
-const index={forest:1,cave:1,temple:1};
-const colors=[null,["#197644","#68df5e","#fff367","#fff9aa","#ffffe8","#beff8a"]];
+const index={forest:1,cave:1,temple:1,coast:2,salt:2};
+const colors=[null,["#197644","#68df5e","#fff367","#fff9aa","#ffffe8","#beff8a"],["#3436b4","#157bea","#44fbfb","#baefff","#f7ffff","#91eaff"]];
 const clamp=v=>max(0,min(1,v)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
 const beat=(t,at,d)=>exp(-(((t-at)/d)**2));
 const assets=new Map();

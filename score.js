@@ -1,11 +1,11 @@
-export const SCORE=Object.fromEntries(['menu','forest','cave','temple','boss'].map(scene=>[
+export const SCORE=Object.fromEntries(['menu','forest','cave','temple','boss','coast','coast-boss'].map(scene=>[
   scene,[1,2].map(take=>'./music/'+scene+'-'+take+'.mp3'),
 ]));
 
 export function scoreScene(zone,boss){
-  if(!boss)return zone;
+  if(!boss)return zone==='salt'?'temple':zone;
   {}
-  return 'boss';
+  return zone==='salt'?'coast-boss':'boss';
 }
 
 // Pick afresh on each zone entry. A long stay hears both takes without a repeat.
@@ -15,7 +15,7 @@ export function pickTake(choices,previous,random=Math.random){
 }
 
 // A title rotation includes both original menu takes and only outdoor themes.
-export const TITLE_TRACKS=Object.freeze([...new Set(['menu','forest'].flatMap(scene=>SCORE[scene]))]);
+export const TITLE_TRACKS=Object.freeze([...new Set(['menu','forest','coast'].flatMap(scene=>SCORE[scene]))]);
 
 export function titleShuffle(random=Math.random){
   let remaining=[],last;

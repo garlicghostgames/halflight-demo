@@ -1,6 +1,6 @@
-export const titleArt=["./ue-emblem-chapter-1.webp","./ue-emblem-sol.png","./ue-emblem-type.svg"];
-export const replacedTitles=["hollowwood-preview.png","sword-eclipse.png","halflight-logo.svg"];
-import { SCORE } from './score.js?build=portfolio-demo-1';
+export const titleArt=["./ue-emblem-chapter-1.webp","./ue-emblem-chapter-2.webp","./ue-emblem-sol.png","./ue-emblem-type.svg"];
+export const replacedTitles=["drowned-coast-preview.png","hollowwood-preview.png","sword-eclipse.png","halflight-logo.svg"];
+import { SCORE } from './score.js?build=portfolio-demo-2chap-121';
 
 export const illustrations=[
  "menu-ring.png",
@@ -14,16 +14,17 @@ export const illustrations=[
  "card-universal.png",
  
  
+ "cards-sea.webp",
+ 
+ "cards-wood.webp",
+ "coast-strikes.png",
  
  
- "cards-wood.webp", 
- 
- 
- 
+ "deck-sea.webp",
  
  "deck-wood.webp",
- 
- 
+ "drowned-coast-preview.png",
+ "drowned-coast.webp",
  "forest-ground.png",
  "forest-props.png",
  "halflight-emblem.svg",
@@ -67,7 +68,8 @@ export const illustrations=[
  "nocturne-nature.png",
  "strike-beasts.png",
  "strike-horrors.png",
- "sword-eclipse.png",].map(name=>'./art/'+name);
+ "sword-eclipse.png",
+].map(name=>'./art/'+name);
 export const soundFiles=[...Object.values(SCORE).flat(),'./sfx/lightshard-clink.mp3',...Array.from({length:5},(_,i)=>'./sfx/loot-hybrid-'+i+'.mp3')];
 
 // Retain compressed tracks until page teardown. Decode effects only once the player enables audio.

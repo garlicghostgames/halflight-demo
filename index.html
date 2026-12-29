@@ -6,18 +6,18 @@
 <meta name="theme-color" content="#121917">
 <title>Halflight — The Hollowwood</title>
 <link rel="icon" type="image/svg+xml" href="./art/halflight-emblem.svg">
-<link rel="stylesheet" href="./style.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./meta.css?build=portfolio-demo-1"><link rel="stylesheet" href="./save.css?build=portfolio-demo-1"><link rel="stylesheet" href="./results.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-1">
-<link rel="stylesheet" href="./demo.css?ui=2">
+<link rel="stylesheet" href="./style.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./meta.css?build=portfolio-demo-2chap-121"><link rel="stylesheet" href="./save.css?build=portfolio-demo-2chap-121"><link rel="stylesheet" href="./results.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-2chap-121">
+<link rel="stylesheet" href="./demo.css?ui=3">
 </head>
 <body data-loading>
 <img id="cursor-ring" src="./art/menu-ring.png" alt="" width="48" height="48" fetchpriority="high" hidden>
@@ -70,7 +70,7 @@
 
   <section class="hero" aria-labelledby="hero-chapter hero-land">
     <div class="hero-copy">
-      <p id="hero-chapter" class="eyebrow">Chapter I</p><p class="demo-badge">PORTFOLIO DEMO · SOLO · 5 ORIGINAL HEROES</p>
+      <p id="hero-chapter" class="eyebrow">Chapter I</p><p class="demo-badge">PORTFOLIO DEMO · SOLO · 5 HEROES · 2 CHAPTERS</p>
       <h2 id="hero-land">Hollowwood</h2>
       <p class="hero-text" id="hero-intro">Morcant’s roots have swallowed the temple. Break the ward-seals in Hollowwood and Underroot Cave to restore its light.</p>
     </div>
@@ -79,7 +79,7 @@
 
   <section class="campaign-selector" aria-labelledby="campaign-heading">
     <div class="difficulty-section"><div><p class="eyebrow">CHAPTER DIFFICULTY</p><span id="difficulty-summary">The intended expedition experience.</span></div><div id="difficulty-picks" role="group" aria-label="Difficulty"></div></div>
-    <div class="campaign-heading"><h2 id="campaign-heading">Hollowwood Expedition</h2></div>
+    <div class="campaign-heading"><h2 id="campaign-heading">First Light Expeditions</h2></div>
     <div id="campaign-levels" class="campaign-levels" role="group" aria-label="Campaign chapters"></div>
     <div id="chapter-actions" hidden>
       <button id="chapter-back" class="plain" type="button">Back</button>
@@ -108,7 +108,7 @@
       </div>
       <div id="party-name-fields"><label for="player-name">Player name <span class="required-mark">*</span></label>
       <input id="player-name" placeholder="Pilgrim" maxlength="20" autocomplete="nickname" required aria-describedby="front-error"></div>
-      <div id="solo-options" role="tabpanel" aria-labelledby="solo-tab" hidden><p class="lobby-hint">Explore Hollowwood with one of five original heroes.</p><button type="button" id="solo-continue" class="gold lobby-start" disabled>Prepare Expedition</button><p id="solo-entry-hint" class="lobby-hint" role="status">Choose an available chapter.</p></div>
+      <div id="solo-options" role="tabpanel" aria-labelledby="solo-tab" hidden><p class="lobby-hint">Explore Hollowwood or Drowned Coast with one of five heroes.</p><button type="button" id="solo-continue" class="gold lobby-start" disabled>Prepare Expedition</button><button type="button" id="resume-expedition" class="gold lobby-start" hidden>Resume Expedition</button><button type="button" id="discard-expedition" class="plain" hidden>Discard saved expedition</button><p id="expedition-slot-status" class="lobby-hint" role="status" hidden></p><p id="solo-entry-hint" class="lobby-hint" role="status">Choose an available chapter.</p></div>
       <div id="host-options" role="tabpanel" aria-labelledby="host-tab">
         <p id="host-chapter" class="chapter-host-hint"></p>
         <div class="host-line"><button class="gold" id="host" type="button">Host lobby</button><button type="button" id="lobby-visibility" role="switch" aria-label="Public lobby" aria-checked="false" value="private" title="Private · Invite code only"><span class="lobby-switch" aria-hidden="true"></span><span id="visibility-label">Private</span></button></div>
@@ -317,7 +317,7 @@
       <button class="plain" id="reset-bindings">Restore defaults</button>
       <button class="plain" type="button" data-music-toggle hidden>Music</button>
       <button class="plain" id="sound-toggle">Mute effects</button>
-      <button class="plain" id="leave-run" hidden>Leave expedition</button>
+      <button class="gold" id="save-run-exit" hidden>Save &amp; Exit</button><span id="run-save-status" role="status" aria-live="polite" hidden></span><button class="plain" id="leave-run" hidden>Leave expedition</button>
     </div>
   </div>
 </dialog>
@@ -326,6 +326,6 @@
   <canvas id="restoration-scene" aria-hidden="true"></canvas>
   <button type="button" id="skip-restoration" class="plain">Skip</button>
 </dialog>
-<script type="module" src="./load-game.js?build=portfolio-demo-ui2"></script>
+<script type="module" src="./load-game.js?build=portfolio-demo-2chap-121"></script>
 </body>
 </html>

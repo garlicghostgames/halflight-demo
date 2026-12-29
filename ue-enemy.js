@@ -1,8 +1,8 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-1';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-2chap-121';
 // One cached sprite draw per enemy, regardless of phase, armor or material.
 // Source data is rebuilt from Tools/EnemyHD.mjs. The simulation owns all
 // action boundaries, including volleys and changing direction during a cast.
-import {atlas} from './ue-enemy-data.js?build=portfolio-demo-1';
+import {atlas} from './ue-enemy-data.js?build=portfolio-demo-2chap-121';
 // Keep only the active chapter's decoded images in memory, without duplicate bitmaps.
 export const enemyHDReady=Promise.resolve(true);
 const compact=useMobileBudget();
@@ -23,10 +23,11 @@ async function originalImage(i){
 }
 // Only the active chapter's regional page is resident. Load it in parallel
 // with the original bestiary and terrain during the expedition load screen.
-import {page as forest} from './ue-region-0.js?build=portfolio-demo-1';
-import {poseFrame} from './ue-region-sequence.js?build=portfolio-demo-1';
-const pages=[forest];
-const forms={...forest.models};
+import {page as forest} from './ue-region-0.js?build=portfolio-demo-2chap-121';
+import {page as coast} from './ue-region-1.js?build=portfolio-demo-2chap-121';
+import {poseFrame} from './ue-region-sequence.js?build=portfolio-demo-2chap-121';
+const pages=[forest,coast];
+const forms={...forest.models,...coast.models};
 export const regionHeights=Object.freeze(Object.fromEntries(Object.entries(forms).map(([name,entry])=>[name,entry[1]])));
 async function readyPixels(image){
   if(image&&typeof createImageBitmap==='function'){
@@ -44,7 +45,7 @@ function discard(set){
   set?.pixels?.close?.();set?.regional?.close?.();
 }
 export async function stageEnemies(zone){
-  const n=0;
+  const n=zone==='salt'||zone==='coast'?1:0;
   if(pending?.index===n)return pending.ready;
   if(resident?.index===n){
     if(pending){serial++;pending=null;}
@@ -65,7 +66,7 @@ export async function stageEnemies(zone){
 }
 // Sprite anchors use the contact point on the ground, including flying poses.
 // All material accents and motes are baked into each individual frame.
-const emergency=[atlas.husk];
+const emergency=[atlas.husk,atlas.drowned];
 export function drawRegionalEnemy(c,e,x,y,t,now){
   const form=forms[e.kind];
   if(!form)return false;
@@ -94,6 +95,8 @@ export function drawRegionalEnemy(c,e,x,y,t,now){
   return true;
 }
 const morcant=['morcant','morcantP1','morcantP2'];
+const widow=['widow','widowP1','widowP2'];
+const harpoon=['harpoon','harpoonP1','harpoonP2'];
 
 function stamp(c,record,j,x,y){
   if(!record)return false;
@@ -115,5 +118,16 @@ export function drawForestHD(c,e,t,frame,action,frozen,x,y){
   }
   return stamp(c,record,slot,x,y);
 }
-export function drawShoreHD(c,e,t,now,pose,x,y){return false;}
+export function drawShoreHD(c,e,t,now,pose,x,y){
+  if(resident?.index!==1||!resident.pixels)return false;
+  const boss=e.kind==='boss',record=atlas[boss?(pose.row===7?harpoon:widow)[(e.phase||1)-1]:e.kind];
+  if(!record)return false;
+  let slot=pose.col;
+  if(!(e.castUntil>now||e.transitionUntil>now||e.frozen>now||e.attackAt>=0&&e.recoveryUntil>now&&e.attackAt<=now)){
+    const stride=e.motion>.12||Math.abs(e.step||0)>.15;
+    const phase=t*(stride?12:e.kind==='skater'?10:7)+(Number(e.id)||0)*.63;
+    slot=record[2]+(stride?8:0)+(Math.floor(phase)&7);
+  }
+  return stamp(c,record,slot,x,y);
+}
 export function drawAshHD(c,e,pose,x,y){return false;}

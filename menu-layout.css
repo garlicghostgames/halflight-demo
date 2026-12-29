@@ -25,6 +25,7 @@ body[data-loading]>:not(#loading-screen){visibility:hidden}
   color:#f7e0ae;background:linear-gradient(180deg,#03090f25 0%,#06101a0a 29%,#070f18aa 50%,#040910f5 80%,#040810 100%),#081320 var(--chapter-art) 69% center/cover;
   padding:0 6vw max(6svh,env(safe-area-inset-bottom));outline:none;
 }
+#level-loading[data-chapter="2"]{--chapter-art:url('./art/drowned-coast.webp')}
 .level-shrine{width:min(87vw,510px);height:clamp(175px,33svh,345px);max-height:94svh}
 #level-number{display:flex;justify-content:center;align-items:center;gap:16px;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;font:bold clamp(11px,1.65svh,15px)/1.4 system-ui;text-shadow:0 1px 6px #000}
 #level-number::before,#level-number::after{content:"";width:17%;height:1px;background:linear-gradient(90deg,transparent,#dba453)}
@@ -166,6 +167,7 @@ body:has(#front:not([hidden])){isolation:isolate;background:var(--menu-sky,none)
 /* A second view of each chapter from the landscape sheets. Crop inside
    each tile's edges so neighbouring scenes never show on wide screens. */
 :root[data-chapter-theme=green]{--landscape:url('./ue-plate-wood.webp');--horizon:0.6% 1.8%;--sheet-size:236% 319%;--focus:50%}
+:root[data-chapter-theme=blue]{--landscape:url('./ue-plate-sea.webp');--horizon:99.4% 0.4%;--focus:87%}
 :root[data-chapter-theme=red]{--landscape:url('./ue-plate-wood.webp');--horizon:0.6% 51.4%;--sheet-size:204% 345%;--focus:22%;--reflect:-1}
 body:has(#front:not([hidden]))::before{
  content:"";pointer-events:none;position:fixed;top:0;z-index:-3;

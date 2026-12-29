@@ -23,7 +23,7 @@ export function clearTempleScenery(zone,x,y){
   const dx=Math.abs(x-a.cx);
   if(y<a.door+3)return dx<(zone==='forest'?44:30);
   {}
-  {}
+  if(zone==='coast'&&x>=159&&x<191&&y>=33&&y<46)return true;
   return y<a.end+4&&dx<20;
 }
 

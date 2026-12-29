@@ -1,4 +1,4 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-1';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-2chap-121';
 // Civilian sprites are independent of the hero frame atlases. Draw each set
 // of eight frames once. Feet stay planted while hands and accessories move.
 const frames=new Map(), ink='#100f22';
@@ -18,7 +18,7 @@ const iron=ramp('191629 312941 4c4254 85788a d2cad1');
 const ember=ramp('4b1730 9b292a e85422 ff9e37 fff1ab');
 const coal=ramp('24192c 38213a 583147 9b5361 df8e78');
 const furnace={smith:[22,-14,'#ff8e30'],penitent:[16,-19,'#adc6ff'],sootMarket:[-18,-39,'#ffd263'],ashMarket:[17,-39,'#ff752d']};
-export const CIVILIANS=['mara','pick','scribe','travelingShop'];
+export const CIVILIANS=['mara','netkeeper','pick','scribe','cantor','travelingShop','harborMarket','saltMarket'];
 function frame(id,f){
   const key=id+'_'+f;
   if(frames.has(key))return frames.get(key);
@@ -396,7 +396,7 @@ function foundryStall(c,id,f){
   if(salvage)rect(brass[4],-2,-13,5,3);
   else for(const d of [-1,1])rect(brass[4],2*d,-14,1,3);
 }
-const townIds=['mara','pick','scribe','travelingShop','quartermaster'];
+const townIds=['mara','netkeeper','pick','scribe','cantor','travelingShop','harborMarket','saltMarket','quartermaster'];
 const town=typeof Image==='function'?new Image():null;
 const compact=useMobileBudget();
 if(town){town.addEventListener('error',()=>{if(compact&&!town.src.endsWith('ue-town.png'))town.src='./ue-town.png';});town.src=compact?'./mobile-town.webp':'./ue-town.png';}

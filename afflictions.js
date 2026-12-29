@@ -1,7 +1,7 @@
-import {permanentValue} from './meta-ranks.js?build=portfolio-demo-1';
+import {permanentValue} from './meta-ranks.js?build=portfolio-demo-2chap-121';
 // Authoritative combat effects use simulation time. Clients receive absolute expiry
 // times only. No visual actor or particle advances the combat simulation.
-import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-1';
+import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-2chap-121';
 
 export const DURATION=Object.freeze({
   bleeding:4,fractured:4,staggered:.45,burning:3,chilled:3,frozen:1,
@@ -90,7 +90,7 @@ export function attackType(p,sourceCard,o,t){
   return spellElements[p.classId]??'physical';
 }
 export function hostileType(e,o){
-  return canonical(o.element??e?.element??(e?.kind==='boss'?('nature'):oldElements[e?.kind??o.enemyKind]));
+  return canonical(o.element??e?.element??(e?.kind==='boss'?(e.zone==='salt'?'water':'nature'):oldElements[e?.kind??o.enemyKind]));
 }
 export function outgoing(e,t){return 1+(active(e,'strengthened',t)?.15:0)-(active(e,'weakened',t)?.15:0);}
 export function incoming(e,type,t){

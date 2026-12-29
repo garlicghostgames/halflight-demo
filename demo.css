@@ -288,3 +288,9 @@
 /* Explicitly reserve these status lines even when empty. */
 #pack #item-error:empty,#upgrade-panel #upgrade-error:empty{display:block!important;visibility:hidden}
 #pack #item-error,#upgrade-panel #upgrade-error{flex:0 0 2.4em!important;margin:3px 0!important}
+
+/* Two released chapters; preserve compact mobile layouts. */
+#front #front-play .campaign-levels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#front #front-play .campaign-levels .campaign-card{min-height:86px!important;grid-template-columns:1fr!important}
+#front #front-play .campaign-levels .campaign-card .campaign-art{height:64px!important;min-height:0!important}
+#front #front-play .campaign-levels .campaign-copy{padding:5px!important}

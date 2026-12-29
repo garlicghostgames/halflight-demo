@@ -1,6 +1,6 @@
-import {approaches} from './temple-paths.js?build=portfolio-demo-1';
-import {ISO_TILE_X as X,ISO_TILE_Y as Y} from './isometric-movement.js?build=portfolio-demo-1';
-import {templeOpen} from './temple-gates.js?build=portfolio-demo-1';
+import {approaches} from './temple-paths.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X as X,ISO_TILE_Y as Y} from './isometric-movement.js?build=portfolio-demo-2chap-121';
+import {templeOpen} from './temple-gates.js?build=portfolio-demo-2chap-121';
 
 const layouts={...approaches,cinder:{cx:168,start:27,end:58,door:23}};
 const colors={
@@ -25,7 +25,7 @@ function masonry(zone,n,r){
   const c=img.getContext('2d');c.translate(left,top);
   let seed=713;
   const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-  const ash=zone==='cinder',count=ash?Math.round(n/6):3,span=n*X/count;
+  const ash=zone==='cinder',count=ash?Math.round(n/6):zone==='coast'?4:3,span=n*X/count;
   const edge=(u,offset=0)=>[(r-u)*X,(r+u)*Y+offset];
   const log=(s,a,b,h,color,width)=>line(c,color,(s-a)*X,(s+a)*Y+h,(s-b)*X,(s+b)*Y+h,width);
   for(let i=0;i<=n*X;i++){
@@ -121,7 +121,7 @@ function moltenCurrent(c,t,n,s){
 }
 export function prepareCrossing(zone,progress){
   if(globalThis.hfNativeWorld)return;
-  {}
+  if(zone==='coast'&&!cache.has('coast16'))cache.set('coast16',masonry('coast',16,4));
   {}
 }
 export function layCrossing(c,zone,progress,screen,onScreen,sorted,t){
@@ -151,7 +151,7 @@ export function layCrossing(c,zone,progress,screen,onScreen,sorted,t){
     return;
   }
   for(const side of [-1,1]){
-    const count=ash?Math.round(n/6):3;
+    const count=ash?Math.round(n/6):zone==='coast'?4:3;
     for(let i=ash?1:0;i<=count;i++){
       post(cx+side*r,start+i*n/count,side,i===0||i===count||(ash&&i%2===0)?'standard':'lamp');
     }

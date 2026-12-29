@@ -1,59 +1,60 @@
-import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-1';
-import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-1';
-import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-1';
-import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-1';
-import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-1';
-import {civilian,townReady} from './civilians.js?build=portfolio-demo-1';
-import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-1';
-import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-1';
-import {drawShrineGround,drawShrine,prepareShrine} from './shrine-art.js?build=portfolio-demo-1';
-import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-1';
-import {armorGlow} from './particle-light.js?build=portfolio-demo-1';
-import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-1';
-import {cameraScale} from './camera.js?build=portfolio-demo-1';
-import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-1';
-import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-1';
-import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-1';
-import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-1';
-import {GuestMotion} from './guest-motion.js?build=portfolio-demo-1';
-import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-1';
-import {combatTime} from './combat-timeline.js?build=portfolio-demo-1';
-import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-1';
-import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-1';
-import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-1';
+import {enemyTierDefinition} from './enemy-tiers.js?build=portfolio-demo-2chap-121';
+import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-2chap-121';
+import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-2chap-121';
+import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-2chap-121';
+import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-2chap-121';
+import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-2chap-121';
+import {civilian,townReady} from './civilians.js?build=portfolio-demo-2chap-121';
+import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-2chap-121';
+import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-2chap-121';
+import {drawShrineGround,drawShrine,prepareShrine} from './shrine-art.js?build=portfolio-demo-2chap-121';
+import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-2chap-121';
+import {armorGlow} from './particle-light.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-2chap-121';
+import {cameraScale} from './camera.js?build=portfolio-demo-2chap-121';
+import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-2chap-121';
+import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-2chap-121';
+import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-2chap-121';
+import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-2chap-121';
+import {GuestMotion} from './guest-motion.js?build=portfolio-demo-2chap-121';
+import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-2chap-121';
+import {combatTime} from './combat-timeline.js?build=portfolio-demo-2chap-121';
+import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-2chap-121';
+import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-2chap-121';
+import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-2chap-121';
 import {ashKeyForged} from './demo-absent.js';
 import {ashGround,ashTile,ashMotion,ashProp,ashWeather,ashColors} from './demo-absent.js';
 import {ASH_HEIGHTS,ashCreature,ashArtReady} from './demo-absent.js';
 import {drawAshCast,ashMissile,ashImpact,ashHazard} from './demo-absent.js';
-import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark} from './demo-absent.js';
-import {COAST_HEIGHTS,coastCreature,coastArtReady} from './demo-absent.js';
-import {impactCircle} from './warning-ink.js?build=portfolio-demo-1';
-import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './demo-absent.js';
-import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-1';
-import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-1';
-import {drawTemple,templeSurround,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-1';
-import {caveVortex} from './portal-fx.js?build=portfolio-demo-1';
-import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-1';
-import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-1';
-import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-1';
-import {drawFloorWarning} from './arena.js?build=portfolio-demo-1';
-import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-1';
+import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark} from './coast-art.js?build=portfolio-demo-2chap-121';
+import {COAST_HEIGHTS,coastCreature,coastArtReady} from './coast-creatures.js?build=portfolio-demo-2chap-121';
+import {impactCircle} from './warning-ink.js?build=portfolio-demo-2chap-121';
+import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './coast-warnings.js?build=portfolio-demo-2chap-121';
+import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-2chap-121';
+import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-2chap-121';
+import {drawTemple,templeSurround,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-2chap-121';
+import {caveVortex} from './portal-fx.js?build=portfolio-demo-2chap-121';
+import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-2chap-121';
+import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-2chap-121';
+import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-2chap-121';
+import {drawFloorWarning} from './arena.js?build=portfolio-demo-2chap-121';
+import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-2chap-121';
 
-import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-1';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-1';
-import { isRuin, ruinSprite, ruinShadow, groundedStone } from './ruin-art.js?build=portfolio-demo-1';
-import { renderHeroFrame } from './hero-frames.js?build=portfolio-demo-1';
-import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-1';
-import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-1';
-import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-1';
-import { drawDrop } from './item-art.js?build=portfolio-demo-1';
-import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-1';
+import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-2chap-121';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-2chap-121';
+import { isRuin, ruinSprite, ruinShadow, groundedStone } from './ruin-art.js?build=portfolio-demo-2chap-121';
+import { renderHeroFrame } from './hero-frames.js?build=portfolio-demo-2chap-121';
+import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-2chap-121';
+import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-2chap-121';
+import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-2chap-121';
+import { drawDrop } from './item-art.js?build=portfolio-demo-2chap-121';
+import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-2chap-121';
 const style=validStyle(new URL(location.href).searchParams.get('art')||'moonlit');
 const palette=ART_STYLES[style];
 const mobileBudget=useMobileBudget();
 const fastMobileArt=()=>mobileBudget&&mobileGraphics()!=='balanced';
 // Tile dimensions are shared with authoritative screen-space movement.
-export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-1';
+export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-2chap-121';
 const CHUNK=8;
 const heroIndex=Object.keys(CLASSES);
 const tileSprites=new Map();
@@ -127,7 +128,7 @@ const heroAtlas=loadArt('heroes');
 const propAtlas=loadArt('forest-props',image=>cleanAtlas(image,'prop'));
 const enemyAtlas=loadArt('monsters',image=>cleanAtlas(image,'enemy'));
 const enemyKinds=['wolf','husk','wisp','bat','spider','knight','brute','boss'];
-import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-1';
+import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-2chap-121';
 const enemyHeights={...regionHeights,...ASH_HEIGHTS,...COAST_HEIGHTS,wolf:35,husk:48,wisp:28,bat:30,spider:37,knight:52,brute:66,boss:108};
 
 const moonAtlas=loadArt('moonlit-props'),rootWall=loadArt('morcant-roots');
@@ -141,7 +142,7 @@ const moonMaterials=loadArt('moonlit-materials.webp',image=>{
   moonTextureW=source.width;moonTextureH=source.height;moonPixels=c.getImageData(0,0,source.width,source.height).data;
   groundTiles.clear();
 });
-import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-1';
+import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-2chap-121';
 export const artReady=Promise.all([statusReady,graveReady,regionHazardArtReady,relicReady,elevations,ashArtReady,coastArtReady,rootWall.ready,market.ready,townReady,gearReady,...Object.values(lootSheets).map(s=>s.ready),spoils.ready,...strikes.map(s=>s.ready),...Object.values(heroFrameAtlases).map(a=>a.ready),heroAtlas.ready,propAtlas.ready,enemyAtlas.ready,moonAtlas.ready,moonMaterials.ready,nature.ready,creatures.ready]);
 const floorColors={
   grass:['#23342d','#293b32','#394c38','#45583b'],
@@ -249,7 +250,7 @@ function glow(c,color,x,y,r,alpha=.16){
 // with several piles visible. The full currency amount stays on the drop.
 const crystalPoints=[[0,0,14,1],[-3,0,11,-4],[3,1,10,4],[-6,2,7,-4],[6,2,7,4],[-2,3,7,-2],[2,3,6,2],[-9,1,11,-4],[9,1,12,4]];
 const clusters=new Map();
-import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-1';
+import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-2chap-121';
 cacheLoot(RARITIES);
 function drawLightshards(c,p,shard,t){
   const n=Math.min(crystalPoints.length,Math.max(1,shard.amount||1));
@@ -417,7 +418,7 @@ function moonGround(type,x,y,borders,u,v,edges){
 function texturedTile(map,col,row,type,progress){
   if(fastMobileArt())return fastTile(map,col,row,type,progress);
   if(volcanic(map.zone))return ashTile(map,col,row,type,progress,mobileBudget);
-  {}
+  if(map.zone==='coast'||map.zone==='salt')return coastTile(map,col,row,type,mobileBudget);
   const borders=directions.map(([dx,dy])=>{
     const x=col+dx,y=row+dy;return x<0||y<0||x>=map.width||y>=map.height?'':map.tiles[y*map.width+x];
   });
@@ -502,10 +503,10 @@ function texturedTile(map,col,row,type,progress){
 }
 const rgbCss=values=>'rgb('+values.map(v=>Math.max(0,Math.round(v))).join(',')+')';
 
-import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-1';
-import {lift} from './ue-steps.js?build=portfolio-demo-1';
-import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-1';
-import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-1';
+import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-2chap-121';
+import {lift} from './ue-steps.js?build=portfolio-demo-2chap-121';
+import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-2chap-121';
+import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-2chap-121';
 export function drawHero(c,x,y,classId,state={}){
   const {side=1,ward,weaponId,charging,charge=0}=state;
   c.save();c.translate(Math.round(x),Math.round(y));c.scale(side,1);
@@ -995,7 +996,7 @@ function drawProp(c,p,x,y,state,t,deferNames){
   if(p.kind==='beacon'&&campHD(c,x,y,t+p.x*.41,state.zone,!!state.progress.campfires?.[p.id]))return;
   if(p.kind==='altar'){drawGreatBrazier(c,x,y,state.zone,t,state.progress.altar?1:0);return;}
   if(volcanic(state.zone)&&ashProp(c,p,x,y,state,t))return;
-  {}
+  if((state.zone==='coast'||state.zone==='salt')&&coastProp(c,p,x,y,state,t))return;
   if(p.kind==='seal'){wardSeal(c,p,x,y,state);return;}
   if(p.kind==='sanctuaryGate'){drawSanctuaryGate(c,x,y,state,t);return;}
   const {kind,seed}=p;
@@ -1381,8 +1382,8 @@ function visitGround(map,progress,me,w,h,shiftX,shiftY,visibleProps,visit,extra=
   // A ladder spans 14 world squares on each axis. Include both landings
   // while the camera is partway over a terrace, even on a narrow viewport.
   const bound=Math.ceil((w+extra*2)/TX/4+(h+extra*2)/TY/4)+(12);
-  const marginY=(zone==='temple'?480:zone==='forest'||zone==='coast'?240:190)+extra;
-  const marginX=(zone==='temple'?480:155)+extra;
+  const marginY=(zone==='cinder'||zone==='salt'||zone==='ash'?310:zone==='temple'?480:zone==='forest'||zone==='coast'?240:190)+extra;
+  const marginX=(zone==='coast'?232:zone==='temple'?480:155)+extra;
   const minBX=Math.max(0,Math.floor((me.x-bound)/CHUNK)),maxBX=Math.min(Math.ceil(map.width/CHUNK)-1,Math.floor((me.x+bound)/CHUNK));
   const minBY=Math.max(0,Math.floor((me.y-bound)/CHUNK)),maxBY=Math.min(Math.ceil(map.height/CHUNK)-1,Math.floor((me.y+bound)/CHUNK));
   const pad=(zone==='forest'?12:zone==='temple'&&progress.morcantArenaLocked?100:52)+extra;
@@ -1576,7 +1577,13 @@ export function createView(canvas) {
       tasks.sort((a,b)=>a.d-b.d);
       // Do not let a second large camera working set evict the active one.
       tasks.length=Math.min(tasks.length,64);
-      {}
+      if(dest.zone==='salt'||dest.zone==='coast'){
+        for(const prop of nearby){
+          if(prop.kind==='altar'||Math.abs(prop.x-at.x)+Math.abs(prop.y-at.y)>27)continue;
+          tasks.push({prop});
+          if(tasks.length>=80)break;
+        }
+      }
       planned=true;
     }
     function valid(){
@@ -1620,7 +1627,7 @@ export function createView(canvas) {
     ink.fillStyle=g;ink.fillRect(0,0,128,128);groundPoolCache.set(color,layer);return layer;
   }
   function groundPropPools(ink,props,x,y,map){
-    const darkness='#0b1021';
+    const darkness=map.zone==='coast'||map.zone==='salt'?'#081b2b':'#0b1021';
     for(const prop of props){
       let radius=0,height=0;
       if(prop.kind==='pine'||prop.kind==='oak'||prop.kind==='ashTree'){radius=76;height=48;}
@@ -1698,13 +1705,15 @@ export function createView(canvas) {
       if(!globalThis.hfNativeWorld)queue.push(()=>terrainChunk(map,bx,by,state.progress));
     },CHUNK*TY*2);
     if(!globalThis.hfNativeWorld&&map.zone==='forest')queue.push(prepareThornTrail);
-    {}
+    if(map.zone==='coast'||map.zone==='cinder')queue.push(()=>prepareCrossing(map.zone,state.progress));
     if(['temple','salt','ash'].includes(map.zone))queue.push(()=>prepareGreatBrazier(map.zone));
     // The loader runs in the outdoor zone, well before the first boss cast.
     const bossZone=({forest:'temple',cave:'temple',coast:'salt',cinder:'ash'})[map.zone]??map.zone;
     for(let i=0;i<5;i++)queue.push(()=>prewarmArena(bossZone,i));
     if(['forest','cave','coast','cinder'].includes(map.zone))queue.push(()=>prepareShrine(map.zone));
-    {}
+    if(map.zone==='coast'||map.zone==='salt'){
+      for(const prop of props)if(prop.kind!=='altar'&&(!globalThis.hfNativeWorld||!nativeKinds[1].has(prop.kind)||tidalOverlays.has(prop.kind)))queue.push(()=>prepareCoastProp(coastLandmark(prop,state.progress)));
+    }
     queue.push(()=>miniature(map,state.progress));
     // Minimap baking traverses an entire level. Charge that cost to the
     // existing level load screen, never to an approach or portal frame.
@@ -1725,7 +1734,8 @@ export function createView(canvas) {
         visitGround(dest,state.progress,at,w,h,sx,sy,nearby,(bx,by)=>{
           if(queue.length<235)queue.push(()=>terrainChunk(dest,bx,by,state.progress));
         },dest===map?112:80);
-        {}
+        if(dest.zone==='coast'||dest.zone==='salt')
+          for(const p of nearby)if(p.kind!=='altar')queue.push(()=>prepareCoastProp(coastLandmark(p,state.progress)));
       }
     }
     let start=performance.now();
@@ -2133,10 +2143,11 @@ export function createView(canvas) {
           enemySprite(c,ent,p.x,p.y,t,poseTime,foeDensity);
         }
         if(summon>=1&&(ent.afflictions||ent.armor))drawAfflictions(c,ent,p,visualTime,enemyHeights[ent.kind]??34,foeDensity);
-        if(summon>=1&&ent.kind!=='boss'&&(ent.armor||ent.hp<ent.maxHp||ent.elite||ent.castUntil>state.time)){
+        const grade=enemyTierDefinition(ent.tier);
+        if(summon>=1&&ent.kind!=='boss'&&(grade||ent.armor||ent.hp<ent.maxHp||ent.elite||ent.castUntil>state.time)){
           const hh=(enemyHeights[ent.kind]??34)*(ent.guardian?1.12:1)+(['bat','wisp'].includes(ent.kind)?16:7);
           const width=ent.guardian?46:24;
-          const barColor=ent.guardian?.color??'#bd6c62';
+          const barColor=ent.guardian?.color??grade?.color??'#bd6c62';
           px(c,'#1e1a20',p.x-width/2,p.y-hh,width,4);
           px(c,barColor,p.x-width/2+1,p.y-hh+1,(width-2)*ent.hp/ent.maxHp,2);
           if(ent.guardian)labels.push({text:ent.guardian.name,x:p.x,y:p.y-hh-5,color:barColor});
@@ -2397,7 +2408,7 @@ export function createView(canvas) {
           c.restore();
         }
         const markers=placeObjectiveMarkers(markerTargets,(x,y,target)=>{
-          const q=screen(x,y),height=templeGate(target.id)?284:ashZone&&ashHeights[target.kind]?ashHeights[target.kind]+24:target.kind==='sanctuaryGate'?210:target.kind==='altar'?184:target.kind==='portal'?76:67;
+          const q=screen(x,y),height=templeGate(target.id)?284:ashZone&&ashHeights[target.kind]?ashHeights[target.kind]+24:target.kind==='sanctuaryGate'?210:target.kind==='altar'?184:target.kind==='portal'?76:target.zone==='coast'?82:67;
           return {x:q.x*scaleX,y:q.y*scaleY,height:Math.min(height*scaleY,cssH*.43)};
         },{width:cssW,height:cssH,blocked,origin:{x:cssW*.5,y:cssH*.51}});
         if(markerContext){
@@ -2410,7 +2421,7 @@ export function createView(canvas) {
   function primeActors(zone){
     // Draw with the real gameplay context behind level-loading. The next
     // preparation frame clears this isolated pose before the ready signal.
-    const kind=volcanic(zone)?'coalhound':'husk';
+    const kind=zone==='coast'||zone==='salt'?'drowned':volcanic(zone)?'coalhound':'husk';
     const e={id:7,kind,zone,facing:Math.PI,step:0,attackAt:-10,motion:.8};
     c.save();enemySprite(c,e,logicalW*.44,logicalH*.53,0,0,.45);c.restore();
   }

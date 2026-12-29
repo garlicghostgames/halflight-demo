@@ -1,7 +1,7 @@
 // The ritual, collision ring and boss all use the same host clock. An arriving
 // guest sees the current frame of the summons without restarting the sequence.
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-1';
-import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-1';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-2chap-121';
+import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-2chap-121';
 
 const tau=Math.PI*2,{sin,cos,round}=Math;
 const themes={
@@ -136,11 +136,17 @@ function eruptionArt(zone,type){
     const h=31+s*4;
     c.save();c.translate(s*56+28,48);if(s&1)c.scale(-1,1);
     if(zone==='temple')thorns(c,type,h,s);
+    else if(zone==='salt')undertow(c,type,h,s);
     else magma(c,type,h,s);
     c.translate(0,20);
     halo(c,'#ff590f',0,0,12);
     oval(c,'#490b23',0,0,0,14,4);
-    if(zone==='temple'){
+    if(zone==='salt'){
+      oval(c,'#351236',0,0,0,17,5);
+      oval(c,'#a49afa',2,0,0,17,5,.4+s,5+s);
+      oval(c,'#fff3da',1,0,0,22,7,2+s,5.8+s);
+      for(let i=0;i<4;i++)dot(c,'#fff3da',-15+i*8,-3+round(2*cos(i*3+s)),3,1);
+    }else if(zone==='temple'){
       for(const sign of [-1,1]){
         const root=[0,1,sign*11,sign*4,sign*17,-3,sign*22,-1];
         line(c,'#310d29',5,...root);line(c,'#f27768',2,...root);
@@ -158,7 +164,7 @@ function eruptionArt(zone,type){
 
 export function drawFloorAttack(c,zone,type,origin,points,time,progress,age,fade,density){
   const art=eruptionArt(zone,type),windup=age<0;
-  const spark='#ffbb7d';
+  const spark=zone==='salt'?'#faf2ff':'#ffbb7d';
   const detail=densityFor(density),w=c.canvas.width,h=c.canvas.height;
   const motion=!reducedEffects();
   for(const pt of points){
@@ -265,6 +271,7 @@ function ornament(zone,s){
   oval(c,'#09081bc9',0,0,0,19,5);
   if(s%2)c.scale(-1,1);
   if(zone==='temple')root(c,s,h,t);
+  else if(zone==='salt')reef(c,s,h,t);
   else furnace(c,s,h,t);
   halo(c,t.fire,0,-h*.53,14);
   if(!s){

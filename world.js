@@ -1,11 +1,11 @@
-import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-1';
-import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-1';
-import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-1';
+import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-2chap-121';
+import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-2chap-121';
+import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-2chap-121';
 import {ASH_REGIONS,ASH_MAPS,ashGateOpen,ashKeyForged} from './demo-absent.js';
 import {ASH_ENEMIES,ASH_RECOVERY} from './demo-absent.js';
-import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './demo-absent.js';
-import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-1';
-import {COAST_ENEMIES,COAST_RECOVERY} from './demo-absent.js';
+import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './coast-world.js?build=portfolio-demo-2chap-121';
+import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-2chap-121';
+import {COAST_ENEMIES,COAST_RECOVERY} from './coast-combat.js?build=portfolio-demo-2chap-121';
 
 export const MAP_SCALE = 4;
 export const BAG_LIMIT=16;
@@ -26,12 +26,13 @@ export const RARITIES = [
   { name:'insane', color:'#c495ed', weight:6.5 },
   { name:'PEAK', color:'#f8bd66', weight:1.5 },
 ];
-export const TEMPLES = [{ name:'Temple of Thorns', land:'Hollowwood', boss:'Morcant, the Rootbound' }];
+export const TEMPLES = [{ name:'Temple of Thorns', land:'Hollowwood', boss:'Morcant, the Rootbound' },
+{ name:'Temple of Salt', land:'Drowned Coast', boss:'The Brine Widow' }];
 export const BOSS_NAME = TEMPLES[0].boss;
 export const RUNE_ORDER = ['Root','Moon','Ember'];
 
 export const ENEMIES = {
-  ...REGION_ENEMIES,
+  ...COAST_ENEMIES,...REGION_ENEMIES,
   wolf: { name:'Dusk Wolf', hp:95, speed:3.5, damage:13, range:1.65, wind:.51, color:'#9a85a8' },
   husk: { name:'Briar Husk', hp:136, speed:2.05, damage:17, range:1.7, wind:.61, color:'#859b6d' },
   wisp: { name:'Marsh Wisp', hp:88, speed:2.46, damage:14, range:6.4, wind:.78, color:'#84ced1' },
@@ -42,14 +43,12 @@ export const ENEMIES = {
   boss: { name:BOSS_NAME, hp:200000, speed:2.15, damage:58, range:4.25, wind:.89, color:'#cd8061' },
 };
 
-export const ENEMY_RECOVERY=Object.freeze({...REGION_RECOVERY,wolf:.82,husk:1.05,wisp:.78,bat:.68,spider:.9,knight:1.15,brute:1.45,boss:1.25});
+export const ENEMY_RECOVERY=Object.freeze({...COAST_RECOVERY,...REGION_RECOVERY,wolf:.82,husk:1.05,wisp:.78,bat:.68,spider:.9,knight:1.15,brute:1.45,boss:1.25});
 
 export function seeded(seed) {
   let i = seed >>> 0;
-  return () => {
-    i = (Math.imul(i,1664525) + 1013904223) >>> 0;
-    return i / 4294967296;
-  };
+  const random=()=>{i=(Math.imul(i,1664525)+1013904223)>>>0;return i/4294967296;};
+  random.saveState=()=>i;return random;
 }
 export const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
 export const distance = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
@@ -185,7 +184,7 @@ export const REGIONS=Object.fromEntries(Object.entries(BASE_REGIONS).map(([zone,
   // Encounters are local battles. Keep trigger distances close to pursuit range.
   encounters:r.encounters.map(e=>({...scalePoint(e),radius:e.id==='sanctum'?26:Math.min(15,e.radius*2)})),
 }]));
-
+Object.assign(REGIONS,COAST_REGIONS);
 // This optional cemetery uses the existing forest clearing, keeping the
 // terrain generation and the Unreal terrain mesh exactly in sync.
 REGIONS.forest.encounters.push({
@@ -478,7 +477,7 @@ export function passable(zone,x,y,progress,r=.27,airborne=false) {
     if(!airborne&&(tile==='water'||tile==='lava'||tile==='escarpment'||
        tile==='ashbridge'&&!ashKeyForged(progress)))return false;
     {}
-    {}
+    if(zone==='salt'&&!saltGateOpen(x+dx,y+dy,progress))return false;
     if(tile==='gate'&&templeGateClosed(x+dx,y+dy,progress)) return false;
   }
   const map=MAPS[zone];

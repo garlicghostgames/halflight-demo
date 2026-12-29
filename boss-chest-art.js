@@ -175,7 +175,11 @@ function lid(c,b,zone,open){
           if(zone==='temple'){
             oval(p[4],20,mid,5,6);oval(p[0],22,mid-2,4,5);
             px(gold[5],22,mid-2,2,2);
-          }else {
+          }else if(zone==='salt'){
+            path(p[4],1,14,mid-3,17,mid,21,mid+1,25,mid-3);
+            path(f[2],2,20,mid-5,20,mid+5);
+            px(f[3],18,mid+3,5);
+          }else{
             face(f[1],17,mid+4,15,mid-2,19,mid,21,mid-6,24,mid+2,21,mid+5);
             px(f[2],19,mid,2,4);
           }
@@ -213,7 +217,14 @@ function lid(c,b,zone,open){
         face(p[2],x,y,x-6,y-3,x-8,y-10,x-1,y-6);
         path(p[5],1,x-1,y-1,x-7,y-9);
       }
-    }else {
+    }else if(zone==='salt'){
+      for(let i=0;i<5;i++){
+        const x=round(20*sin(i*.32)),v=y-round(13*cos(i*.32));
+        oval(ink,x,v,5,5);oval(p[4],x,v,4,4);
+        face(p[3],2,y+4,x-3,v,x+3,v);path(p[5],1,1,y+3,x,v-3);
+      }
+      for(let i=0;i<5;i++){oval(gold[2],25+6*i,y-2,4,4);oval(p[5],24+6*i,y-3,2,2);}
+    }else{
       for(const x of [14,29,44]){
         const tip=y-(x===44?18:11);
         face(ink,x-8,y+2,x+6,tip-2,x+6,y+2);
@@ -241,7 +252,12 @@ function ceremony(c,b,zone,u,burst){
           path(f[2],1,x,y,x+side*11,y-9);
           oval(f[1],x+side*10,y-8,4,2);px(f[3],x+side*8,y-9,4);
         }
-      }else {
+      }else if(zone==='salt'){
+        const a=k*5.95,d=(burst?63:38)*(1-k*.81);
+        const x=side*((burst?64:45)+sin(a)*d),y=y0-(burst?78:45)+cos(a)*d;
+        const w=round(8-6*k);
+        oval(f[0],x,y,w,w);oval(f[1],x+side*3,y-2,w-1,w-1);px(f[3],x+side*4,y-w,3,3);
+      }else{
         const x=side*(18+k*(burst?111:61)),y=-3+round(7*sin(k*14)+3*sin(j*1.8));
         const h=round(7+Math.abs(sin(j*.23+u*6))*(burst?115:64)*(rise-k*.51));
         px(f[0],x-2,y-h,5,h);px(f[1],x,y-h*.7,3,h*.7);
@@ -256,7 +272,7 @@ function ceremony(c,b,zone,u,burst){
   c.restore();
 }
 
-import {seal as vaultCrest} from './ue-gear.js?build=portfolio-demo-1';
+import {seal as vaultCrest} from './ue-gear.js?build=portfolio-demo-2chap-121';
 export function drawBossChest(c,x,y,zone,age,t){
   if(age<=0||!themes[zone])return;
   if(!caches.has(zone))caches.set(zone,makeChest(zone));
@@ -283,7 +299,7 @@ export function drawBossChest(c,x,y,zone,age,t){
   }
   c.drawImage(body,-64,-98);
   // A flash catches the clan badges as the lid clears its catches.
-  const family=zone==='temple'?4:12;
+  const family=zone==='temple'?4:zone==='salt'?9:12;
   for(const side of [-1,1])vaultCrest(c,family,side*35,-17,15);
   if(burst>0&&burst<1){
     c.save();c.globalAlpha*=sin(PI*burst)*.68;
@@ -292,7 +308,7 @@ export function drawBossChest(c,x,y,zone,age,t){
   if(open<.88){
     c.save();c.globalAlpha*=1-open;
     c.drawImage(lock,-64,-98-round(22*open));
-    vaultCrest(c,zone==='temple'?4:12,0,-29-round(22*open),24+2*pulse);
+    vaultCrest(c,zone==='temple'?4:zone==='salt'?9:12,0,-29-round(22*open),24+2*pulse);
     aura(c,0,-30-22*open,23,22,f[1],.25+.18*pulse+.38*ease((age-1.25)/.45));c.restore();
   }
   c.restore();
@@ -312,7 +328,9 @@ export function drawBossChest(c,x,y,zone,age,t){
     for(let j=0;j<57;j++){
       const a=j*2.39996;
       const u=round(122*cos(a)*v),h=round(-39-(117+29*sin(a*19))*v+151*burst*burst);
-      {
+      if(zone==='salt'){
+        oval(f[0],u,h,3,3);oval(f[1],u,h,2,2);px(f[3],u-2,h-2,2);
+      }else {
         px(f[1],u,h,5,3);px(f[2],u+round(2*sin(a+t*8)),h-1,3,2);
       }
     }

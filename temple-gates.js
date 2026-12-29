@@ -1,5 +1,6 @@
 // Shared projection with the three native Unreal buildings.
-const gates=[{zone:'temple',id:'templedoor',left:0,right:767,x:405,bottom:705,top:418,sill:588,half:43,window:321,torches:[[-87,496],[90,496]],a:'#46e8aa',b:'#166372',c:'#ffedab'}];
+const gates=[{zone:'temple',id:'templedoor',left:0,right:767,x:405,bottom:705,top:418,sill:588,half:43,window:321,torches:[[-87,496],[90,496]],a:'#46e8aa',b:'#166372',c:'#ffedab'},
+{zone:'salt',id:'saltdoor',left:769,right:1468,x:1108,bottom:705,top:448,sill:604,half:46,window:311,torches:[[-94,575],[82,575]],a:'#63dbff',b:'#5135a2',c:'#d2ffff'}];
 const entry=Object.fromEntries(gates.map(g=>[g.id,g]));
 const interior=Object.fromEntries(gates.map(g=>[g.zone,g]));
 const scale=1.055,landmarkScale=3.45,pi=Math.PI,TAU=pi*2;
@@ -67,8 +68,14 @@ export function drawTemple(c,g,x,y,t,progress,glow){
 
   c.save();c.translate(x,y);
   // The beacon sweeps across the sea and fades before it reaches the HUD.
-  {}
-  if(y+yy(g.window)>-130)glow(c,'#ffb548',0,yy(g.window),128,alpha*(.41+.14*Math.sin(t*2)));
+  if(g.zone==='salt'&&y+yy(96)>-92){
+    const u=140*scale,v=yy(96),r=530*Math.sin(t*.78);
+    const beam=c.createLinearGradient(u,v,u+r,v+34);
+    beam.addColorStop(0,'#fff6bfab');beam.addColorStop(1,'#ffefad00');
+    c.fillStyle=beam;c.beginPath();c.moveTo(u,v-5);c.lineTo(u+r,v+7);c.lineTo(u+r,v+62);c.lineTo(u,v+5);c.fill();
+    glow(c,g.c,u,v,134,alpha*.63);
+  }
+  if(y+yy(g.window)>-130)glow(c,'#ffb548',g.zone==='salt'?18:0,g.zone==='salt'?-371:yy(g.window),128,alpha*(.41+.14*Math.sin(t*2)));
   for(const [u,v] of g.torches){
     if(y+yy(v)<-94||x+u*scale<-94||x+u*scale>c.canvas.width+94)continue;
     const f=Math.sin(t*6.4+u)*.11+Math.sin(t*14+v)*.04;

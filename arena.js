@@ -1,5 +1,5 @@
-import {drawFloorAttack} from './arena-art.js?build=portfolio-demo-1';
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-1';
+import {drawFloorAttack} from './arena-art.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-2chap-121';
 
 // Gameplay, guest movement and the projected warning layer share these bounds.
 export const entranceSeconds=3.2;
@@ -27,7 +27,7 @@ export function floorPattern(boss){
   const phase=boss.phase;
   return {type,phase,angle:boss.castDir+boss.pattern*.67+phase*.31};
 }
-export const floorName=(field,zone)=>captions[field.type][zone==='temple'?0:2];
+export const floorName=(field,zone)=>captions[field.type][zone==='temple'?0:zone==='salt'?1:2];
 const tau=Math.PI*2;
 const cached=new WeakMap();
 function geometry(field){

@@ -1,10 +1,10 @@
 // A low-resolution, perspective painting of the actual overworld. The two
 // exposures are prepared once. Only the light front and actors animate.
-import {diorama} from './ue-diorama.js?build=portfolio-demo-1';
-import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-1';
-import {restorationGate} from './temple-gates.js?build=portfolio-demo-1';
-import {enemySprite} from './art.js?build=portfolio-demo-1';
-import {hash} from './terrain.js?build=portfolio-demo-1';
+import {diorama} from './ue-diorama.js?build=portfolio-demo-2chap-121';
+import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-2chap-121';
+import {restorationGate} from './temple-gates.js?build=portfolio-demo-2chap-121';
+import {enemySprite} from './art.js?build=portfolio-demo-2chap-121';
+import {hash} from './terrain.js?build=portfolio-demo-2chap-121';
 
 const {sin,cos,floor,round,min,max,abs,sqrt,PI,hypot}=Math,TAU=PI*2;
 const clamp=x=>min(1,max(0,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -671,7 +671,7 @@ function render(s,ch,t){
   g.globalAlpha=1;
 }
 export function createRestorationLandscape(chapter,packet={}){
-  const ch=1;
+  const ch=chapter===2?2:1;
   const hd=diorama(ch,packet,MAPS[['','forest','coast','cinder'][ch]],ENEMIES,enemySprite);
   let scene;
   return function draw(ctx,w,h,t){

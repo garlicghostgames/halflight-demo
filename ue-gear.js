@@ -1,8 +1,8 @@
 // The first 20 rows match the campaign's class order. Columns follow
 // the armour families, including the matching weapon for each full set.
-import {matchingWeapon} from './armor-sets.js?build=portfolio-demo-1';
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-1';
-import {DEFAULT_WEAPONS} from './weapons.js?build=portfolio-demo-1';
+import {matchingWeapon} from './armor-sets.js?build=portfolio-demo-2chap-121';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-2chap-121';
+import {DEFAULT_WEAPONS} from './weapons.js?build=portfolio-demo-2chap-121';
 export const classes=Object.keys(DEFAULT_WEAPONS);
 export const bottles=['flask','iron','ember','haste','stoneblood','focus','fortune','elixir'];
 export const stones=['split','echo','blood','sunward','keen'];
@@ -58,7 +58,7 @@ export function forgeDrop(c,it,x,y){
   c.drawImage(forge.image,(id%columns)*cellSize,Math.floor(id/columns)*cellSize,cellSize,cellSize,Math.round(x-size*.5),Math.round(y-size),size,size);
   c.imageSmoothingEnabled=smooth;return true;
 }
-const sites={};
+const sites={coast:1,salt:1};
 // Each network snapshot can contain a new object for the same chest.
 const openedAt=new Map();
 export function drawVault(c,zone,box,x,y,t){
@@ -86,7 +86,7 @@ export function drawVault(c,zone,box,x,y,t){
 }
 export function seal(c,family,x,y,size){
   if(!gild.image?.naturalWidth)return;
-  c.drawImage(gild.image,family*112,112,112,112,x-size/2,y-size/2,size,size);
+  c.drawImage(gild.image,family*112,224,112,112,x-size/2,y-size/2,size,size);
 }
 export const socket={
   greatsword:[0,-3,15],sword:[0,-3,13],rapier:[0,-2,10],daggers:[0,-3,9],sickles:[0,-4,9],

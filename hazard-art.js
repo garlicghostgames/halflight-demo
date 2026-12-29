@@ -1,15 +1,19 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-1';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-2chap-121';
 // Campaign ground hazards. The baked artwork (Tools/RegionHazardHD.mjs)
 // is independent of hit testing. Never derive the danger boundary from the
 // sprite bounds or quantize the countdown to the sprite's frame rate.
-import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-1';
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-1';
+import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-2chap-121';
 const W=156,H=132,X=78,Y=90,COLS=22;
 const TAU=2*Math.PI,HALF=Math.PI/2;
 const styles={'foxglove-spores':[0,'#abef65'],
 'grasping-roots':[1,'#f9c066'],
 'shattered-runestones':[2,'#eeb0ff'],
-'cursed-graves':[3,'#ba84ff']};
+'cursed-graves':[3,'#ba84ff'],
+'riptide-surges':[4,'#6bebff'],
+'sucking-silt':[5,'#e2bc77'],
+'rime-vents':[6,'#b7faff'],
+'drowned-relics':[7,'#75ffca']};
 let tiles;
 const compact=useMobileBudget();
 export const regionHazardArtReady=typeof Image==='undefined'?Promise.resolve(false):new Promise(resolve=>{
@@ -17,7 +21,7 @@ export const regionHazardArtReady=typeof Image==='undefined'?Promise.resolve(fal
   img.onload=async()=>{
     // Some embedded runtimes decode eagerly and reject a second decode.
     if(img.decode){try{await img.decode()}catch{/* onload and dimensions decide */}}
-    if((img.naturalWidth===W*COLS&&img.naturalHeight===H*4)||(compact&&img.naturalWidth===W*COLS/2&&img.naturalHeight===H*2))tiles=img;
+    if((img.naturalWidth===W*COLS&&img.naturalHeight===H*8)||(compact&&img.naturalWidth===W*COLS/2&&img.naturalHeight===H*4))tiles=img;
     resolve(!!tiles);
   };
   img.onerror=()=>{if(compact&&!img.src.includes('ue-hazard-tiles.png'))img.src=new URL('./ue-hazard-tiles.png',import.meta.url).href;else resolve(false);};

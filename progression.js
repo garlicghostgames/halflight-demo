@@ -1,16 +1,16 @@
 import {NEW_CLASSES} from './demo-absent.js';
-import { CLASSES } from './world.js?build=portfolio-demo-1';
+import { CLASSES } from './world.js?build=portfolio-demo-2chap-121';
 
 export const LEVEL_CAP=Infinity;
 export const unlockAt=Object.freeze({skill:4,aftershock:6,dodgeAbility:7,ultimate:10,classPassive:12});
-// Preserve the tutorial and class unlocks. Once the final passive opens,
-// slow the growth in cost while building the ten-card deck. After 100
-// opportunities, resume the normal increment for unlimited levels.
+// First card remains at 45 XP. The build develops deliberately: early class
+// unlocks, then a steeper midgame before the late build approaches maturity.
+// Costs still grow indefinitely, so extending a run or cycle never bypasses them.
 export function xpNeeded(level){
  const steps=Math.max(0,level-1);
- return 45+22*Math.min(steps,11)
-  +12*Math.min(18,Math.max(0,steps-11))
-  +8*Math.min(71,Math.max(0,steps-29))
+ return 45+26*Math.min(steps,11)
+  +30*Math.min(28,Math.max(0,steps-11))
+  +18*Math.min(61,Math.max(0,steps-39))
   +22*Math.max(0,steps-100);
 }
 export const available=(level,action)=>level>=(unlockAt[action]??1);

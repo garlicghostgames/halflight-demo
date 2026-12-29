@@ -11,13 +11,13 @@ export const DIFFICULTY_PROGRESS_KEY='halflight-demo-difficulty-progress-v1';
 const difficultyOrder=Object.keys(DIFFICULTIES);
 export function normalizeDifficultyProgress(raw){
  const cleared={};
- for(let chapter=1;chapter<=1;chapter++){
+ for(let chapter=1;chapter<=2;chapter++){
   const n=raw?.cleared?.[chapter];if(Number.isInteger(n)&&n>0)cleared[chapter]=Math.min(3,n);
  }
  return {cleared};
 }
-export function chapterUnlocked(profile,chapter){return chapter===1;}
-export function chapterRequirement(chapter){return chapter===1?'Available':'This chapter is not included in the portfolio demo.';}
+export function chapterUnlocked(profile,chapter){return chapter===1||chapter===2&&normalizeDifficultyProgress(profile).cleared[1]>0;}
+export function chapterRequirement(chapter){return chapter===1?'Available':chapter===2?'Clear Hollowwood to unlock Drowned Coast.':'This chapter is not included in the portfolio demo.';}
 export function difficultyUnlocked(profile,chapter,id){return difficultyOrder.indexOf(normalizeDifficulty(id))<=(normalizeDifficultyProgress(profile).cleared[chapter]??0);}
 export function difficultyCleared(profile,chapter,id){return difficultyOrder.indexOf(normalizeDifficulty(id))<(normalizeDifficultyProgress(profile).cleared[chapter]??0);}
 export function difficultyRequirement(id){const rank=difficultyOrder.indexOf(normalizeDifficulty(id));return rank>0?'Clear '+difficultyFor(difficultyOrder[rank-1]).name+' on this chapter first.':'';}
@@ -51,7 +51,7 @@ export function updateDifficultyProgress(storage,lockManager,base,snapshot){
 // Summarize shared unlocks so individual save data stays out of lobby packets.
 export function sharedDifficultyProgress(profiles){
  const cleared={};
- if(profiles.length)for(let chapter=1;chapter<=1;chapter++){
+ if(profiles.length)for(let chapter=1;chapter<=2;chapter++){
   const common=Math.min(...profiles.map(p=>p?.cleared?.[chapter]??0));
   if(common>0)cleared[chapter]=common;
  }

@@ -1,4 +1,4 @@
-import {copyFrame,packFrame,unpackFrame} from './network-frames.js?build=portfolio-demo-1';
+import {copyFrame,packFrame,unpackFrame} from './network-frames.js?build=portfolio-demo-2chap-121';
 
 // A stream belongs to one recipient and one route. The polling route and
 // direct connection can overlap while a guest is connecting or recovering.

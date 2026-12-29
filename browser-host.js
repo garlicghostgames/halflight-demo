@@ -1,9 +1,9 @@
-import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-1';
-import {LevelGate} from './level-gate.js?build=portfolio-demo-1';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-1';
-import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-1';
-import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-1';
-import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-1';
+import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-2chap-121';
+import {LevelGate} from './level-gate.js?build=portfolio-demo-2chap-121';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-2chap-121';
+import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-2chap-121';
+import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-2chap-121';
+import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-2chap-121';
 
 // The relay speaks v12, also used by the older web game. Negotiate the
 // simulation separately in the private host/guest offer and answer, even
@@ -187,6 +187,7 @@ export class BrowserHostTransport {
   }
 
   async command(kind,fields={}){
+    if(this.suspended)throw new Error('Expedition save operation in progress.');
     if(kind==='giveGold'&&!GOLD_GIFTING_ENABLED)throw new Error('Gold gifting is currently disabled.');
     if(kind==='leave'&&this.solo){this.close();return {ok:true};}
     if(this.closed)throw new Error('The lobby has ended.');
@@ -385,7 +386,7 @@ export class BrowserHostTransport {
   }
 
   startSolo({classId,difficulty,metaRanks,unlockedAbilityCards,chapter=1,difficultyProgress}){
-    if(chapter!==1||!["warden","ranger","hexer","shade","keeper"].includes(classId))throw new Error('This portfolio demo contains only Hollowwood and five original heroes.');
+    if(!([1,2].includes(chapter))||!["warden","ranger","hexer","shade","keeper"].includes(classId))throw new Error('This portfolio demo contains Hollowwood and Drowned Coast with five original heroes.');
     if(!chapterUnlocked(difficultyProgress,chapter))throw new Error(chapterRequirement(chapter));
     if(!difficultyUnlocked(difficultyProgress,chapter,difficulty))throw new Error(difficultyRequirement(difficulty));
     if(this.run||this.closed)throw new Error('An expedition is already active.');
@@ -394,8 +395,18 @@ export class BrowserHostTransport {
     this.startRun();
   }
 
+  resumeSolo(run){
+    if(this.run||this.closed||![1,2].includes(run.chapter)||run.partySize!==1||run.players.size!==1||!run.players.has(this.session.id))throw Error('Cannot resume this demo expedition.');
+    this.solo=true;this.hostId=this.session.id;
+    const p=run.players.get(this.session.id);
+    this.lobby={stage:'run',host:p.id,id:p.id,difficulty:run.difficulty,chapter:run.chapter,players:[{id:p.id,name:p.name,classId:p.classId,connected:true}]};
+    this.run=run;this.sealHistoryKey='halflight-demo-last-seals-v1:'+run.chapter+':1';
+    if(this.waitForLevel)this.levelGate=new LevelGate(run,this.session.id);
+    this.frameAt=performance.now();this.outputAt=0;this.localOutputAt=0;
+    this.tickTimer=setInterval(()=>this.advance(),1000/60);this.advance();
+  }
   startRun(){
-    if(!this.solo||this.lobby.chapter!==1||this.lobby.players.some(p=>!["warden","ranger","hexer","shade","keeper"].includes(p.classId)))throw Error("Demo supports only solo Hollowwood with five original heroes.");
+    if(!this.solo||!([1,2].includes(this.lobby.chapter))||this.lobby.players.some(p=>!["warden","ranger","hexer","shade","keeper"].includes(p.classId)))throw Error("Demo supports solo Hollowwood or Drowned Coast with five original heroes.");
     const players=new Map(this.lobby.players.map(info=>{
       const extra=this.solo?null:info.id===this.session.id?this.unrealLoadout:this.guestLoadouts.get(info.id);
       const {metaRanks,unlockedAbilityCards}=info;
@@ -488,7 +499,7 @@ export class BrowserHostTransport {
     const now=performance.now();
     const elapsed=Math.min((now-this.frameAt)/1000,.1);
     this.frameAt=now;
-    if(this.closed||!this.run)return;
+    if(this.closed||!this.run||this.suspended)return;
     if(this.levelGate){
       if(this.levelGate.waiting(this.run,now)){
         this.sendSnapshots(now,true);

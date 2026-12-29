@@ -1,14 +1,17 @@
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-1';
-import {meleeEnemy} from './enemy-mix.js?build=portfolio-demo-1';
-import {REST} from './grave-layout.js?build=portfolio-demo-1';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-2chap-121';
+import {meleeEnemy} from './enemy-mix.js?build=portfolio-demo-2chap-121';
+import {REST} from './grave-layout.js?build=portfolio-demo-2chap-121';
 
 // Habitat anchors shared by the encounter director and the
 // environmental hazards. Each zone supplies [map X, map Y, theme index].
 // Multiple sites can have the same theme (for example, the two graveyards).
 const forest=['poison','nature','arcane','curse'];
+const coast=['water','slow','freezing','curse'];
 const habitats={forest:[forest,[[140,184,0],[257,176,0],[323,120,0],[REST.x,REST.y,3],[64,68,3],[188,64,2],[232,104,2],[313,285,2],[100,132,1],[172,248,1],[74,310,1],[224,326,1]]],
 cave:[forest,[[56,144,1],[144,148,0],[112,36,3],[28,44,3],[92,84,2],[156,52,2]]],
-temple:[forest,[[100,212,1],[100,172,2],[100,116,3]]]};
+temple:[forest,[[100,212,1],[100,172,2],[100,116,3]]],
+coast:[coast,[[158,228,0],[156,178,0],[216,231,0],[278,287,3],[94,253,1],[275,205,1],[209,170,1],[46,179,3],[34,58,3],[88,111,2],[105,43,2],[162,88,2],[252,93,3],[222,51,0],[275,161,0]]],
+salt:[coast,[[72,162,0],[29,135,3],[115,135,1],[72,119,2]]]};
 export function regionalTheme(zone,x,y,exclude=null){
  const region=habitats[zone];if(!region)return null;
  const [themes,sites]=region;
@@ -22,7 +25,7 @@ export function regionalTheme(zone,x,y,exclude=null){
 
 // Group once per chapter so that shared themes (e.g. curse) never leak
 // another chapter's species. Each anchor refers to its chapter's own set.
-const chapters=[null,forest];
+const chapters=[null,forest,coast];
 const pools=new Map();
 for(const [kind,enemy] of Object.entries(REGION_ENEMIES)){
  const themes=chapters[enemy.chapter];

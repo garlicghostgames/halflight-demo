@@ -1,8 +1,8 @@
-import {META_PROFILE_KEY,normalizeMetaProfile,readMetaProfile} from './meta-progression.js?build=portfolio-demo-1';
-import {CLASS_PROGRESS_KEY,normalizeProgress,readClassProgress,STARTER_CLASSES,LOCKED_CLASSES,CLASS_ROSTER,tokenBalance,firstClearCount,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-1';
-import {DIFFICULTY_PROGRESS_KEY,normalizeDifficultyProgress,readDifficultyProgress} from './difficulty.js?build=portfolio-demo-1';
-import {PERMANENT_UPGRADES,sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-1';
-import {UNLOCKABLE_CARD_IDS,DEFAULT_ABILITY_UNLOCKS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-1';
+import {META_PROFILE_KEY,normalizeMetaProfile,readMetaProfile} from './meta-progression.js?build=portfolio-demo-2chap-121';
+import {CLASS_PROGRESS_KEY,normalizeProgress,readClassProgress,STARTER_CLASSES,LOCKED_CLASSES,CLASS_ROSTER,tokenBalance,firstClearCount,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-2chap-121';
+import {DIFFICULTY_PROGRESS_KEY,normalizeDifficultyProgress,readDifficultyProgress} from './difficulty.js?build=portfolio-demo-2chap-121';
+import {PERMANENT_UPGRADES,sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-2chap-121';
+import {UNLOCKABLE_CARD_IDS,DEFAULT_ABILITY_UNLOCKS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-2chap-121';
 
 // This is a portable, browser-local save, not an account or proof of authenticity.
 export const SAVE_KIND='halflight-demo-save',SAVE_VERSION=1,SAVE_MAX_BYTES=64*1024;
@@ -43,7 +43,7 @@ export function validatePortableSave(value){
  const playable=[...STARTER_CLASSES,...c.unlocked];
  const later=REWARD_CHAPTERS.slice(1).map(String);
  if(!allowed(c.completed,playable)||Object.entries(c.chapterClears??{}).some(([chapter,ids])=>!later.includes(chapter)||!allowed(ids,playable))||c.unlocked.length>firstClearCount(c))reject('This save has invalid class progress.');
- if(!same(p.chapters,['cleared'])||!plain(p.chapters.cleared)||Object.entries(p.chapters.cleared).some(([id,n])=>!['1'].includes(id)||!int(n,1,3)))reject('This save has invalid chapter or difficulty progress.');
+ if(!same(p.chapters,['cleared'])||!plain(p.chapters.cleared)||Object.entries(p.chapters.cleared).some(([id,n])=>!['1','2'].includes(id)||!int(n,1,3)))reject('This save has invalid chapter or difficulty progress.');
  // Normalize with exactly the same bounded helpers as normal gameplay.
  return makePortableSave({metaProfile:{balance:p.balance,ranks:p.ranks,lightshardBonusTenths:p.lightshardBonusTenths,unlockedAbilityCards:p.unlockedAbilityCards},classProgress:c,difficultyProgress:p.chapters},value.createdAt);
 }

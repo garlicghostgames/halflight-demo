@@ -1,6 +1,6 @@
 // Chapter pacing is simulation-owned, not tied to an individual client's clock.
 // The same rules can be reused for subsequent chapters.
-export const CHAPTER_SECONDS=40*60;
+export const CHAPTER_SECONDS=45*60;
 export const ECLIPSE_MULTIPLIER=10;
 export const MIN_RESPAWN_SECONDS=60;
 export function createChapterClock(start=0,duration=CHAPTER_SECONDS){

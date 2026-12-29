@@ -1,7 +1,7 @@
 // HD combat artwork. The game clock controls every visible frame, including
 // late network arrivals. These are GPU blits from one startup-decoded sheet.
-import {roleIndex,lensIndex} from './ue-skill-palette.js?build=portfolio-demo-1';
-import {contactTime} from './contact.js?build=portfolio-demo-1';
+import {roleIndex,lensIndex} from './ue-skill-palette.js?build=portfolio-demo-2chap-121';
+import {contactTime} from './contact.js?build=portfolio-demo-2chap-121';
 const atlas=typeof Image==='function'?new Image():null;
 if(atlas)atlas.src='./ue-skill.png';
 const can=c=>atlas?.naturalWidth===2048&&atlas.complete&&typeof c.drawImage==='function';

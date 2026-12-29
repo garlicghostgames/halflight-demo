@@ -1,7 +1,7 @@
-import {itemStatus} from './item-status.js?build=portfolio-demo-1';
-import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-1';
-import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-1';
-import {weaponPerformance} from './character-stats.js?build=portfolio-demo-1';
+import {itemStatus} from './item-status.js?build=portfolio-demo-2chap-121';
+import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-2chap-121';
+import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-2chap-121';
+import {weaponPerformance} from './character-stats.js?build=portfolio-demo-2chap-121';
 // The character's feet and the base of the loot must share a one-tile radius.
 export const inSalvageRange=(hero,drop)=>!!hero&&!!drop&&hero.zone===drop.zone&&Math.hypot(hero.x-drop.x,hero.y-drop.y)<=1;
 export const stepCloser='Stand on the item to salvage';

@@ -1,7 +1,7 @@
-import {roleIndex} from './ue-skill-palette.js?build=portfolio-demo-1';
-import {unproject,lift} from './ue-steps.js?build=portfolio-demo-1';
-import {projectilePassable} from './world.js?build=portfolio-demo-1';
-import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-1';
+import {roleIndex} from './ue-skill-palette.js?build=portfolio-demo-2chap-121';
+import {unproject,lift} from './ue-steps.js?build=portfolio-demo-2chap-121';
+import {projectilePassable} from './world.js?build=portfolio-demo-2chap-121';
+import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-2chap-121';
 
 // Weapon tips, trails and mouse rays must use the same vertical origin.
 // Targeted floor abilities and pickups still use the terrain intersection.

@@ -6,6 +6,7 @@
  --card-ink:#0b1422;--card-light:#a2e1be;--card-edge:#b99358;
 }
 :root[data-chapter-theme=blue]{
+ --card-scenes:url('./ue-plate-sea.webp');--deck:url('./ue-filigree-deck-sea.webp');
  --card-ink:#081826;--card-light:#8ae6ed;--card-edge:#88bcc2;
 }
 [data-scene=forest]{--scene-pos:0% 0%}

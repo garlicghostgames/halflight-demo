@@ -133,7 +133,29 @@ function build(zone){
       }
     });
     prism(0,-78,5,25,0);
-  }else {
+  }else if(zone==='coast'){
+    mirror(()=>{
+      // Fluted scallop shell and two sea horses carved in salt-worn stone.
+      for(let i=0;i<7;i++){
+        const a=i*.25,x=round(39*sin(a)),y=round(-48-42*cos(a));
+        oval(ink,x,y,9,10);oval(s[3],x,y,8,9);
+        poly(s[2],1,-31,x-6,y-2,x+6,y-6);
+        line(s[4],2,2,-34,x-1,y-5,x+3,y-7);
+        line(s[1],1,4,-35,x+4,y-3);
+      }
+      const spiral=[20,-17,36,-26,39,-39,30,-57,35,-66,27,-70,19,-64];
+      line(ink,13,...spiral);line(s[2],9,...spiral);line(s[3],5,...spiral);
+      line(s[4],1,...spiral);dot(ink,25,-69,3,3);dot(p[3],25,-69);
+      for(let i=0;i<9;i++)dot(gold[3],34+cos(i*.72)*4,-55+3*i,2,2);
+      const coral=['#582039','#b94747','#fa7852','#ffcc94'];
+      for(const branch of [[32,-4,41,-21,40,-37],[37,-12,48,-21,48,-29],[38,-16,29,-21,30,-26]]){
+        line(coral[0],5,...branch);line(coral[1],3,...branch);line(coral[2],1,...branch);
+        dot(coral[3],branch[4]-1,branch[5],2,2);
+      }
+    });
+    oval(s[1],0,-53,22,24);
+    for(const x of [0,-11,11])stone(x,x?-80:-87,x?3:5,x?3:5,s);
+  }else{
     mirror(()=>{
       // Chimney stacks and the chains of the old mountain smithy.
       for(const [x,y] of [[33,-82],[22,-101]]){
@@ -171,7 +193,7 @@ function build(zone){
   return slab;
 }
 
-import {offerings,shrineBase} from './ue-relic.js?build=portfolio-demo-1';
+import {offerings,shrineBase} from './ue-relic.js?build=portfolio-demo-2chap-121';
 export function prepareShrine(zone){
 
   if(art.has(zone))return art.get(zone);
@@ -240,7 +262,13 @@ export function drawShrine(c,x,y,site,t,claimed){
     poly(p[2],0,-16,10,0,0,16,facet,0);
     poly(p[1],-10,0,0,16,facet,0);
     line(p[4],1,-10,0,0,-16,facet,0,-10,0);
-  }else {
+  }else if(zone==='coast'){
+    oval(p[0],0,0,12,12);oval(p[2],0,0,11,11);oval(p[3],-2,-2,8,8);oval(p[4],-4,-5,4,3);
+    for(let i=0;i<18;i++){
+      const a=t*2.5+i*.14;
+      dot(p[4],15*cos(a),5*sin(a)-6*cos(a),2,2);
+    }
+  }else{
     c.rotate(-.65+.12*sin(t*3));
     dot(p[0],-3,-5,7,20);dot(p[3],-1,-5,3,18);
     dot(p[0],-13,-12,27,13);dot(p[2],-12,-11,25,11);

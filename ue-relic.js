@@ -6,9 +6,9 @@ export const relicReady=sheet?new Promise(done=>{
  sheet.onerror=()=>done(false);
  sheet.src='./ue-relic.png';
 }):Promise.resolve(false);
-const themes={forest:0,cave:1,temple:2};
+const themes={forest:0,cave:1,temple:2,coast:3,salt:4};
 const sigil={root:0,tide:1,ember:2,briar:3,echo:4,ash:5,frost:6};
-const regions={forest:0,cave:1};
+const regions={forest:0,cave:1,coast:2};
 export function camp(c,x,y,t,zone,spent){
  if(!available)return false;
  const i=themes[zone]??0;

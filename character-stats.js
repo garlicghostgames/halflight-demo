@@ -1,9 +1,9 @@
 // Shared player combat totals. The simulation and inventory use the same arithmetic;
 // target-specific modifiers, dodges and shields are not presented as permanent stats.
-import {passiveDefense,berserkerPower,arrowMultiplier} from './progression.js?build=portfolio-demo-1';
-import {CLASSES} from './world.js?build=portfolio-demo-1';
-import {weaponFor} from './weapons.js?build=portfolio-demo-1';
-import {upgradeStats} from './upgrades.js?build=portfolio-demo-1';
+import {passiveDefense,berserkerPower,arrowMultiplier} from './progression.js?build=portfolio-demo-2chap-121';
+import {CLASSES} from './world.js?build=portfolio-demo-2chap-121';
+import {weaponFor} from './weapons.js?build=portfolio-demo-2chap-121';
+import {upgradeStats} from './upgrades.js?build=portfolio-demo-2chap-121';
 
 export function weaponPerformance(classId,beast,weapon,power,{damageMultiplier=1,attackSpeed=1,rage=false,arrowScale=1,berserkerScale=1,critMultiplier=2}={}){
  const role=beast?CLASSES.druid.beast:CLASSES[classId];

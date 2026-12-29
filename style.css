@@ -488,6 +488,7 @@ html[data-input-device=pad],html[data-input-device=pad] *,html[data-input-device
 
 /* The chapter art follows the lobby when joining by invitation. */
 :root[data-chapter-theme=green] #front .hero{background-image:url('./art/hollowwood-banner.webp');background-position:67% 48%}
+:root[data-chapter-theme=blue] #front .hero{background-image:url('./art/drowned-coast.webp');background-position:65% 50%}
 .campaign-card[data-chapter="3"] .campaign-art img{object-position:76% 48%}
 .campaign-card[data-chapter="3"] .campaign-available{color:#ffb795}
 .campaign-card[data-chapter="2"] .campaign-art img{object-position:96% 50%}

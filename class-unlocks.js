@@ -5,7 +5,7 @@ export const LOCKED_CLASSES=Object.freeze([]);
 export const CLASS_ROSTER=Object.freeze([...STARTER_CLASSES,...LOCKED_CLASSES]);
 // Before chapters had individual rewards, only Hollowwood awarded a token.
 // Keep that list in place so old profiles retain both their unlocks and balance.
-export const REWARD_CHAPTERS=Object.freeze([1]);
+export const REWARD_CHAPTERS=Object.freeze([1,2]);
 export const chapterClassClears=(profile,chapter)=>chapter===1?profile.completed:profile.chapterClears?.[chapter]??[];
 export const firstClearCount=profile=>REWARD_CHAPTERS.reduce((count,chapter)=>count+chapterClassClears(profile,chapter).length,0);
 function knownUnique(values,allowed){return [...new Set(Array.isArray(values)?values.filter(id=>allowed.includes(id)):[])];}
