@@ -1,0 +1,174 @@
+/* The gameplay overlays own their scroll area. The playfield behind them
+   stays stationary and no touch needs to scroll two nested lists. */
+@media (max-width:600px), (max-width:940px) and (max-height:600px) {
+  :is(#controls,#leave-confirm-dialog,#world-map,#campfire-vote,#upgrade-panel,#outcome) {
+    --edge-x:max(7px,env(safe-area-inset-left),env(safe-area-inset-right));
+    --edge-y:max(7px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    --room:calc(100dvh - 2 * var(--edge-y));
+    --span:calc(100% - 2 * var(--edge-x));
+    -webkit-text-size-adjust:100%;
+    overflow-wrap:anywhere;
+  }
+  :is(#controls,#leave-confirm-dialog,#world-map,.campfire-vote-dialog,.upgrade-dialog,#outcome .dialog) {
+    max-height:var(--room);
+    min-height:0;
+    min-width:0;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    touch-action:pan-y pinch-zoom;
+    scroll-padding-block:10px;
+    scrollbar-width:thin;
+  }
+  :is(#campfire-vote,#upgrade-panel,#outcome) {
+    inset:0;
+    padding:var(--edge-y) var(--edge-x);
+    overflow:hidden;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+  }
+  :is(#controls,#leave-confirm-dialog,#world-map,#campfire-vote,#upgrade-panel,#outcome) :is(button,select) {
+    min-width:0;
+    min-height:44px;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    touch-action:manipulation;
+  }
+
+  /* Pause and bindings. Keep Done in reach during a long binding list. */
+  #controls,#controls[data-profile=pad] {
+    width:var(--span);
+    max-width:none;
+    max-height:var(--room);
+    overflow-y:auto;
+    scroll-padding-top:100px;
+  }
+  #controls .controls-dialog {padding:0 11px 12px;gap:9px;max-height:none}
+  #controls .controls-dialog>* {flex:none;min-width:0}
+  #controls .controls-heading {
+    position:sticky;top:0;z-index:3;
+    padding:8px 0 6px;gap:8px;
+    background:#162136;
+    box-shadow:0 -1px 0 2px #162136;
+  }
+  #controls .controls-heading h2 {display:block;font-size:21px;line-height:1.15}
+  #controls #menu-state {font-size:11px;margin:0 0 3px}
+  #controls #menu-resource-summary {font-size:12px;white-space:normal;margin:4px 0 0}
+  #controls :is(.plain,.gold,.binding-button),#controls .controls-actions button {
+    font-size:14px;line-height:1.22;
+    padding:7px 8px;min-height:44px;
+  }
+  #controls #close-help {flex:none;min-width:72px}
+  #controls select {font-size:16px;padding:6px;min-height:44px}
+  #controls .settings-bar {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 0}
+  #controls .control-profiles {width:100%;grid-template-columns:1.2fr 1fr}
+  #controls .cast-setting {width:100%;gap:6px;font-size:14px}
+  #controls .cast-setting label {display:block}
+  #controls .cast-setting select {flex:none;width:min(65%,180px)}
+  #controls .game-settings {grid-template-columns:minmax(0,1fr);gap:4px}
+  #controls .volume-setting {font-size:14px;gap:6px;grid-template-columns:minmax(70px,31%) minmax(0,1fr) 48px}
+  #controls .volume-setting input {height:44px;margin:0;touch-action:pan-y}
+  #controls .controls-actions {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(118px,100%),1fr));gap:6px;padding:0;border:0;order:1}
+  #controls #leave-run {margin:0}
+  #controls .control-body {order:3;display:block;overflow:visible}
+  #controls .binding-scroll,#controls #controller-map {overflow:visible;padding-right:0}
+  #controls #controller-map {margin:0 0 10px;padding:8px}
+  #controls .pad-legend {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+  #controls :is(#controls-guide,#controller-status) {font-size:14px;line-height:1.4;margin:0 0 8px}
+  #controls #binding-list {grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px}
+  #controls .binding-group {padding:7px;gap:5px}
+  #controls .binding-group legend {font-size:12px;letter-spacing:.05em}
+  #controls .binding-row {gap:4px;font-size:13px}
+  #controls .binding-button {font-size:13px;padding:5px 3px}
+  #controls .binding-capture {order:2;position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:6px;padding:7px}
+  #controls .binding-capture p {flex-basis:100%;font-size:13px!important}
+  #controls:has(.binding-capture:not([hidden])) .controls-heading {position:static}
+
+  /* Level cards retain their chapter scenes. The offer can have 3–5 cards. */
+  #upgrade-panel .upgrade-dialog {max-height:var(--room);margin:0;min-width:0;padding:12px}
+  #upgrade-panel h2 {font-size:23px}
+  #upgrade-panel .upgrade-kicker {font-size:11px}
+  #upgrade-panel .upgrade-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0 14px}
+  #upgrade-panel .upgrade-card {min-height:230px;padding:11px;gap:4px;--rim:27px}
+  #upgrade-panel .upgrade-card:hover {transform:none}
+  #upgrade-panel .upgrade-type {font-size:10px;padding-inline:4px;letter-spacing:.045em}
+  #upgrade-panel .upgrade-title {font-size:19px}
+  #upgrade-panel .upgrade-description {font-size:13px;line-height:1.34}
+  #upgrade-panel .upgrade-value {font-size:16px}
+  #upgrade-panel .upgrade-art {width:62px;height:62px}
+  #upgrade-panel .upgrade-footer {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #upgrade-panel .upgrade-footer button {min-width:0;min-height:46px;justify-content:center;gap:6px;padding:6px 3px;font-size:14px}
+  #upgrade-panel .upgrade-footer b {font-size:12px}
+  #upgrade-panel .upgrade-build:has(.upgrade-build-category) {grid-template-columns:minmax(0,1fr);gap:10px}
+  #upgrade-panel :is(.upgrade-build,.upgrade-build-row) {gap:5px}
+  #upgrade-panel :is(.mini-upgrade-title,.mini-upgrade-stat) {font-size:12px}
+  #upgrade-panel .mini-upgrade-rank {font-size:10px}
+  #upgrade-panel .upgrade-build-label {font-size:11px;line-height:1.4}
+  #upgrade-panel #upgrade-error {margin-block:5px}
+
+  /* World map, campfire vote, departure and expedition results. */
+  #world-map {
+    top:var(--edge-y);right:var(--edge-x);left:var(--edge-x);margin-inline:auto;
+    width:min(540px,var(--span));padding:0 12px 12px;scroll-padding-top:71px;
+  }
+  #world-map header {position:sticky;top:0;align-items:center;z-index:1;padding:7px 0;background:#171d1b}
+  #world-map #close-map {width:44px;height:44px;flex:none;font-size:25px;padding:0}
+  #world-map h2,#outcome .dialog h2,#leave-confirm-dialog h2 {font-size:24px;line-height:1.15}
+  #world-map #map-legend {font-size:13px;gap:8px;padding-inline:3px}
+  #leave-confirm-dialog {width:min(var(--span),520px);max-height:var(--room);overflow-y:auto}
+  .leave-confirm-box {padding:16px}
+  .leave-confirm-box p {font-size:14px}
+  .leave-confirm-actions {gap:7px}
+  .leave-confirm-actions button {font-size:14px;padding-inline:7px}
+  #campfire-vote .campfire-vote-dialog {max-height:var(--room);padding:14px}
+  #campfire-vote-description {font-size:14px}
+  #campfire-vote-party {grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr))}
+  #campfire-vote-party li {font-size:13px;min-width:0}
+  #campfire-vote-party b {font-size:12px}
+  .campfire-vote-buttons {position:sticky;bottom:0;background:#171c19;padding-block:6px}
+  .campfire-vote-buttons button {font-size:14px}
+  #outcome .dialog,#outcome.expedition-cleared .dialog {max-height:var(--room);padding:14px}
+  #outcome .dialog p:not(.eyebrow) {font-size:14px;line-height:1.4}
+  #outcome .result-banner {flex-wrap:wrap}
+  #outcome .result-hero:only-child .result-metrics {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #outcome .result-metric small,#outcome .result-shards small {font-size:12px}
+  #outcome #outcome-actions {min-width:0;gap:7px}
+  #outcome #outcome-actions button {flex:1 1 130px;font-size:14px;padding:9px}
+  #outcome.expedition-cleared #outcome-actions {position:static}
+}
+
+@media (max-width:600px) {
+  #upgrade-panel .upgrade-choices {grid-template-columns:minmax(0,1fr);width:min(100%,390px);margin-inline:auto}
+  #upgrade-panel .upgrade-card {--rim:28px;padding:13px 16px 15px;gap:5px}
+  #upgrade-panel .upgrade-art {width:clamp(78px,26vw,116px);height:auto;aspect-ratio:1}
+  #upgrade-panel .upgrade-description {max-width:295px}
+  #upgrade-panel .upgrade-value {padding:3px 0}
+  #upgrade-panel .upgrade-next {font-size:10px}
+  #upgrade-panel .upgrade-footer button {flex-direction:column;gap:3px;min-height:56px;font-size:13px}
+  #upgrade-panel .upgrade-build-row,#upgrade-panel .upgrade-build:not(:has(.upgrade-build-category)) {
+    grid-template-columns:repeat(auto-fit,minmax(min(77px,100%),1fr));
+  }
+}
+@media (min-width:601px) and (max-width:940px) and (max-height:600px) {
+  #controls .settings-bar {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  #controls .game-settings {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+  #controls .game-settings #auto-attack-setting {grid-column:1/-1}
+  #controls .controls-heading {padding-block:5px}
+  #controls #menu-state {display:none}
+  #controls #controller-map {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  #controls .diagram-title {flex:1 0 100%}
+  #controls #pad-illustration {width:100%}
+  #controls #pad-illustration svg {max-height:180px}
+  #world-map:not([hidden]) {
+    width:var(--span);display:grid;gap:0 12px;
+    grid-template-columns:minmax(0,1.7fr) minmax(172px,1fr);
+    align-items:start;
+  }
+  #world-map header {grid-column:1/-1;margin-bottom:4px}
+  #world-map #large-map {width:100%;max-height:calc(var(--room) - 79px);object-fit:contain}
+  #world-map #map-legend {margin-top:0;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr))}
+  #campfire-vote .campfire-vote-dialog {width:100%;padding-block:9px}
+  .campfire-vote-symbol {display:none}
+  #campfire-vote-party {grid-template-columns:repeat(3,minmax(0,1fr))}
+}

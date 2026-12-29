@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121917">
+<title>Halflight — The Hollowwood</title>
+<link rel="icon" type="image/svg+xml" href="./art/halflight-emblem.svg">
+<link rel="stylesheet" href="./style.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./meta.css?build=portfolio-demo-1"><link rel="stylesheet" href="./save.css?build=portfolio-demo-1"><link rel="stylesheet" href="./results.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-1">
+<link rel="stylesheet" href="./demo.css">
+</head>
+<body data-loading>
+<img id="cursor-ring" src="./art/menu-ring.png" alt="" width="48" height="48" fetchpriority="high" hidden>
+<section id="loading-screen" aria-label="Loading Halflight">
+ <div class="loading-shrine">
+  <img src="./ue-emblem-sol.png" alt="" width="184" height="184" fetchpriority="high">
+  <h1>Halflight</h1>
+  <div class="loading-rule"><progress id="load-progress" max="100" value="0" aria-label="Game assets"></progress></div>
+  <div class="load-status"><span id="load-message" role="status">Lighting the first flame…</span><span id="load-percent">0%</span></div>
+  <button id="load-retry" type="button" class="gold" hidden>Retry loading</button>
+  <noscript>Enable JavaScript to load Halflight.</noscript>
+ </div>
+</section>
+<section id="level-loading" aria-labelledby="level-land" tabindex="-1" hidden>
+  <div class="level-shrine">
+    <div id="level-number"></div>
+    <h2 id="level-land"></h2>
+    <div class="loading-rule"><progress id="level-progress" value="0" max="100" aria-label="Chapter preparation"></progress></div>
+    <div class="load-status"><span id="level-message" role="status"></span><span id="level-percent"></span></div>
+    <button type="button" id="level-return" hidden>Return to menu</button>
+  </div>
+</section>
+<main id="front" inert>
+  <header class="site-bar">
+    <h1 id="title"><a href="./" aria-label="Halflight home"><span class="game-wordmark"><img class="title-eclipse" src="./ue-emblem-sol.png" alt="" aria-hidden="true"><img class="title-letters" src="./ue-emblem-type.svg" alt="Halflight" width="940" height="210"></span></a></h1>
+    <nav class="front-tabs" role="tablist" aria-label="Main menu"><span class="front-tab-hint" id="front-tab-prev" aria-hidden="true">LB</span><button id="front-play-tab" type="button" role="tab" aria-controls="front-play" aria-selected="true">Play</button><button id="meta-open" type="button" role="tab" aria-controls="meta-panel" aria-selected="false" tabindex="-1">Boons</button><button id="cards-open" type="button" role="tab" aria-controls="cards-panel" aria-selected="false" tabindex="-1">Cards</button><button id="save-open" type="button" role="tab" aria-controls="save-panel" aria-selected="false" tabindex="-1">Progress</button><span class="front-tab-hint" id="front-tab-next" aria-hidden="true">RB</span></nav><div class="meta-front-actions"><span class="front-wallet"><span class="meta-crystal" aria-hidden="true"></span> <b id="meta-front-balance">0</b> <span>Lightshards</span></span><span class="site-status"><i></i> <span id="server-status">Solo demo</span></span></div>
+  </header>
+  <div class="front-tools">
+    <div id="music-player" role="group" aria-label="Music player">
+      <span class="track-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12a4.2 3 0 1 1-2-2.6V4l14-2v13a4.2 3 0 1 1-2-2.6V7Z"/></svg>
+        <span id="track-name" aria-live="polite">Music</span>
+      </span>
+      <button id="music-play" type="button" aria-describedby="track-name" title="Play music" aria-label="Play music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-symbol" d="M6 3 21 12 6 21Z"/><path class="pause-symbol" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+      </button>
+      <button id="music-skip" type="button" title="Next track" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 16 12 4 20ZM17 4h3v16h-3Z"/></svg>
+      </button>
+      <button id="music-mute" type="button" title="Mute music" aria-label="Mute music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9h4l6-5v16l-6-5H2Z"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path class="volume-symbol" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="mute-symbol" d="m15 9 6 6m-6 0 6-6"/></g></svg>
+      </button>
+    </div>
+    <button class="plain" type="button" id="front-help" aria-haspopup="dialog" aria-label="Settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="19.39 10.02 22.05 10.23 22.05 13.77 19.39 13.98 18.63 15.82 20.36 17.85 17.85 20.36 15.83 18.63 13.98 19.39 13.77 22.05 10.23 22.05 10.02 19.39 8.18 18.63 6.15 20.36 3.64 17.85 5.37 15.82 4.61 13.98 1.95 13.77 1.95 10.23 4.61 10.02 5.37 8.17 3.64 6.15 6.15 3.64 8.17 5.37 10.02 4.61 10.23 1.95 13.77 1.95 13.98 4.61 15.83 5.37 17.85 3.64 20.36 6.15 18.63 8.17"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+  <div id="front-play" data-selection="false" role="tabpanel" aria-labelledby="front-play-tab">
+
+  <section class="hero" aria-labelledby="hero-chapter hero-land">
+    <div class="hero-copy">
+      <p id="hero-chapter" class="eyebrow">Chapter I</p><p class="demo-badge">PORTFOLIO DEMO · SOLO · 5 ORIGINAL HEROES</p>
+      <h2 id="hero-land">Hollowwood</h2>
+      <p class="hero-text" id="hero-intro">Morcant’s roots have swallowed the temple. Break the ward-seals in Hollowwood and Underroot Cave to restore its light.</p>
+    </div>
+    <div class="hero-credit"><span></span><span id="hero-landmark">Temple of Thorns</span></div>
+  </section>
+
+  <section class="campaign-selector" aria-labelledby="campaign-heading">
+    <div class="difficulty-section"><div><p class="eyebrow">CHAPTER DIFFICULTY</p><span id="difficulty-summary">The intended expedition experience.</span></div><div id="difficulty-picks" role="group" aria-label="Difficulty"></div></div>
+    <div class="campaign-heading"><h2 id="campaign-heading">Hollowwood Expedition</h2></div>
+    <div id="campaign-levels" class="campaign-levels" role="group" aria-label="Campaign chapters"></div>
+    <div id="chapter-actions" hidden>
+      <button id="chapter-back" class="plain" type="button">Back</button>
+      <p id="chapter-choice" role="status"></p>
+      <button id="chapter-next" class="gold" type="button">Choose characters</button>
+    </div>
+  </section>
+
+  <section id="selection-heading" class="panel selection-heading" hidden><div><p class="eyebrow">STEP 2 OF 2</p><h1>Choose your character</h1><p id="selection-context" class="lobby-hint"></p></div><button id="selection-back" class="plain" type="button">Back</button></section>
+  <div class="entry-layout">
+    <section class="panel roster" aria-labelledby="class-heading">
+      <div class="panel-heading"><h2 id="class-heading">Available classes</h2><span id="role-label" class="role-label"></span></div>
+      <div class="class-progression"><span id="class-unlock-tokens" role="status">Unlock tokens: 0</span><p id="class-unlock-hint">All five original heroes are included.</p></div>
+      <div id="class-picks" class="class-picks" role="group" aria-label="Character class"></div>
+      <div id="class-unlock-confirm" class="class-unlock-confirm" hidden aria-labelledby="class-unlock-question"><p id="class-unlock-question"></p><div class="class-unlock-actions"><button type="button" class="gold" id="confirm-class-unlock">Spend token</button><button type="button" class="plain" id="cancel-class-unlock">Cancel</button></div></div>
+      <p id="class-progression-status" role="status"></p>
+      <div id="class-details" class="class-details"></div>
+    </section>
+
+    <section class="panel start-panel" id="start-panel" aria-labelledby="party-heading">
+      <div class="panel-heading"><h2 id="party-heading">Gather your party</h2></div>
+      <div class="party-tabs" role="tablist" aria-label="Lobby mode">
+        <button id="solo-tab" type="button" role="tab" aria-selected="false" aria-controls="solo-options">Solo</button>
+        <button id="host-tab" type="button" role="tab" aria-selected="true" aria-controls="host-options">Host</button>
+        <button id="join-tab" type="button" role="tab" aria-selected="false" aria-controls="join-options">Join</button>
+      </div>
+      <div id="party-name-fields"><label for="player-name">Player name <span class="required-mark">*</span></label>
+      <input id="player-name" placeholder="Pilgrim" maxlength="20" autocomplete="nickname" required aria-describedby="front-error"></div>
+      <div id="solo-options" role="tabpanel" aria-labelledby="solo-tab" hidden><p class="lobby-hint">Choose a chapter, then pick your character.</p><button type="button" id="solo-continue" class="gold lobby-start" disabled>Prepare Expedition</button><p id="solo-entry-hint" class="lobby-hint" role="status">Choose an available chapter.</p></div>
+      <div id="host-options" role="tabpanel" aria-labelledby="host-tab">
+        <p id="host-chapter" class="chapter-host-hint"></p>
+        <div class="host-line"><button class="gold" id="host" type="button">Host lobby</button><button type="button" id="lobby-visibility" role="switch" aria-label="Public lobby" aria-checked="false" value="private" title="Private · Invite code only"><span class="lobby-switch" aria-hidden="true"></span><span id="visibility-label">Private</span></button></div>
+        <p id="chapter-host-hint" class="chapter-host-hint" role="status" hidden>This chapter is coming soon. Select Hollowwood or Drowned Coast to host.</p>
+      </div>
+      <div id="join-options" role="tabpanel" aria-labelledby="join-tab" hidden>
+        <label for="room-code">Lobby code</label>
+        <div class="join-line"><input id="room-code" placeholder="Lobby code" maxlength="6" autocomplete="off" spellcheck="false"><button id="join" type="button" class="gold">Join lobby</button></div>
+      </div>
+      <p id="front-error" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel public-lobbies-panel" id="public-lobbies-panel" aria-labelledby="public-lobbies-heading">
+      <div class="panel-heading"><h2 id="public-lobbies-heading">Public lobbies</h2><button id="browse" class="text-button" type="button">Refresh</button></div>
+      <div id="room-list" aria-live="polite">Looking for public lobbies.</div>
+    </section>
+
+    <section class="panel start-panel" id="solo-selection-panel" hidden><div class="panel-heading"><h2>Your expedition</h2></div><p id="solo-selection-class" class="lobby-hint">Choose an available class.</p><button type="button" id="solo-start" class="gold lobby-start" disabled>Embark</button><p id="solo-hint" class="lobby-hint" role="status"></p></section>
+    <section class="panel start-panel" id="lobby-panel" hidden aria-labelledby="lobby-heading">
+      <div class="panel-heading">
+        <h2 id="lobby-heading">Your lobby</h2>
+        <div class="lobby-exit">
+          <button class="plain" type="button" id="leave-lobby" aria-controls="selection-leave-confirm" aria-expanded="false">Leave</button>
+          <div id="selection-leave-confirm" role="group" aria-label="Leave this lobby?" hidden>
+            <button id="selection-leave" class="plain" type="button">Leave</button>
+            <button id="selection-stay" class="gold" type="button">Stay</button>
+          </div>
+        </div>
+      </div>
+      <div class="lobby-summary"><span id="lobby-size" class="room-occupancy" role="status"></span><span id="lobby-visibility-status" class="lobby-hint"></span></div>
+      <button class="room-key" id="share"><span id="lobby-code"></span><span>Copy invite</span></button>
+      <div id="members"></div>
+      <button class="plain lobby-start" id="host-ready" type="button" hidden>Ready up</button><button class="gold lobby-start" id="lobby-action">Prepare Expedition</button>
+      <p class="lobby-hint" id="lobby-hint" role="status"></p>
+    </section>
+  </div>
+
+  </div>
+  <section id="meta-panel" role="tabpanel" aria-labelledby="meta-open" hidden><div class="meta-head"><div><span class="meta-kicker">THE LIGHT ENDURES</span><h2 id="meta-title">Boons</h2></div><div class="meta-wallet"><span class="meta-crystal" aria-hidden="true"></span><b id="meta-balance">0</b> Lightshards</div></div><p class="meta-explain">Boons last across expeditions on this device. Clear the chapter to keep your Lightshards and earn 1 more for every 25 unspent gold you earned. Leaving early forfeits pending Lightshards.</p><div id="meta-upgrade-list"></div><p id="meta-status" role="status"></p></section>
+  <section id="cards-panel" role="tabpanel" aria-labelledby="cards-open" hidden><div class="meta-head"><div><span class="meta-kicker">THE LIGHT ENDURES</span><h2>Cards</h2></div><div class="meta-wallet"><span class="meta-crystal" aria-hidden="true"></span><b id="cards-balance">0</b> Lightshards</div></div><p class="meta-explain">Equip up to five Ability and five Support cards per run. Spend 50 Lightshards to unlock a card for future level-up choices.</p><p id="cards-status" role="status"></p><div id="card-library"></div></section>
+    <section id="save-panel" role="tabpanel" aria-labelledby="save-open" hidden>
+    <div class="meta-head"><div><span class="meta-kicker">YOUR LEGACY</span><h2>Progress &amp; Saves</h2></div></div>
+    <p class="save-subtitle">Carry your permanent progress from PC to mobile or back again. Your progress is still stored locally on this browser; no sign-in, cloud account or automatic sync is required.</p>
+    <div class="save-current"><h3>Current progress on this device</h3><div class="save-totals" id="save-current-totals"></div></div>
+    <div class="save-actions">
+      <article class="save-action"><h3>Export save</h3><p>Download a portable .halflight file containing your banked Lightshards, Boons, card unlocks, class progression and chapter clears.</p><button class="gold" id="save-export" type="button">Download save</button></article>
+      <article class="save-action"><h3>Import save</h3><p>Choose a Halflight file from another device. Review its progress before replacing this device's save. It does not add balances together.</p><button class="plain" id="save-import" type="button">Choose save file</button><input type="file" id="save-file" accept=".halflight,.json,application/json" hidden></article>
+    </div>
+    <p class="save-transfer-note">This demo uses a separate save format and never changes full-game progress. Transfer the demo save to your other device using your preferred file sharing method, then open Progress and choose Import save. Finish or leave any active expedition and close other Halflight tabs before importing. Active expeditions, unbanked resources, controls and audio settings are not included.</p>
+    <button id="save-previous" class="plain" type="button" hidden>Download previous backup</button>
+    <section id="save-preview" class="save-preview" aria-labelledby="save-preview-title" hidden><h3 id="save-preview-title">Review your imported save</h3><p><strong id="save-preview-name"></strong><br>Exported <span id="save-preview-date"></span></p>
+      <div class="save-preview-columns"><div><h4>Current device</h4><div class="save-totals" id="save-preview-current"></div></div><div><h4>Imported save</h4><div class="save-totals" id="save-preview-incoming"></div></div></div>
+      <p>Replacing progress overwrites the current profile and does not merge or duplicate rewards. A local backup of your current progress will be kept.</p>
+      <div class="save-preview-buttons"><button id="save-cancel" class="plain" type="button">Cancel</button><button id="save-confirm" type="button">Replace this device's progress</button></div>
+    </section>
+    <p id="save-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<main id="play" hidden aria-label="Halflight game">
+  <canvas id="scene" aria-label="Isometric game view" tabindex="0"></canvas>
+  <div class="game-shade" aria-hidden="true"></div>
+  <div class="game-hud">
+    <header class="game-header">
+      <div class="game-title"><img class="brand-icon eclipse-icon" src="./art/halflight-emblem.svg" alt="" aria-hidden="true"><div><span id="chapter-name">CHAPTER I</span><strong id="zone-name">Hollowwood</strong></div></div>
+      <nav aria-label="Game tools">
+        <button id="touch-log" type="button" aria-expanded="false" aria-label="Quest and party details">Quest</button>
+        <button id="map-button" title="Toggle minimap (M)" aria-pressed="false"><kbd>M</kbd> Map</button>
+        <button id="bag-button" title="Equipment (I)"><kbd>I</kbd> Gear</button>
+        <button id="gear-help" title="Menu (Escape)" aria-label="Game menu">☰</button>
+      </nav>
+    </header>
+    <div id="eclipse-banner" class="eclipse-banner" role="status" aria-live="polite" hidden><span>The last light fades</span><strong>ECLIPSE</strong><p>Enemy health and damage ×10</p></div>
+    <aside class="quest-hud">
+      <div class="objective"><span class="objective-gem" aria-hidden="true">◆</span><div><h2 id="quest-title"></h2><p id="quest-detail"></p><p id="quest-encounter" hidden></p></div><strong id="quest-count"></strong></div>
+      <div id="relic-hud" hidden></div><div id="tonic-hud" hidden></div>
+      <div id="party" aria-label="Party health"></div>
+    </aside>
+    <div class="right-hud"><section class="resource-hud" aria-label="Expedition currencies"><div class="resource-cell resource-gold" title="Your expedition gold"><i class="resource-icon gold-icon" aria-hidden="true"></i><span>Gold</span><strong id="party-gold">0</strong></div><div class="resource-cell resource-shards" title="Lightshards earned this expedition; forfeited if you leave early"><i class="resource-icon shard-icon" aria-hidden="true"></i><span>Lightshards</span><strong id="lightshard-pending">0</strong><small>Pending</small></div><div class="resource-banked" title="Previously banked Lightshards; safe permanent wallet">Banked Lightshards <b id="lightshard-hud">0</b></div></section><button id="mini-button" aria-label="Toggle larger minimap" aria-pressed="false"><canvas id="minimap" width="196" height="166"></canvas><span id="mini-landmark"></span><span id="mini-route" hidden><strong id="mini-route-title"></strong><span id="mini-route-0"></span><span id="mini-route-1"></span><small>Tap a pair to track it · Tap again to unpin</small></span></button><div id="chapter-timer" class="chapter-timer"><span id="chapter-time-label">Chapter time</span><time id="run-time" aria-label="Chapter time remaining">40:00</time></div></div>
+    <div class="boss-hud" id="boss-hud" hidden><span id="boss-phase"></span><strong id="boss-name"></strong><div class="boss-meter" role="meter" aria-label="Boss current phase health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="boss-meter-track"><i id="boss-health-red"></i><i id="boss-health-yellow"></i><i id="boss-health-green"></i></div></div><small id="boss-health-text"></small><div id="boss-warning" role="status"></div></div>
+    <div class="touch-stick" id="touch-stick" aria-label="Movement"><i></i></div>
+    <div class="lower-hud">
+      <div id="feed" aria-live="polite"></div>
+      <div id="interact" class="interact" hidden><kbd>E</kbd> <span id="interact-text"></span><span id="revive-count" hidden></span><div id="revive-meter" role="progressbar" aria-label="Revive progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div></div>
+      <div id="xp-toast" role="status" hidden></div>
+      <button id="auto-attack-hud" type="button" aria-pressed="false"><kbd>V</kbd> Hold attack <strong id="auto-attack-hud-state">OFF</strong></button>
+      <button id="upgrade-open" type="button" hidden>Choose upgrade</button>
+      <div id="experience">
+        <strong id="level-read"></strong>
+        <div id="xp-track"><i id="xp-fill"></i></div>
+        <span id="xp-meter"></span><span id="xp-goal"></span>
+      </div>
+      <div class="hotbar">
+        <div class="health-emblem"><span class="hp-bar"><i id="health-amount"></i></span><strong id="hp-text"></strong><span id="class-name"></span></div>
+        <div id="ability-bar"></div>
+        <button id="touch-salvage" hidden type="button">Salvage</button>
+        <button id="touch-interact" class="ability touch-only" aria-label="Interact"><span>Use</span><kbd>E</kbd></button>
+      </div>
+    </div>
+    <aside id="ground-loot-preview" class="ground-loot-preview" hidden aria-label="Ground gear comparison"></aside>
+    <div id="connection-lost" hidden role="status">Reconnecting to the expedition…</div>
+  </div>
+  <section id="pack" class="game-panel" hidden role="dialog" aria-modal="true" aria-labelledby="pack-title">
+    <header>
+      <h2 id="pack-title">Inventory</h2><button id="trade-switch" class="plain" hidden>Shop</button>
+      <span id="pack-level"></span>
+      <span id="inventory-gold" title="Your gold"></span><span id="inventory-shards" class="menu-resource-mirror" aria-label="Pending Lightshards">0 pending</span>
+      <button class="plain" id="give-gold" hidden>Give gold</button>
+      <button class="plain close" id="close-pack" aria-label="Close inventory">×</button>
+    </header>
+    <section id="gift" hidden>
+      <h3 class="pack-label">Choose a teammate</h3>
+      <div id="gift-party"></div>
+      <label for="gift-amount" class="pack-label">Gold to give</label>
+      <div id="gift-step"><button data-step="-10">−10</button><button data-step="-1">−1</button>
+        <input id="gift-amount" type="number" step="1" min="1" inputmode="numeric">
+        <button data-step="1">+1</button><button data-step="10">+10</button><button id="gift-all">All</button>
+      </div>
+      <p id="gift-summary" role="status"></p>
+      <div class="item-actions"><button id="gift-cancel" class="plain">Cancel</button><button id="gift-send" class="gold">Give gold</button></div>
+    </section>
+    <div class="pack-layout">
+      <section class="worn">
+        <div class="character-card"><canvas width="80" height="62" id="gear-hero"></canvas><div><small id="gear-class"></small><h3 id="gear-name"></h3></div></div>
+        <h3 class="pack-label">Equipped</h3>
+        <div id="gear-slots"></div>
+        <div id="ability-summary"></div>
+      </section>
+      <section class="carried">
+        <div class="bag-heading"><h3 id="bag-title">Backpack</h3><span id="bag-count"></span><button id="bag-sort" type="button">Sort by rarity</button></div>
+        <div id="bag-items"></div>
+        <div id="rarity-legend"></div>
+        <h3 class="pack-label">Run card upgrades</h3><div id="pack-upgrade-build" class="pack-upgrade-build"></div>
+        <h3 class="pack-label">Purchased sigils · 3 max</h3><div id="pack-sigils" class="pack-sigils"></div>
+      </section>
+      <section class="inspection"><div id="item-detail"></div><p id="item-error" role="status"></p><section id="pack-total-stats" tabindex="0" data-inventory-read aria-labelledby="pack-total-title"><h3 id="pack-total-title">Total stats</h3><p>Current build · gear, cards, Boons, sigils &amp; active effects</p><div id="pack-stats"></div></section></section>
+    </div>
+    <footer id="pack-hints"></footer>
+  </section>
+  <section id="world-map" class="game-panel" hidden aria-labelledby="map-title">
+    <header><div><p class="eyebrow">FIRST LIGHT CAMPAIGN</p><h2 id="map-title">Hollowwood</h2></div><button class="plain close" id="close-map" aria-label="Close world map">×</button></header>
+    <canvas id="large-map" width="510" height="410"></canvas>
+    <div id="map-legend"></div>
+  </section>
+  <section id="upgrade-panel" hidden role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+    <div class="upgrade-dialog"><span class="upgrade-kicker" id="upgrade-kicker">LEVEL UP</span><h2 id="upgrade-title">Forge your path</h2><p id="upgrade-instructions">Choose one card to shape this expedition.</p><div id="upgrade-choices" class="upgrade-choices"></div><div class="upgrade-build-label">Your build · 10 card slots</div><div class="upgrade-build" id="upgrade-build"></div><div class="upgrade-footer"><button id="upgrade-shuffle" title="Reroll the offered cards"><span>Shuffle</span><b id="upgrade-shuffle-count">2/2</b></button><button id="upgrade-dispel" title="Remove one card from future offers" aria-pressed="false"><span>Dispel</span><b id="upgrade-dispel-count">2/2</b></button><button id="upgrade-skip" title="Give up this level's card choice"><span>Forfeit</span><b id="upgrade-forfeit-count">2/2</b></button></div><p id="upgrade-error" role="status"></p></div>
+  </section>
+  <section id="campfire-vote" hidden role="dialog" aria-modal="true" aria-labelledby="campfire-vote-title"><div class="campfire-vote-dialog"><div class="campfire-vote-symbol" aria-hidden="true">♨</div><p class="eyebrow">ONE-TIME CAMPFIRE</p><h2 id="campfire-vote-title">Rest at the campfire?</h2><p id="campfire-vote-description"></p><div class="campfire-vote-progress"><span id="campfire-vote-count"></span><span id="campfire-vote-time"></span></div><ul id="campfire-vote-party" aria-label="Party votes"></ul><div class="campfire-vote-buttons"><button type="button" class="gold" id="campfire-yes"><kbd id="campfire-yes-key">Enter / A</kbd> Confirm rest</button><button type="button" class="plain" id="campfire-no"><kbd id="campfire-no-key">Esc / B</kbd> Deny</button></div><p id="campfire-vote-status" role="status"></p></div></section>
+  <div id="outcome" class="overlay" hidden>
+    <section class="dialog">
+      <p class="eyebrow" id="outcome-kicker"></p><h2 id="outcome-title"></h2><p id="outcome-text"></p>
+      <div id="difficulty-clear-reward" role="status" hidden></div><div id="class-unlock-reward" role="status" hidden></div><div id="meta-run-reward" role="status" hidden></div><div id="expedition-results" hidden></div><div id="temple-list"></div><div id="outcome-actions"></div>
+    </section>
+  </div>
+</main>
+<dialog id="controls" aria-labelledby="controls-title">
+  <div class="dialog controls-dialog">
+    <div class="controls-heading">
+      <div><p id="menu-state" class="eyebrow">HALFLIGHT DEMO</p><h2 id="controls-title">Settings</h2><p id="menu-resource-summary" class="menu-resource-mirror" hidden></p></div>
+      <button class="gold" id="close-help">Done</button>
+    </div>
+    <p id="touch-guide">Move with the left stick. Tap Attack to target a nearby foe or tap the world to aim. Hold and drag Charge to aim, then release. With Aim and release selected, drag Skill or Ult the same way.</p>
+    <div class="settings-bar">
+    <div class="control-profiles" aria-label="Input device">
+      <button class="plain" id="keyboard-profile" aria-pressed="true">Keyboard &amp; mouse</button>
+      <button class="plain" id="controller-profile" aria-pressed="false">Controller</button>
+    </div>
+    <div class="cast-setting">
+      <label for="cast-mode">Skills &amp; ultimates</label>
+      <select id="cast-mode">
+        <option value="release">Aim and release</option>
+        <option value="press">Cast on press</option>
+      </select>
+    </div>
+    </div>
+    <div class="game-settings" aria-label="Gameplay and audio settings">
+      <label class="cast-setting" hidden><span>Mobile graphics</span><select id="mobile-graphics"><option value="auto">Auto (smooth)</option><option value="performance">Performance</option><option value="balanced">Balanced / high refresh</option></select></label>
+      <button type="button" class="plain" id="auto-attack-setting" aria-pressed="false">Auto-attack (hold): <strong id="auto-attack-state">Off</strong></button>
+      <label class="volume-setting" for="music-volume"><span>Music</span><input id="music-volume" type="range" min="0" max="100" step="1" value="32"><output id="music-volume-value" for="music-volume">32%</output></label>
+      <label class="volume-setting" for="effects-volume"><span>Sound effects</span><input id="effects-volume" type="range" min="0" max="100" step="1" value="100"><output id="effects-volume-value" for="effects-volume">100%</output></label>
+    </div>
+    <div class="binding-capture" id="binding-capture" hidden>
+      <p id="binding-prompt" role="status"></p>
+      <button class="plain" id="binding-clear">Clear binding</button>
+      <button class="plain" id="binding-cancel">Cancel</button>
+    </div>
+    <div class="control-body">
+      <aside id="controller-map" hidden>
+        <label class="diagram-title">Button layout
+          <select id="layout-choice" aria-label="Controller layout">
+            <option value="auto">Auto</option><option value="xbox">Xbox</option><option value="ps">PlayStation</option>
+          </select>
+        </label>
+        <div id="pad-illustration"></div>
+      </aside>
+      <div class="binding-scroll">
+        <p id="controls-guide"></p>
+        <p id="controller-status" role="status" hidden></p>
+        <div id="binding-list"></div>
+      </div>
+    </div>
+    <div class="dialog-actions controls-actions">
+      <button class="plain" id="reset-bindings">Restore defaults</button>
+      <button class="plain" type="button" data-music-toggle hidden>Music</button>
+      <button class="plain" id="sound-toggle">Mute effects</button>
+      <button class="plain" id="leave-run" hidden>Leave expedition</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="leave-confirm-dialog" aria-labelledby="leave-confirm-title"><section class="leave-confirm-box"><p class="eyebrow">END EXPEDITION</p><h2 id="leave-confirm-title">Leave expedition?</h2><p>Leaving early forfeits all Lightshards collected or earned during this expedition, all expedition gold, levels, equipment, cards, and items. Gold will not convert to Lightshards. Previously banked Lightshards and permanent upgrades are kept.</p><p id="leave-confirm-party" class="lobby-hint"></p><div class="leave-confirm-actions"><button id="leave-stay" type="button" class="gold">Stay</button><button id="leave-confirm" type="button" class="plain">Leave expedition</button></div></section></dialog>
+<dialog id="restoration" aria-label="Restoring the temple light">
+  <canvas id="restoration-scene" aria-hidden="true"></canvas>
+  <button type="button" id="skip-restoration" class="plain">Skip</button>
+</dialog>
+<script type="module" src="./load-game.js?build=portfolio-demo-1"></script>
+</body>
+</html>

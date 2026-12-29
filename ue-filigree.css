@@ -1,0 +1,16 @@
+/* Use the original gilt for all states. Let the chapter artwork extend to
+   the edge, with the original selection outline, badge and lock treatment. */
+#front #front-play .campaign-card[data-available=false] .campaign-art img {
+ filter:grayscale(1) brightness(.62) contrast(.94);
+}
+#front #front-play .campaign-card .campaign-art img {image-rendering:auto}
+#front #front-play .campaign-card .campaign-locked {z-index:3}
+#front #front-play .campaign-card .campaign-available {z-index:2}
+#upgrade-panel .upgrade-card:not(:disabled):focus-visible::after,
+html[data-input-device=pad] #upgrade-panel .upgrade-card:focus::after,
+.meta-grid-uniform .meta-tile:focus-within::after,
+.card-library-tile:focus-within::after {opacity:1}
+#front .meta-grid-uniform .meta-tile::after {pointer-events:none}
+@media(max-width:700px) {
+ #front .meta-grid-uniform .meta-tile::after {border-image-width:22px}
+}

@@ -1,0 +1,30 @@
+#outcome.expedition-cleared .dialog{width:min(1130px,100%);background:radial-gradient(ellipse at top,#30362a 0%,#141c1b 52%,#111615 95%);border-color:#bc9a5e;padding:clamp(14px,2vw,28px)}
+#outcome.expedition-cleared #outcome-title{margin-bottom:4px}
+#expedition-results[hidden]{display:none}
+#expedition-results{margin:16px 0 20px;text-align:left}
+.result-banner{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #8e7450;border-bottom:1px solid #8e7450;padding:12px 2px;gap:12px}
+.result-banner p{margin:0 0 5px}.result-banner h3{font:700 clamp(18px,3vw,27px) Georgia,serif;color:#f5d3a1;margin:0}
+.result-clock{display:flex;align-items:flex-end;flex-direction:column;flex-shrink:0;color:#c2b08d}.result-clock strong{font-variant-numeric:tabular-nums;font-size:30px;color:#ffe1a3;line-height:1.1}.result-clock small{font-size:10px;letter-spacing:.06em}
+.result-summary,.result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.result-summary{margin:10px 0 14px}.result-metric{display:flex;flex-direction:column;background:#111a18;border:1px solid #ffffff13;padding:7px 8px;min-width:0}
+.result-metric small{font-size:10px;line-height:1.2;color:#afbeb3;white-space:normal}.result-metric strong{font-size:17px;color:#f2e4c5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.result-summary .result-metric{border-color:#715c3b;text-align:center}.result-summary strong{font-size:23px;color:#f8d894}
+.result-heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.result-hero{border:1px solid var(--result-accent,#aa975e);background:#18201e;padding:9px;min-width:0}
+.result-hero-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;border-bottom:1px solid #ffffff20;padding-bottom:8px}.result-hero-head canvas{width:58px;height:50px;background:#0d1513;image-rendering:pixelated}.result-hero-names{flex:1;min-width:0}.result-hero h4{margin:0;color:#f3d5a4;font-size:20px;white-space:normal;overflow-wrap:anywhere}.result-hero p{margin:2px 0;color:var(--result-accent,#c5a978);font-size:12px}
+.result-level{font-size:12px;color:var(--result-accent,#c5a978);border:1px solid currentColor;padding:5px;white-space:nowrap}
+.result-hero h5{font-size:11px;text-transform:uppercase;letter-spacing:.09em;margin:10px 0 5px;color:#cbb999}
+.result-shards{margin-top:7px;background:#21302d;border:1px solid #60928c;display:grid;grid-template-columns:auto 1fr;gap:2px 5px;padding:8px;color:#c0f9ff}.result-shards .meta-crystal{grid-row:span 2;align-self:center}.result-shards small{grid-column:2;font-size:10px;color:#b3cbc2}
+.result-note{font-size:11px;color:#9faea3;margin:9px 0 0}
+@media(max-width:480px){.result-hero h4{font-size:17px}.result-metric{padding:6px 4px}.result-metric strong{font-size:15px}.result-banner h3{font-size:17px}.result-clock strong{font-size:25px}}#outcome.expedition-cleared #outcome-actions{position:sticky;bottom:-1px;padding:9px 0 2px;background:#18201e;z-index:2;border-top:1px solid #8e7450}
+#outcome.expedition-cleared #outcome-text{margin-bottom:7px}
+#outcome.expedition-cleared #difficulty-clear-reward,#outcome.expedition-cleared #class-unlock-reward,#outcome.expedition-cleared #meta-run-reward{padding:6px 10px;margin-top:5px;margin-bottom:5px}
+.result-hero:only-child .result-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+.result-hero:only-child .result-shards{max-width:440px}
+@media(max-width:700px){.result-hero:only-child .result-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.result-currency .result-metrics{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+.result-hero:only-child .result-currency .result-metrics{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}
+/* Queue the results immediately, but let the restored sanctuary be seen first.
+   The overlay remains active (including input and reward settlement). */
+#outcome.sanctuary-reveal:not([hidden]){animation:sanctuary-results-reveal 1.65s ease both}
+@keyframes sanctuary-results-reveal{0%,75%{opacity:0;pointer-events:none}100%{opacity:1;pointer-events:auto}}
+@media(prefers-reduced-motion:reduce){#outcome.sanctuary-reveal:not([hidden]){animation:none}}

@@ -1,0 +1,430 @@
+/* Forged illustrations naturally filter down to 25–90 display pixels. */
+.item-icon.hf-forged{image-rendering:auto}
+:root[data-hf-lighting] #pack .inspection-art .hf-forged{width:min(88px,91%);z-index:1}
+:root[data-hf-lighting] #pack .inspection-art .hf-forged::after{
+ content:'';display:block;position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,var(--rarity),transparent 31%,transparent 69%,var(--rarity)) center/100% 1px no-repeat;
+ opacity:.42
+}
+#pack .inspection-art:before{border-color:color-mix(in srgb,var(--rarity) 57%,transparent);box-shadow:0 0 0 3px #0d10195e,0 0 0 4px #d1bda219}
+#pack .inspection-art:after{outline:1px dashed color-mix(in srgb,var(--rarity) 31%,transparent);outline-offset:4px}
+#pack .pack-item:has(.hf-forged):not([aria-pressed=true]),#pack .worn-item:has(.hf-forged):not(.vacant):not([aria-pressed=true]){
+ box-shadow:inset 0 1px #fff1,inset 0 -2px #03071261
+}
+#pack .pack-item:has(.hf-forged) .class-tag{color:#eee5d7}
+#pack{
+  --rim:#575168;--gold:#eec98b;--sub:#a5b0c8;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(1030px,96vw);max-height:95dvh;padding:0;
+  border:1px solid #a18a62;background:linear-gradient(135deg,#182137,#101727 52%,#171b2b);
+  box-shadow:0 0 0 3px #101321,0 0 0 4px #625840,0 22px 65px #000c,0 0 0 100vmax #07091a9e;
+  scrollbar-color:#736347 #171a28;color:#f3ebdd;overscroll-behavior:contain;
+}
+#pack header{padding:15px 22px;margin:0;align-items:center;border-bottom:1px solid #544b44;background:linear-gradient(90deg,#25283977,#16192a77)}
+#pack-title{font-size:30px;line-height:1.1;display:flex;align-items:center;gap:13px}
+#pack-title:before{content:'✦';font-size:21px;color:var(--gold);text-shadow:0 0 14px #ffcc6f88}
+#inventory-gold{margin-left:auto;color:#f3d591;font-weight:600;display:flex;align-items:center;gap:7px}
+#inventory-gold:before{content:'';width:26px;height:18px;background:url(./art/nocturne-loot.png) 0 -74px / 256px 128px;image-rendering:pixelated}
+#pack .close{border-color:#585470;background:#171d2c;color:#c2c6d3;}
+.pack-layout{display:grid;grid-template-columns:25% 45% 30%}
+.pack-layout>section{min-width:0;padding:18px 20px}
+.pack-layout .worn{border-right:1px solid #41455a}
+.character-card{position:relative;height:95px;display:flex;align-items:center;overflow:hidden;isolation:isolate;border:1px solid var(--rim);background:#10182c}
+.character-card:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10162b1c,#10162bdf 60%),url(./art/hollowwood.png) center 51%/cover;opacity:.8}
+#gear-hero{width:115px;margin:0 -12px 0 -6px;image-rendering:pixelated;flex-shrink:0}
+.character-card div{min-width:0;padding-right:5px}
+#gear-name{font-size:19px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+#gear-class,.pack-label,.item-tier,.equipped-state{font:650 10px/1.3 system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+.pack-label{margin:17px 0 10px;color:#b7bed0}
+#gear-slots{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.worn-item,.pack-item,.pack-empty{border:1px solid #383f58;position:relative;min-width:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#0b1120,#121a2b);padding:0}
+.worn-item{flex-direction:column;gap:3px;min-height:64px;color:#dcd9d1;font-size:11px}
+.worn-item.vacant{color:#9ea8c1}
+.vacant .item-icon{filter:grayscale(1) brightness(1.5);opacity:.26}
+.item-icon{display:inline-block;width:42px;aspect-ratio:1;flex:none;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(0 3px 2px #03051183)}
+.worn-item .item-icon{width:35px}
+#interact .item-icon{width:25px;vertical-align:middle;margin-inline:5px}
+#relic-hud{font-size:12px;color:#f5d496;padding:5px 8px;background:#181424cf;border-left:2px solid #e4b76b;margin:6px 0;width:max-content}
+.bag-heading{display:flex;align-items:center;gap:9px;margin:0 0 14px}
+.bag-heading h3{font-size:20px;color:#ede1cc}
+#bag-count{color:#a7b4c8;font-size:12px}
+#bag-sort,.discard,.confirm-discard{color:#bcc8dc;font-size:12px;background:transparent;border:1px solid #47546a;padding:5px 9px}
+#bag-sort{margin-left:auto}
+#bag-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#bag-items>*{aspect-ratio:1.25}
+ .stack-count{position:absolute;right:3px;bottom:3px;font:750 11px/1 system-ui;color:#fff0ba;background:#121619e8;padding:3px 4px;z-index:2;border:1px solid #ab9d6b}.pack-sigils{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}.sigil-badge{font:600 10px/1.2 system-ui;border:1px solid currentColor;padding:5px 7px;color:#e8cf99}.sigil-badge.empty{color:#788582;border-style:dashed}.item-icon svg{width:100%;height:100%;display:block}
+#pack:not(.shopping) .pack-item .item-icon{width:54%;margin-bottom:14%}
+.class-tag{position:absolute;bottom:2px;left:3px;right:3px;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c5cde1;font-size:clamp(9px,1vw,11px);line-height:1.2;font-weight:600;text-shadow:0 1px 2px #000}
+#pack .item-actions{flex-wrap:wrap}
+#pack .item-actions .ring-choice{flex-basis:100%}
+#pack .item-actions .ring-choice button{flex:1}
+#pack .item-actions button{padding-inline:7px}
+@media(max-width:530px){.class-tag{font-size:9px;bottom:1px}#pack:not(.shopping) .pack-item .item-icon{width:50%}}
+.pack-empty:after{content:'';width:4px;height:4px;transform:rotate(45deg);background:#232b40}
+.pack-item,.worn-item:not(.vacant){border-color:color-mix(in srgb,var(--rarity) 67%,#121526);background:radial-gradient(circle at 50% 74%,color-mix(in srgb,var(--rarity) 18%,#101729),#0b1020)}
+.pack-item .item-icon{width:80%}
+.pack-item:after,.worn-item:not(.vacant):after{content:'';position:absolute;right:3px;bottom:3px;height:5px;width:5px;transform:rotate(45deg);background:var(--rarity);box-shadow:0 0 6px var(--rarity)}
+#pack button:hover{background-color:#303950;border-color:var(--gold)}
+#pack button[aria-pressed=true]{border-color:#ffe4a9;box-shadow:inset 0 0 0 1px #ffdf9c,inset 0 0 23px #fec77b24}
+#pack button:focus-visible{outline:2px solid #ffdb97;outline-offset:1px}
+#rarity-legend{justify-content:space-between;gap:3px;margin:14px 0 18px;padding-bottom:14px;border-bottom:1px solid #343a4e;font-size:11px}
+#pack-stats{display:flex;gap:6px}
+#pack-stats>div{flex:1;display:grid;justify-items:center;padding:6px 2px;background:#0f1627;border:1px solid #2a344b}
+#pack-stats b{font:22px var(--serif);color:#f5d290}
+#pack-stats span{font-size:11px;color:#adb8cb}
+.inspection{background:#0b101c77;border-left:1px solid #41455a}
+#item-detail{text-align:center}
+.inspection-art{position:relative;display:grid;place-items:center;height:108px;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--rarity) 16%,transparent),transparent);isolation:isolate}
+.inspection-art:before,.inspection-art:after{content:'';position:absolute;width:68px;height:68px;z-index:-1;transform:rotate(45deg);border:1px solid color-mix(in srgb,var(--rarity) 34%,transparent)}
+.inspection-art:after{border-radius:50%;width:84px;height:84px}
+.inspection-art .item-icon{width:74px}
+#item-detail h3{font-size:22px;line-height:1.16;margin:4px 0 12px;color:var(--rarity)}
+.item-tier{color:#c0bfd2;font-size:10px;margin-top:5px}
+.stat-list{border-block:1px solid #34394f;padding:7px 0}
+.stat-list div{display:flex;font-size:13px;line-height:1.85;align-items:center}
+.stat-list span{margin-right:auto;color:#b3bfd4}
+.stat-list b{width:40px;text-align:right}
+.gain{color:#90e4b7}.loss,.confirm-discard{color:#ff9689}.same{color:#596580}
+#item-detail p{font-size:12px;color:#abb7cd;margin:9px 0;line-height:1.45}
+#item-detail .relic-read{color:#e4ddce}
+.relic-read strong{display:block;color:#edc483}
+#item-detail .comparison{font-size:11px}
+.equipped-state{color:#a9d7bc;margin-top:18px}
+.item-actions,.ring-choice{display:flex;gap:6px;align-items:stretch}
+.item-actions{margin-top:14px}
+.item-actions button{padding:6px 10px;min-height:35px}
+.item-actions .gold,.ring-choice{flex:1}
+#item-error{color:#ffc18b;text-align:center;font-size:12px}
+#item-error:not(:empty){margin-top:8px}
+#pack-hints{padding:12px 16px;display:flex;gap:12px 26px;flex-wrap:wrap;justify-content:center;border-top:1px solid #3c4050;background:#0c101ec9;font-size:12px;color:#bac0d0}
+#pack-hints kbd{color:#f0d3a0;border:1px solid #504b48;background:#1f2231;padding:2px 6px;margin-right:6px;font:11px system-ui}
+@media(max-width:950px){.pack-layout>section{padding:14px 12px}.pack-layout{grid-template-columns:24% 45% 31%}#gear-hero{width:91px}.character-card{height:76px}.worn-item{min-height:55px}.item-actions button{padding:4px 6px;font-size:12px}#gear-name{font-size:16px}}
+@media(max-width:740px){
+  .pack-layout{grid-template-columns:1fr 1.5fr}.pack-layout>section{padding:12px}
+  .inspection{grid-column:1/-1;border-top:1px solid #43455b}
+  #item-detail{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;column-gap:14px}
+  #item-detail .inspection-art{grid-row:1/4}
+  #item-detail .stat-list{grid-column:2}
+  .item-actions,.equipped-state,#item-detail p{grid-column:1/-1}
+  #pack-hints{gap:10px;font-size:11px}
+}
+@media(max-width:500px){
+  #pack header{padding:10px 13px}#pack-title{font-size:23px}
+  .pack-layout{grid-template-columns:1fr}.pack-layout>section{padding:8px 12px}
+  #gear-slots{grid-template-columns:repeat(4,1fr);gap:4px}.worn-item{min-height:44px;font-size:10px;gap:1px}.worn-item .item-icon{width:26px}
+  .character-card{display:none}.worn .pack-label{margin:3px 0 7px}#bag-items{gap:4px}
+  #rarity-legend{font-size:10px;margin:7px 0;padding:0;border:none}
+  .carried .pack-label{display:none}#pack-stats b{font-size:16px}
+  .inspection-art{height:85px}.inspection-art .item-icon{width:55px}
+  .inspection-art:before{width:54px;height:54px}.inspection-art:after{width:66px;height:66px}
+  #pack-hints{display:none}
+}
+#item-detail .stat-list div{line-height:1.63;font-size:12px}
+.stat-list small,.stat-list strong{font:inherit;text-align:right;min-width:42px}
+.stat-list small{color:#929fb6}
+.stat-list b{width:60px}
+#item-detail .stat-head{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#92a2be;margin-bottom:3px}
+.stat-head b{font-weight:500}
+#inventory-gold:before{background-position:-19px -104px}
+@media(max-width:880px){.stat-list small,.stat-list strong{min-width:32px}.stat-list b{width:53px}#item-detail .stat-list div{font-size:11px}}
+@media(max-width:500px){#item-detail .stat-list{grid-column:1/-1}}
+#trade-switch{font-size:12px;min-height:30px;color:#ffe2a5;padding:4px 10px}
+#pack.shopping #bag-items{grid-template-columns:repeat(4,1fr)}
+#pack.shopping .pack-item{aspect-ratio:1.14;flex-direction:column}
+.shopping .pack-item .item-icon{width:56%}
+.price{font-size:12px;color:#f3d18a;font-weight:650}
+#item-detail .potion-description{font-size:14px;color:#dedfee;margin:20px 4px}
+#tonic-hud{display:block;font-size:12px;color:#a4eaf5;padding:4px 7px;background:#111526cc;width:max-content}
+#tonic-hud[hidden]{display:none}
+.confirm-discard{color:#ffdc89}
+@media(max-width:540px){#pack.shopping #pack-title{font-size:18px}#trade-switch{font-size:11px;padding:3px}#pack header{gap:6px}#inventory-gold{font-size:12px}.shopping #inventory-gold:before{display:none}}
+
+#give-gold{padding:6px 12px;color:#ffdc93;font-weight:600}
+#gift{margin:auto;max-width:520px;padding:clamp(16px,4vw,42px) 14px}
+#gift-party{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px;margin:10px 0 24px}
+#gift-step{display:flex;gap:6px;margin:10px 0 18px}
+#gift-step button{padding:6px 10px;background:#212e45;color:#f4d69b}
+#gift-amount{width:60px;flex:1;min-width:0;text-align:center;font-size:20px;color:#ffe1a6}
+#gift-summary{font-size:16px;line-height:1.55;color:#d3e0f6}
+@media(max-width:600px){#pack header{flex-wrap:wrap}#gift-step button{padding:4px 6px}#give-gold{font-size:13px}}
+@media(min-width:951px){
+  #pack{width:min(1150px,96vw)}
+  #pack .pack-label,#gear-class,.item-tier,.equipped-state,#pack-stats span,#rarity-legend,#pack-hints kbd{font-size:13px}
+  #pack-hints,#item-detail p,#item-detail .comparison,#item-detail .stat-list div,#bag-count,#bag-sort,.price,#trade-switch,#item-error,#pack .worn-item{font-size:14px}
+  #item-detail .stat-head{font-size:12px}
+  #item-detail .item-actions button{font-size:14px;min-height:40px}
+  #item-detail p,.stat-list span,#bag-count{color:#d0daeb}
+  #pack #bag-items{max-width:450px;margin-inline:auto}
+}
+
+@media(min-width:951px){#item-detail .stat-head{font-size:11px;letter-spacing:.035em}#item-detail .stat-list b{width:67px}#gift:not([hidden]){min-height:280px}#pack:has(#gift:not([hidden])){max-width:620px}}
+
+#item-detail .salvage-prompt{border:1px solid #b47a54;border-radius:4px;background:#39232c;color:#ffdfb3;font-size:15px;padding:9px;font-weight:650}
+#pack .item-actions .confirm-discard{flex:1;background:#743529;color:#fff1d2;border-color:#dd956a}
+#pack:has(.salvage-prompt) #pack-hints{background:#331f26;color:#ffe6b9}
+#pack:has(.salvage-prompt) .pack-item[aria-pressed=true]{outline:2px solid #ffad74;outline-offset:1px}
+
+#view-abilities{display:flex;align-items:center;gap:7px;color:#efd9ab;padding:6px 9px;font-weight:600;font-size:14px}
+#pack header{gap:10px;flex-wrap:wrap}
+#ability-summary .pack-label{margin:13px 0 4px;font-size:11px}
+#ability-summary .guide-row{border-top:1px solid #373e51;padding:7px 0 1px}
+.guide-line{display:flex;align-items:center;gap:7px}
+.guide-line strong{font:600 17px/1.25 var(--serif);color:#fff0cf}
+.guide-mark{color:var(--tint);font-size:20px;line-height:1;text-shadow:0 0 12px var(--tint)}
+.guide-line kbd,#view-abilities kbd{background:#121722;border:1px solid #807259;border-radius:4px;color:#ffda90;font:600 13px/1.25 system-ui;padding:2px 6px;margin-left:auto}
+.guide-row p,.guide-heading p{font:15px/1.4 system-ui;color:#d2daec;margin:5px 0 0}
+#ability-summary .guide-line strong{font-size:15px}
+#ability-summary p{font-size:13px;line-height:1.32;margin:3px 0}
+#ability-summary kbd{font-size:12px}
+#ability-guide{padding:12px clamp(12px,2vw,28px) 22px}
+.guide-heading{display:flex;align-items:center;gap:14px;padding-bottom:12px}
+.guide-heading h3{font-size:24px;color:#ffe1ad}
+#guide-hero{width:102px;image-rendering:pixelated}
+#guide-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#guide-list article{padding:12px 16px 14px;border:1px solid #414965;border-left:3px solid var(--tint);background:linear-gradient(100deg,#23304a77,#0d1324aa)}
+#guide-list article:focus{outline:2px solid #ffd496;outline-offset:1px}
+#guide-list small{display:block;color:#e0bc89;font-size:13px;margin:4px 0}
+@media(max-width:950px){#ability-summary .guide-mark{display:none}#ability-summary .guide-line strong{font-size:14px}#ability-summary p{font-size:12px}}
+@media(max-width:700px){#guide-list{grid-template-columns:1fr}#guide-hero{width:65px}#guide-list article{padding:10px}#ability-summary{display:none}#view-abilities{font-size:13px;padding:4px}}
+@media(min-width:951px) and (max-height:860px){
+  #pack .worn-item{min-height:54px;font-size:12px}
+  #gear-slots{gap:4px}
+  #pack .worn-item .item-icon{width:30px}
+  #pack .character-card{height:72px}
+  #pack #gear-hero{width:93px}
+  #pack .pack-layout>section{padding-block:12px}
+  #pack .pack-label{margin-block:8px}
+  #pack header{padding-block:10px}
+  #pack #bag-items{max-width:394px}
+  #pack #pack-hints{padding-block:8px}
+}
+
+#pack-level{padding:4px 8px;border:1px solid #564b76;color:#e2d6ff;background:#241e39;font-size:13px;font-weight:650}
+.guide-row.guide-locked .guide-line kbd{white-space:nowrap;border-color:#84709e;color:#e7d2ff;background:#2a2240}
+#guide-list .guide-locked{border-left-color:#82749e;background:#171a2a}
+.guide-locked .guide-line strong{color:#c5c5d7}
+@media(max-width:730px){#pack-level{font-size:11px;padding:3px}}
+
+/* Inventory is one consolidated view: abilities under equipment, live totals below inspection. */
+#ability-summary{display:block;margin-top:14px;min-width:0}
+#ability-summary>.pack-label{margin:0 0 2px;color:#eec98b;letter-spacing:.14em}
+#ability-summary .guide-inline-hint{font-size:11px;color:#aebad1;margin:0 0 7px}
+#ability-summary .guide-row{margin:0 0 5px;padding:7px 8px 8px;border:1px solid #414965;border-left:2px solid var(--tint);background:linear-gradient(115deg,#23304a70,#0c1224a0)}
+#ability-summary .guide-line{gap:4px}
+#ability-summary .guide-line strong{font:600 14px/1.15 Georgia,serif;min-width:0;overflow-wrap:anywhere}
+#ability-summary .guide-line kbd{padding:1px 4px;font:650 10px/1.25 system-ui;white-space:nowrap}
+#ability-summary .guide-row small{display:block;color:#e2be8f;font:600 10px/1.35 system-ui;margin-top:3px}
+#ability-summary .guide-row p{font:400 11.5px/1.32 system-ui;color:#c4d0e4;margin:3px 0 0}
+#ability-summary .guide-locked{background:#171a2a;border-left-color:#82749e}
+#ability-summary .guide-row:focus-visible,#pack-total-stats:focus-visible{outline:2px solid #ffd496;outline-offset:1px}
+#pack-total-stats{margin-top:20px;padding:12px 0 0;border-top:1px solid #645a52;min-width:0}
+#pack-total-title{font:600 20px/1.1 Georgia,serif;color:#ffe0aa;margin:0 0 5px}
+#pack-total-stats>p{font:400 11px/1.3 system-ui;color:#acb9cd;margin:0 0 10px}
+#pack-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#pack-stats>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px 8px;background:#131b2b;border:1px solid #34415a}
+#pack #pack-stats>div span{font:650 10px/1.15 system-ui;color:#b1c1d9;letter-spacing:.02em;overflow-wrap:anywhere}
+#pack #pack-stats>div b{font:700 16px/1.2 system-ui;color:#ffe0a7;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#pack #pack-stats [data-stat=hitDamage],#pack #pack-stats [data-stat=maxHealth]{border-color:#7e6b4c;background:#1c2331}
+@media(min-width:741px){#ability-summary{max-height:40dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#736347 #171a28;padding-right:3px}}
+@media(max-width:740px){#ability-summary{display:block;max-height:none}#pack-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.pack-layout>.worn{display:contents}.pack-layout>.worn>.pack-label{order:0;margin:10px 12px 4px}.pack-layout #gear-slots{order:1;margin:0 12px 5px}.pack-layout>.carried{order:2}.pack-layout>.inspection{order:3}.pack-layout #ability-summary{order:4;margin:14px 12px}.pack-layout>.worn>.character-card{display:none}#pack-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#pack-total-stats{margin-top:14px}}
+
+
+/* Keep all the combat metrics on-screen under a typical inspected weapon. */
+#pack-stats>div{flex-direction:row;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px;min-height:29px}
+#pack #pack-stats>div span{font:650 10px/1.15 system-ui;min-width:0}
+#pack #pack-stats>div b{font:700 13px/1.2 system-ui;text-align:right;flex-shrink:0;white-space:nowrap}
+#pack-total-stats{margin-top:14px;padding-top:10px}
+#pack-total-stats>p{margin-bottom:7px}
+@media(min-width:741px){#item-detail .inspection-art{height:90px}#item-detail .inspection-art .item-icon{width:64px}#item-detail .equipped-state{margin-top:10px}}
+
+/* Keep a complete set and the effect of a swap together, above the actions. */
+.armor-set{
+  grid-column:1/-1;position:relative;text-align:left;margin:10px 0 7px;
+  border:1px solid #746246;box-shadow:inset 0 0 0 2px #0b1220;
+  background:radial-gradient(ellipse at top,#26355199,transparent 80%),#0d1423;
+  padding:9px 10px;font:500 12px/1.35 system-ui;color:#cbd5e6;
+}
+.set-heading,.set-perk-title{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.set-heading{color:var(--set-tone);font:600 17px/1.15 Georgia,serif}
+.set-count{font:700 13px/1.1 system-ui;color:var(--set-tone);font-variant-numeric:tabular-nums}
+.set-pieces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:7px 0}
+.set-piece{position:relative;display:flex;min-width:0;align-items:center;flex-direction:column;gap:2px;
+  background:#090f1b;border:1px solid #343f58;padding:4px 0;
+  font:600 10px/1.1 system-ui;color:#a0aec7}
+.set-piece .item-icon{width:min(75%,30px);opacity:.4;filter:grayscale(.8)}
+.set-piece.worn-piece{border-color:var(--set-tone);background:#142033;color:var(--set-tone)}
+.set-piece.pending-piece{border-style:dashed;border-color:#a7aeb9;background:#212638;color:#c1c5cf}
+.piece-state{position:absolute;left:-2px;top:-2px;display:grid;place-items:center;width:13px;height:13px;background:#0a101c;border:1px solid currentColor;font:700 11px/1 system-ui}
+.set-piece:is(.worn-piece,.pending-piece) .item-icon{opacity:1;filter:drop-shadow(0 2px 1px #0009)}
+.set-benefit{display:grid;gap:2px;text-align:left}
+.set-benefit+.set-benefit{border-top:1px solid #34415a;padding-top:5px;margin-top:5px}
+.set-perk-title strong{font-size:12px}
+.set-perk-title span{font-size:11px;font-weight:600}
+.set-benefit,.set-attack{color:#bfc3cb}
+.set-benefit.active,.set-match.active,.set-attack.active{color:var(--set-tone)}
+.set-match{margin:2px 0 0;color:#bfc3cb;font-size:11px;overflow-wrap:anywhere}
+.set-loss{color:#ffab9b;border-top:1px solid #61404a;margin-top:5px;padding-top:4px;font-size:11px}
+[data-set-state="inactive"]{--set-tone:#bfc3cb}
+[data-set-state="active"]{--set-tone:#91e8ac}
+[data-set-state="matched"]{--set-tone:#ffda80}
+.set-progress{position:absolute;left:2px;top:2px;font:700 10px/1.1 system-ui;font-variant-numeric:tabular-nums;
+  padding:2px 3px;pointer-events:none;color:var(--set-tone);background:#0b1020ed;border:1px solid #586374;border-radius:3px}
+.set-progress.set-offer{border-style:dashed;border-color:var(--set-tone)}
+@media(max-width:950px){.set-progress{font-size:9px;padding:1px 2px;top:1px;left:1px}}
+@media(max-width:500px){.worn-item:has(.set-progress) .item-icon{margin-left:14px}}
+#item-detail:has(.armor-set) .inspection-art{height:68px}
+#item-detail:has(.armor-set) .inspection-art .item-icon{width:52px}
+#item-detail:has(.armor-set) .inspection-art:before{width:46px;height:46px}
+#item-detail:has(.armor-set) .inspection-art:after{width:60px;height:60px}
+#item-detail:has(.armor-set) h3{margin:3px 0 8px}
+#item-detail:has(.armor-set) .stat-list{padding:4px 0}
+#item-detail:has(.armor-set) .item-actions{margin-top:7px}
+#item-detail:has(.armor-set) p{margin-block:5px;line-height:1.3}
+#item-detail:has(.armor-set) .stat-list div{line-height:1.45}
+@media(min-width:741px) and (max-width:980px){
+  .armor-set{padding:7px;font-size:11px}
+  .set-pieces{gap:2px}
+  .set-piece{font-size:9px}
+}
+@media(min-width:741px) and (max-height:810px){
+  #item-detail:has(.armor-set) .inspection-art{height:57px}
+  #item-detail:has(.armor-set) .inspection-art .item-icon{width:45px}
+  #item-detail:has(.armor-set) .stat-list div{font-size:12px}
+  #item-detail:has(.armor-set) .relic-read,#item-detail:has(.armor-set) .comparison{font-size:12px}
+  .set-piece .item-icon{width:24px}
+}
+.set-attack{display:grid;gap:3px;border-top:1px solid #4f4961;padding-top:6px;margin-top:6px;line-height:1.32;overflow-wrap:anywhere}
+.set-attack strong{font:600 13px/1.25 Georgia,serif}
+.set-attack .set-trigger{font-size:11px}
+.set-attack.active{border-top-color:#776451}
+#item-detail .set-loss{font-weight:600}
+.ground-loot-preview:has(.ground-set){width:min(294px,calc(100vw - 16px))}
+.ground-set,.ground-technique{display:grid;gap:2px;margin-top:4px;padding-top:4px;border-top:1px solid #67717a52;font-size:11px;color:#bfc3cb;overflow-wrap:anywhere}
+.ground-set>strong,.ground-set .held{color:var(--set-tone)}
+.ground-pieces{display:flex;gap:3px;justify-content:space-between;flex-wrap:wrap;font-size:10px}
+@media(max-height:450px){
+ .ground-loot-preview:has(.ground-set){width:min(355px,calc(100vw - 16px));padding:5px 8px}
+ .ground-loot-preview:has(.ground-set) .ground-loot-stat{min-height:14px}
+ .ground-set,.ground-technique{gap:1px;margin-top:2px;padding-top:2px}
+}
+
+/* A single vertical scroll surface for the pack, merchant and gold dialog. */
+#pack .pack-return{display:none}
+@media(max-width:740px),(pointer:coarse) and (max-width:1100px){
+  #pack{
+    width:min(96vw,780px);max-height:calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;overflow-anchor:none;
+  }
+  #pack :is(button,input,[data-inventory-read]){touch-action:pan-y pinch-zoom}
+  #pack>header{
+    position:sticky;top:0;z-index:5;background:#171e31;box-shadow:0 3px 9px #0005;
+    padding:6px 54px 6px 12px;gap:5px 9px;align-items:center;justify-content:flex-start;
+  }
+  #pack #pack-title,#pack.shopping #pack-title{font-size:21px;line-height:1.1;overflow-wrap:anywhere}
+  #pack-title:before,#pack #view-abilities kbd{display:none}
+  #pack #close-pack{position:absolute;right:7px;top:6px;width:41px;height:41px;min-width:41px;font-size:24px;padding:0}
+  #pack :is(#trade-switch,#view-abilities,#give-gold){font:600 13px/1.2 system-ui;min-height:40px;padding:6px 9px}
+  #pack :is(#inventory-gold,#inventory-shards,#pack-level){order:2;margin:0;font:600 12px/1.3 system-ui;white-space:normal}
+  #pack #inventory-gold{color:#ffdf94;gap:4px}
+  #pack .pack-layout{grid-template-columns:minmax(0,1fr);padding:10px 12px 15px;gap:8px}
+  #pack .pack-layout>.worn,#pack .pack-layout>.carried{display:contents}
+  #pack .character-card{display:none}
+  #pack .pack-layout .pack-label{display:block;margin:5px 0 0;font-size:12px;letter-spacing:.09em}
+  #pack .worn>.pack-label{order:0}
+  #pack .pack-layout #gear-slots{order:1;margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+  #pack .worn-item{min-height:57px;gap:2px;font-size:12px}
+  #pack .worn-item .item-icon{width:30px}
+  #pack .bag-heading{order:2;flex-wrap:wrap;gap:4px 9px;margin:2px 0 0}
+  #pack #bag-title{font-size:18px}
+  #pack #bag-count{font-size:12px}
+  #pack #bag-sort{min-height:40px;font-size:13px}
+  #pack #bag-items,#pack.shopping #bag-items{
+    order:3;grid-template-columns:repeat(auto-fit,minmax(min(20%,84px),1fr));gap:5px;
+    margin:0;max-width:none;
+  }
+  #pack #bag-items>*{aspect-ratio:auto;height:clamp(65px,18vw,86px)}
+  #pack #bag-items .item-icon{width:clamp(32px,10vw,49px);margin:0 0 14px}
+  #pack.shopping #bag-items .item-icon{margin-bottom:0}
+  #pack .price,#pack .class-tag{font-size:11px}
+  #pack .set-progress{font-size:10px}
+  #pack #rarity-legend{order:4;display:flex;flex-wrap:wrap;gap:4px 7px;justify-content:center;margin:2px 0;padding:0;font-size:11px}
+  #pack .pack-layout>.inspection{order:5;display:flex;flex-direction:column;gap:6px;padding:8px 0 0;border-left:none;border-top:1px solid #565366}
+  #pack .pack-return{order:-2;display:block;align-self:flex-start;font:600 14px/1.2 system-ui;padding:7px 12px;min-height:40px;color:#f3dba6}
+  #pack #item-error{order:-1;font-size:14px;margin:0}
+  #pack #item-error:empty{display:none}
+  #pack #item-detail{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:5px 8px;overflow-wrap:anywhere}
+  #pack #item-detail>*{grid-column:1/-1;min-width:0}
+  #pack #item-detail .inspection-art{grid-area:1/1/3/2;height:62px}
+  #pack #item-detail .inspection-art .item-icon{width:48px}
+  #pack #item-detail .inspection-art:after{width:56px;height:56px}
+  #pack #item-detail .inspection-art:before{width:42px;height:42px}
+  #pack #item-detail .item-tier{grid-area:1/2/2/3;align-self:end;margin:0;font-size:11px;letter-spacing:.06em}
+  #pack #item-detail h3{grid-area:2/2/3/3;align-self:start;font-size:20px;margin:0}
+  #pack #item-detail .salvage-prompt{order:-3;margin:4px 0}
+  #pack #item-detail .item-actions,#pack #item-detail .equipped-state{order:-2;margin:5px 0}
+  #pack #item-detail .comparison{order:-1;font-size:13px;margin:0 0 4px}
+  #pack .item-actions button,#pack #gift button{font:600 14px/1.2 system-ui;min-height:44px;white-space:normal}
+  #pack #item-detail .stat-list div{font-size:14px;line-height:1.6}
+  #pack #item-detail .stat-list .stat-head{font-size:11px}
+  #pack #item-detail p,#pack .armor-set,#pack #ability-summary p{font-size:14px;line-height:1.4}
+  #pack .set-piece{font-size:11px}
+  #pack :is(.set-match,.set-trigger,.set-benefit strong,.set-loss){font-size:12px}
+  #pack .set-attack strong{font-size:15px}
+  #pack #pack-stats{grid-template-columns:repeat(auto-fit,minmax(min(46%,164px),1fr))}
+  #pack #pack-stats>div{flex-wrap:wrap;min-height:38px}
+  #pack #pack-stats>div span{font-size:12px}
+  #pack #pack-stats>div b{font-size:14px}
+  #pack .carried>.pack-label,#pack .carried>#pack-stats,#pack #pack-upgrade-build,#pack #pack-sigils{order:6}
+  #pack #ability-summary{order:7;margin:6px 0;max-height:none;overflow:visible}
+  #pack #gift{padding:12px}
+  #pack #gift-party{grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));margin-bottom:16px}
+  #pack #gift-party button{overflow-wrap:anywhere}
+  #pack #gift-step{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #pack #gift-step button{padding:4px}
+  #pack #gift-amount{grid-column:1/-1;grid-row:1;width:100%;min-height:44px;font-size:20px}
+  #pack #gift-summary{font-size:15px;overflow-wrap:anywhere}
+}
+@media(pointer:coarse) and (max-height:500px) and (max-width:1100px){
+  #pack>header{position:relative}
+  #pack .pack-layout #gear-slots{grid-template-columns:repeat(auto-fit,minmax(min(20%,75px),1fr))}
+}
+
+/* One reusable inspection surface. The pointer and synthetic gamepad cursor pass through. */
+#pack [data-inspected=true],#pack [data-inventory-read][data-inspect-card]:focus-visible{
+ outline:2px solid #ffdb90;outline-offset:-2px;filter:brightness(1.14);
+ box-shadow:0 0 0 1px #4f3826,0 0 13px #efac514a,inset 0 0 13px #eec06a30;
+}
+#pack [data-inspect-card]{transition:filter .1s ease-out,border-color .1s ease-out}
+.hf-inspection{
+ position:fixed;top:0;left:0;z-index:2147483645;pointer-events:none;user-select:none;
+ width:clamp(345px,24vw,410px);max-width:calc(100vw - 26px);padding:15px 17px;
+ background:radial-gradient(ellipse at 0 0,#303655b8,transparent 70%),linear-gradient(145deg,#11182afc,#090f1dfc);
+ box-shadow:0 0 0 2px #0a0f1d,0 0 0 3px #83725588,0 12px 28px #01030bba,inset 0 0 26px #04081680;
+ color:#e0e3ef;border:1px solid var(--edge-ink);border-radius:3px;transform-origin:0 0;
+ font:500 clamp(14px,.84vw,16px)/1.36 "Segoe UI",sans-serif;letter-spacing:0;box-sizing:border-box;
+ text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;
+}
+.hf-inspection[hidden]{display:none!important}
+.hf-inspection *{pointer-events:none}
+.hf-inspection::before,.hf-inspection::after{content:"";position:absolute;width:6px;height:6px;background:#ffdea0;border:1px solid #684c28;transform:rotate(45deg)}
+.hf-inspection::before{left:-4px;top:-4px}
+.hf-inspection::after{right:-4px;bottom:-4px}
+.hfi-top{display:flex;align-items:center;gap:13px}
+.hfi-icon{width:54px;height:54px;flex:none;display:grid;place-items:center;border:1px solid #826f53;background:radial-gradient(#2a3147,#080e1d)}
+.hfi-icon>:is(svg,.hf-enamel){width:48px!important;height:48px!important;display:block;position:static}
+.hfi-kind{font-weight:700;font-size:.8em;color:var(--edge-ink);text-transform:uppercase;letter-spacing:.09em}
+.hf-inspection .hfi-title{font:700 1.34em/1.16 Georgia,serif;color:#fff0ca;margin:4px 0 0;letter-spacing:0}
+.hfi-rank{display:flex;align-items:center;gap:12px;font-weight:650;font-size:.93em;color:#eed198;margin-top:10px}
+.hfi-track{display:flex;gap:3px;flex:1}
+.hfi-track i{flex:1;background:#353a4f;height:5px;transform:skew(-15deg)}
+.hfi-track .lit{background:var(--edge-ink)}
+.hf-inspection .hfi-desc{margin:10px 0 0}
+.hfi-table{display:grid;gap:3px 9px;align-items:center;margin-top:12px;border-top:1px solid #b8a06e64;padding-top:6px;font-size:.94em}
+.hfi-th{color:#bbc4d9;font-size:.89em;padding-bottom:3px;text-align:right;font-weight:600}
+.hfi-th:first-child{text-align:left}
+.hfi-k{color:#d2d9e8}
+.hfi-k:first-letter{text-transform:uppercase}
+.hfi-v{text-align:right;color:#f0f2fa;font-weight:650;white-space:nowrap}
+.hfi-v.active{color:var(--edge-ink)}
