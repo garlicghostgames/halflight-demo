@@ -1,4 +1,4 @@
-import {inlay} from './ue-gear.js?build=portfolio-demo-shoreline-127';
+import {inlay} from './ue-gear.js?build=portfolio-demo-inventory-128';
 // Weapon coordinates are relative to the crossguard (or the resting bowstring).
 // A pose positions the grip at (0,5), and a bow at (bend,0).
 const ink='#100f22',shadow='#343049',bronze='#a36939',gold='#f1c578',shine='#fff4ce',ice='#e2f8ff';

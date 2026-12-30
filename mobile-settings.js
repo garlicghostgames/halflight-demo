@@ -31,15 +31,24 @@
  move(cast,'gameplay');move($('auto-attack-setting'),'gameplay');
  const player=$('music-player'),home=document.createComment('desktop music player home');player?.before(home);
  const play=$('play'),touch=matchMedia('(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px)');
- function syncMusic(){if(!player||!home.parentNode)return;const audio=pages.get('audio');if(touch.matches||controls.open||(play&&!play.hidden)){const heading=audio.querySelector('h3');if(player.parentNode!==audio||player.previousElementSibling!==heading)heading.after(player)}else if(player.parentNode!==home.parentNode)home.after(player)}
+ function syncMusic(){if(!player||!home.parentNode)return;const audio=merged?groups.audio:pages.get('audio');if(touch.matches||controls.open||(play&&!play.hidden)){const heading=audio.querySelector('h3,h4');if(player.parentNode!==audio||player.previousElementSibling!==heading)heading.after(player)}else if(player.parentNode!==home.parentNode)home.after(player)}
  move(labelFor('music-volume'),'audio');move(labelFor('effects-volume'),'audio');move($('sound-toggle'),'audio');
  move($('touch-guide'),'controls');move(bar,'controls');move($('binding-capture'),'controls');move(body,'controls');move($('reset-bindings'),'controls');
  move($('save-run-exit'),'expedition');move($('run-save-status'),'expedition');move($('leave-run'),'expedition');
  game.hidden=true;actions.hidden=true;
  // Do not create a duplicate action: actual episode/Expedition buttons remain authoritative.
- const expeditionAvail=()=>[...pages.get('expedition').querySelectorAll('button')].some(b=>!b.hidden);
+  const expeditionAvail=()=>['save-run-exit','leave-run'].some(id=>$(id)&&!$(id).hidden);
+ let merged=false;const groups={};const expedition=pages.get('expedition');
+ for(const key of ['gameplay','audio']){const group=document.createElement('section'),h=document.createElement('h4');group.className='hf-expedition-group';group.dataset.expeditionGroup=key;h.textContent=key==='audio'?'Audio':'Gameplay';group.append(h);groups[key]=group;}
+
+ function syncMerged(){const want=!!(controls.open&&play&&!play.hidden&&expeditionAvail());if(want===merged)return;
+  merged=want;controls.toggleAttribute('data-hf-expedition-merged',merged);
+  for(const key of ['gameplay','audio']){const page=pages.get(key),group=groups[key];tabs.get(key).hidden=merged;if(merged){expedition.append(group);for(const child of [...page.children])if(child.tagName!=='H3')group.append(child)}else{for(const child of [...group.children])if(child.tagName!=='H4')page.append(child);group.remove()}}
+  if(merged){nav.prepend(tabs.get('expedition'));const h=expedition.querySelector('h3');for(const id of ['leave-run','save-run-exit'])if($(id))h.after($(id));if($('run-save-status'))expedition.append($('run-save-status'));}
+  else{nav.append(tabs.get('expedition'));for(const id of ['save-run-exit','run-save-status','leave-run'])if($(id))expedition.append($(id));}
+ }
  function select(key,focus=false){
-   if(key==='expedition'&&!expeditionAvail())key='gameplay';
+   if(merged&&['gameplay','audio'].includes(key))key='expedition';if(key==='expedition'&&!expeditionAvail())key='gameplay';
    if(!pages.has(key))key='gameplay';
    if(selected==='controls'&&key!=='controls'&&!$('binding-capture').hidden)$('binding-cancel').click();
    selected=key;
@@ -49,7 +58,7 @@
  function syncExpedition(){const can=expeditionAvail();tabs.get('expedition').hidden=!can;if(!can&&selected==='expedition')select('gameplay')}
  nav.addEventListener('keydown',e=>{if(!e.target.matches('[data-setting-tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();e.stopPropagation();const available=[...tabs.values()].filter(t=>!t.hidden),i=available.indexOf(e.target),j=e.key==='Home'?0:e.key==='End'?available.length-1:(i+(e.key==='ArrowLeft'?-1:1)+available.length)%available.length;select(available[j].dataset.settingTab,true)});
  new MutationObserver(syncExpedition).observe(pages.get('expedition'),{subtree:true,attributes:true,attributeFilter:['hidden']});
- new MutationObserver(()=>{syncMusic();if(controls.open){syncExpedition();select(selected)}else if(!$('binding-capture').hidden)$('binding-cancel').click()}).observe(controls,{attributes:true,attributeFilter:['open']});
- if(play)new MutationObserver(syncMusic).observe(play,{attributes:true,attributeFilter:['hidden']});touch.addEventListener('change',syncMusic);
+ new MutationObserver(()=>{syncMerged();syncMusic();if(controls.open){syncExpedition();select(merged?'expedition':touch.matches?'gameplay':selected)}else if(!$('binding-capture').hidden)$('binding-cancel').click()}).observe(controls,{attributes:true,attributeFilter:['open']});
+ function modeChanged(){syncMerged();syncMusic();syncExpedition();if(controls.open&&merged)select('expedition')}if(play)new MutationObserver(modeChanged).observe(play,{attributes:true,attributeFilter:['hidden']});touch.addEventListener('change',modeChanged);
  syncMusic();syncExpedition();select('gameplay');
 })();

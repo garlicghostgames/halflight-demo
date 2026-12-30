@@ -1,4 +1,4 @@
-import {attackMotes,enemyGlow,strikeTime} from './enemy-fx.js?build=portfolio-demo-shoreline-127';
+import {attackMotes,enemyGlow,strikeTime} from './enemy-fx.js?build=portfolio-demo-inventory-128';
 // Same transparent 160 x 144 cells and foot baseline as strike-beasts and
 // strike-horrors. Columns 0–4 and 5–9 are two separate action sequences.
 export const COAST_HEIGHTS={crab:37,drowned:52,siren:63,skater:42,medusa:54,leviathan:68};
@@ -43,7 +43,7 @@ export function coastPose(e,t,now){
   return {row,col:moving?[0,4,5,9][loop]:0,shift:0};
 }
 
-import {drawShoreHD} from './ue-enemy.js?build=portfolio-demo-shoreline-127';
+import {drawShoreHD} from './ue-enemy.js?build=portfolio-demo-inventory-128';
 export function coastCreature(c,e,x,y,t,now,density=1){
   const boss=e.kind==='boss';
   if(!Object.hasOwn(rows,e.kind)||boss&&e.zone!=='salt'&&!e.widow)return false;

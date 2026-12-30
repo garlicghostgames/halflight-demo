@@ -1,0 +1,177 @@
+/* Touch inventory layout: equipment and bag together, or named list plus
+   the live item inspector. Only mounted for coarse-pointer mobile. */
+#pack.hf-mobile-pack:not([hidden]){position:fixed!important;inset:0!important;transform:none!important;width:100%!important;height:100dvh!important;max-width:none!important;max-height:100dvh!important;box-sizing:border-box;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:linear-gradient(150deg,#17283a,#0e1725)!important;--hf-pack-edge:max(7px,env(safe-area-inset-left),env(safe-area-inset-right))}
+#pack.hf-mobile-pack>header{position:relative!important;top:auto!important;flex:0 0 auto;display:flex!important;align-items:center;flex-wrap:wrap;gap:5px!important;padding:6px 50px 6px var(--hf-pack-edge)!important;min-height:48px!important;margin:0!important;background:#142431!important;border-bottom:1px solid #6d604a!important;z-index:8}
+#pack.hf-mobile-pack #pack-title{font-size:19px!important;margin:0!important;line-height:1.15}
+#pack.hf-mobile-pack #close-pack{width:44px!important;height:44px!important;min-width:44px!important;top:2px!important;right:3px!important}
+#pack.hf-mobile-pack :is(#pack-level,#inventory-gold,#inventory-shards){font:650 11px/1.2 system-ui!important}
+#pack.hf-mobile-pack .pack-layout{display:flex!important;flex:1 1 0;min-height:0!important;width:100%!important;max-width:none!important;padding:0!important;margin:0!important;overflow:hidden!important;grid-template-columns:none!important}
+#pack.hf-mobile-pack .hf-pack-pages{width:100%;height:100%;min-height:0;min-width:0}
+#pack.hf-mobile-pack .hf-pack-page[hidden]{display:none!important}
+#pack.hf-mobile-pack .hf-pack-page:not([hidden]){display:block!important;height:100%;box-sizing:border-box;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;padding:7px var(--hf-pack-edge) 8px;scrollbar-width:thin;touch-action:pan-y}
+#pack.hf-mobile-pack .hf-pack-page :is(.worn,.carried,.inspection){min-width:0!important;max-width:none!important;width:auto!important;padding:0!important;overflow:visible!important;border:0!important;margin:0!important;display:block!important}
+#pack.hf-mobile-pack .character-card{display:flex!important;align-items:center;gap:8px!important;min-height:44px!important;height:auto!important;margin:0 0 5px!important;padding:3px 7px!important;background:#192e3a!important;border:1px solid #615741;border-radius:5px}
+#pack.hf-mobile-pack .character-card canvas{width:48px!important;height:42px!important}
+#pack.hf-mobile-pack .character-card h3{font-size:17px!important;line-height:1.15}
+#pack.hf-mobile-pack .character-card small{font:650 10px system-ui}
+#pack.hf-mobile-pack .worn>.pack-label{font-size:11px!important;margin:5px 0 4px!important;display:block!important}
+#pack.hf-mobile-pack #gear-slots{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:0 0 7px!important}
+#pack.hf-mobile-pack .worn-item{min-height:54px!important;height:auto!important;font:650 11px/1.1 system-ui!important;padding:3px!important;gap:1px!important}
+#pack.hf-mobile-pack .worn-item .item-icon{width:30px!important;height:auto!important}
+#pack.hf-mobile-pack .bag-heading{display:flex!important;align-items:center;flex-wrap:wrap;gap:5px!important;margin:3px 0 5px!important;min-height:36px!important}
+#pack.hf-mobile-pack #bag-title{font-size:17px!important;margin:0!important}
+#pack.hf-mobile-pack #bag-count{font:650 11px/1.2 system-ui!important;margin:0!important}
+#pack.hf-mobile-pack #bag-sort{min-height:44px!important;font:650 11px/1.2 system-ui!important;padding:4px 6px!important;margin-left:auto}
+#pack.hf-mobile-pack #bag-items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;min-width:0!important;margin:0!important;align-content:start}
+#pack.hf-mobile-pack #bag-items>*{min-width:0!important;min-height:48px!important;height:52px!important;aspect-ratio:auto!important;margin:0!important;padding:3px!important;gap:1px!important}
+#pack.hf-mobile-pack #bag-items .item-icon{width:30px!important;height:auto!important;max-width:94%!important}
+#pack.hf-mobile-pack #rarity-legend{font:600 10px/1.3 system-ui!important;gap:4px 7px!important;margin:5px 0!important}
+#pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items>.pack-empty,#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items>.pack-empty{display:none!important}
+#pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items>button{display:grid!important;grid-template-columns:34px minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;justify-items:start;text-align:left;gap:5px!important;min-height:52px!important;height:auto!important;padding:5px!important;position:relative}
+#pack.hf-mobile-pack #bag-items .hf-item-name{display:none!important} #pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items>button .hf-item-name{display:block!important;position:static!important;transform:none!important;grid-column:2!important;grid-row:1!important;align-self:center!important;color:#f0dfbc!important;font:650 12px/1.2 system-ui!important;overflow-wrap:anywhere;text-align:left!important;max-width:100%;width:auto!important;pointer-events:none;z-index:1}
+#pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items>button .item-icon{grid-column:1;grid-row:1}
+#pack.hf-mobile-pack [data-hf-pack-page=bag]:not(:has(#shop-controls:not([hidden]))) #bag-items[data-hf-empty=true]::before,#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items[data-hf-empty=true]::before{content:'Backpack empty';grid-column:1/-1;text-align:center;padding:8px;color:#b4c4c7;font-size:12px}
+#pack.hf-mobile-pack [data-hf-pack-page=detail]:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail]>.carried{background:#152733;border:1px solid #66583f!important;border-radius:6px;padding:4px 5px!important;max-height:39dvh;overflow:auto!important;scrollbar-width:thin}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] .bag-heading{margin:0 0 3px!important;min-height:28px!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-title{font-size:14px!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-sort{min-height:36px!important;display:none!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #rarity-legend{display:none!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:3px!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items>*{min-height:44px!important;height:46px!important;padding:2px!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items .item-icon{width:28px!important}
+#pack.hf-mobile-pack [data-hf-pack-page=detail]>.inspection{overflow:auto!important;min-height:0;scrollbar-width:thin;overscroll-behavior:contain}
+#pack.hf-mobile-pack #item-detail{display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;gap:4px 6px!important;padding:7px!important;min-width:0!important;border-radius:6px;border:1px solid #695b45;background:#132332;position:relative}
+#pack.hf-mobile-pack #item-detail .inspection-art{height:48px!important}
+#pack.hf-mobile-pack #item-detail .inspection-art .item-icon{width:35px!important}
+#pack.hf-mobile-pack #item-detail h3{font-size:18px!important;line-height:1.1!important}
+#pack.hf-mobile-pack #item-detail :is(p,.armor-set,.stat-list){font-size:12px!important;line-height:1.25!important}
+#pack.hf-mobile-pack #item-detail .item-actions{position:sticky!important;bottom:0!important;z-index:3;background:#142533f7;border:1px solid #66583f;border-radius:4px;gap:4px!important;padding:4px!important;margin:4px 0!important;flex-wrap:wrap!important}
+#pack.hf-mobile-pack #item-detail .item-actions button{min-height:44px!important;font-size:12px!important;min-width:0;flex:1 1 0;white-space:normal;padding:4px!important}
+#pack.hf-mobile-pack #item-detail .item-actions .ring-choice{flex-basis:100%}
+#pack.hf-mobile-pack #item-detail .stat-list div{min-height:18px!important;font-size:11px!important;line-height:1.2!important;column-gap:4px!important}
+#pack.hf-mobile-pack .pack-return{display:none!important}
+#pack.hf-mobile-pack #pack-total-stats{display:block!important;margin:0!important;padding:5px!important}
+#pack.hf-mobile-pack #pack-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+#pack.hf-mobile-pack .hf-build-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:3px 0 8px}
+#pack.hf-mobile-pack .hf-build-nav button{min-height:44px;color:#d3dfdd;background:#172e3b;border:1px solid #6d604a;font:650 12px system-ui;border-radius:4px}
+#pack.hf-mobile-pack .hf-build-nav button[aria-pressed=true]{color:#ffe1a4;border-color:#d1ae68;background:#43382a}
+#pack.hf-mobile-pack .hf-build-page #ability-summary{display:block!important;max-height:none!important;overflow:visible!important;padding:0!important}
+#pack.hf-mobile-pack .hf-pack-nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:4px var(--hf-pack-edge) max(4px,env(safe-area-inset-bottom));background:#111e2a;border-top:1px solid #74644a;z-index:8}
+#pack.hf-mobile-pack .hf-pack-tab{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid transparent;border-radius:4px;background:transparent;color:#aebec5;font:650 11px system-ui;padding:3px}
+#pack.hf-mobile-pack .hf-pack-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+#pack.hf-mobile-pack .hf-pack-tab.active{border-color:#8b794f;color:#f4d799;background:#263343}
+#pack.hf-mobile-pack :is(.demo-pack-nav,#pack-hints){display:none!important}
+#pack.hf-mobile-pack.shopping [data-hf-pack-page=detail]>.carried{max-height:44dvh}
+#pack.hf-mobile-pack #shop-controls:not([hidden]){display:block!important}
+#pack.hf-mobile-pack #shop-shelves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#pack.hf-mobile-pack .shop-shelf{min-height:44px;white-space:normal;min-width:0}
+@media (orientation:landscape) and (max-height:620px){
+ #pack.hf-mobile-pack .hf-pack-page[data-hf-pack-page=equipped]:not([hidden]){display:grid!important;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:10px;align-content:start}
+ #pack.hf-mobile-pack [data-hf-pack-page=equipped] #bag-items{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=equipped] #bag-items>*{min-height:44px!important;height:46px!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=bag] #bag-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=detail]:not([hidden]){grid-template-columns:minmax(180px,.76fr) minmax(0,1.24fr);grid-template-rows:minmax(0,1fr);gap:7px}
+ #pack.hf-mobile-pack [data-hf-pack-page=detail]>.carried{max-height:none!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=detail] #bag-items>button{min-height:44px!important;height:46px!important}
+ #pack.hf-mobile-pack .hf-pack-nav{padding-block:3px}
+ #pack.hf-mobile-pack .hf-pack-tab{min-height:44px;flex-direction:row;gap:5px}
+ #pack.hf-mobile-pack #pack-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+/* Only in-game touch Start combines Gameplay, Audio and expedition actions. */
+#controls[data-hf-expedition-merged] #hf-setting-page-expedition{gap:7px!important;padding:8px!important;grid-template-columns:minmax(0,1fr)!important}
+#controls[data-hf-expedition-merged] #hf-setting-page-expedition>h3{display:none!important}
+#controls[data-hf-expedition-merged] :is(.hf-expedition-group,.hf-expedition-run-actions){display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;padding:7px;border:1px solid #6e6049;border-radius:4px;background:#152533;min-width:0}
+#controls[data-hf-expedition-merged] :is(.hf-expedition-group,.hf-expedition-run-actions)>h4{font:700 15px/1.15 Georgia,serif;color:#f3d79d;margin:0 0 3px;grid-column:1/-1}
+#controls[data-hf-expedition-merged] .hf-expedition-group :is(.cast-setting,.volume-setting){padding:2px 0!important;font-size:13px!important;min-width:0}
+#controls[data-hf-expedition-merged] .hf-expedition-group #sound-toggle{min-height:44px!important}
+#controls[data-hf-expedition-merged] .hf-expedition-run-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#controls[data-hf-expedition-merged] .hf-expedition-run-actions button{min-height:44px!important;min-width:0;width:100%;font-size:13px;margin:0!important}
+#controls[data-hf-expedition-merged] #run-save-status{grid-column:1/-1;margin:0!important;order:3;font-size:12px}
+@media (orientation:landscape) and (max-height:620px){
+ #controls[data-hf-expedition-merged] #hf-setting-page-expedition{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;align-items:start}
+ #controls[data-hf-expedition-merged] .hf-expedition-run-actions{grid-column:1/-1}
+}@media (orientation:landscape) and (max-height:620px){
+ #pack.hf-mobile-pack [data-hf-pack-page=equipped]>.worn{grid-column:1!important;grid-row:1!important}
+ #pack.hf-mobile-pack [data-hf-pack-page=equipped]>.carried{grid-column:2!important;grid-row:1!important}
+ #controls[data-hf-expedition-merged] #hf-setting-page-expedition{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;grid-template-rows:auto auto;gap:5px!important;padding:5px!important}
+ #controls[data-hf-expedition-merged] [data-expedition-group=gameplay]{grid-column:1;grid-row:1}
+ #controls[data-hf-expedition-merged] [data-expedition-group=audio]{grid-column:2;grid-row:1/3}
+ #controls[data-hf-expedition-merged] .hf-expedition-run-actions{grid-column:1;grid-row:2}
+ #controls[data-hf-expedition-merged] .hf-expedition-group :is(.volume-setting,.cast-setting){padding:0!important;gap:3px!important}
+ #controls[data-hf-expedition-merged] .hf-expedition-group{padding:4px;gap:2px}
+ #controls[data-hf-expedition-merged] .hf-expedition-run-actions{padding:4px;gap:3px}
+}
+/* Final review: four tabs, direct primary Leave action, consistent inset. */
+#pack.hf-mobile-pack .hf-pack-nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px var(--hf-pack-edge) max(5px,env(safe-area-inset-bottom))}
+#pack.hf-mobile-pack .hf-pack-tab{border:1px solid #344451}
+#controls[data-hf-expedition-merged] #hf-setting-page-expedition>#leave-run{grid-column:1/-1!important;width:100%!important;min-height:44px!important;margin:0!important}
+#controls[data-hf-expedition-merged] #hf-setting-page-expedition>#save-run-exit{width:100%!important;min-height:44px!important;margin:0!important}
+#controls[data-hf-expedition-merged] #hf-setting-page-expedition{padding:8px!important;gap:7px!important}
+#controls[data-hf-expedition-merged] .hf-expedition-group{padding:7px!important;gap:4px!important}
+@media (orientation:landscape) and (max-height:620px){
+ #controls[data-hf-expedition-merged] #hf-setting-page-expedition{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;grid-template-rows:auto auto auto;gap:5px!important;padding:6px!important}
+ #controls[data-hf-expedition-merged] #hf-setting-page-expedition>#leave-run{grid-column:1/-1;grid-row:1}
+ #controls[data-hf-expedition-merged] #hf-setting-page-expedition>#save-run-exit{grid-column:1;grid-row:3}
+ #controls[data-hf-expedition-merged] [data-expedition-group=gameplay]{grid-column:1;grid-row:2}
+ #controls[data-hf-expedition-merged] [data-expedition-group=audio]{grid-column:2;grid-row:2/4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px!important;gap:4px!important}
+ #controls[data-hf-expedition-merged] [data-expedition-group=audio] :is(h4,#music-player,#sound-toggle){grid-column:1/-1!important}
+ #controls[data-hf-expedition-merged] [data-expedition-group=audio] .volume-setting{grid-template-columns:minmax(46px,auto) minmax(0,1fr) 33px!important;font-size:11px!important;gap:3px!important}
+ #controls[data-hf-expedition-merged] [data-expedition-group=audio] .volume-setting input{min-width:0!important;width:100%!important;height:44px!important}
+ #controls[data-hf-expedition-merged] .hf-expedition-group{padding:6px!important;gap:4px!important}
+ #pack.hf-mobile-pack .hf-pack-tab{min-height:44px}
+}@media (pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #controls[data-hf-tabs] .hf-settings-tabs{padding:4px!important;gap:4px!important}
+ html #controls[data-hf-tabs] .hf-setting-page{padding:8px!important;gap:7px}
+ #pack.hf-mobile-pack #shop-controls:not([hidden]){padding:4px!important;margin-block:4px!important}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #controls[data-hf-expedition-merged]{width:min(96vw,840px)!important;max-height:96dvh!important}
+ html #controls[data-hf-expedition-merged] .controls-dialog{padding:5px!important;gap:4px!important}
+ html #controls[data-hf-expedition-merged] .hf-settings-tabs{padding:3px!important}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition{padding:6px!important;gap:5px!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio]{column-gap:9px!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] #music-player{padding:1px!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] h4{margin-bottom:1px!important}
+}
+/* Destructive Leave matches native 4E palette; original ornamental layers,
+   geometry, confirmation dialog and keyboard focus remain intact. */
+html body #controls[data-hf-tabs] #hf-setting-page-expedition button#leave-run:enabled,
+html body #leave-confirm-dialog[open] button#leave-confirm#leave-confirm:enabled{
+ --hf-plaque-fill:linear-gradient(180deg,#55262a 0%,#35191e 100%)!important;
+ --hf-plaque-border:#b95f5b!important;--hf-plaque-ink:#ffe1d7!important;
+ color:#ffe1d7!important;border-color:#b95f5b!important;
+ box-shadow:inset 0 0 0 1px #6e3435!important;
+}
+html body #controls[data-hf-tabs] #hf-setting-page-expedition button#leave-run:enabled:is(:hover,:focus-visible,:active),
+html body #leave-confirm-dialog[open] button#leave-confirm#leave-confirm:enabled:is(:hover,:focus-visible,:active){
+ --hf-plaque-fill:linear-gradient(180deg,#743234 0%,#492126 100%)!important;
+ --hf-plaque-border:#e39a90!important;--hf-plaque-ink:#fff0e5!important;
+ color:#fff0e5!important;border-color:#e39a90!important;box-shadow:inset 0 0 0 1px #6e3435!important;
+}
+/* On short screens both exit actions remain direct, full-width controls.
+   Save is first whenever visible. Audio's controls share two compact rows. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:has(>#save-run-exit:not([hidden])){grid-template-rows:auto auto minmax(0,auto)!important}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:has(>#save-run-exit:not([hidden]))>#save-run-exit{grid-column:1/-1!important;grid-row:1!important}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:has(>#save-run-exit:not([hidden]))>#leave-run{grid-column:1/-1!important;grid-row:2!important}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:has(>#save-run-exit:not([hidden]))>[data-expedition-group=gameplay]{grid-column:1;grid-row:3}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:has(>#save-run-exit:not([hidden]))>[data-expedition-group=audio]{grid-column:2;grid-row:3}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] #music-player{grid-column:1!important;min-width:0!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] #sound-toggle{grid-column:2!important;grid-row:2!important;min-width:0!important;padding:3px!important;white-space:normal}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] .track-label{font-size:10px!important}
+ html #controls[data-hf-expedition-merged] [data-expedition-group=audio] .volume-setting{grid-row:3!important;grid-template-columns:minmax(41px,auto) minmax(0,1fr) 30px!important}
+}/* Expedition is the same in-game menu on desktop and touch. The larger
+   desktop surface keeps its existing panel size and gives both groups room. */
+@media (min-width:941px) and (min-height:621px){
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important;padding:10px!important;align-items:start}
+ html #controls[data-hf-expedition-merged] #hf-setting-page-expedition> :is(#save-run-exit,#leave-run,#run-save-status){grid-column:1/-1!important;min-height:44px!important}
+ html #controls[data-hf-expedition-merged] .hf-expedition-group{padding:10px!important;gap:8px!important;min-height:0}
+ html #controls[data-hf-expedition-merged] .hf-expedition-group h4{font-size:18px!important}
+ html #controls[data-hf-expedition-merged] .hf-expedition-group :is(.volume-setting,.cast-setting){font-size:14px!important}
+ html #controls[data-hf-expedition-merged] .hf-expedition-group .volume-setting{grid-template-columns:minmax(72px,auto) minmax(0,1fr) 42px!important}
+ html #controls[data-hf-expedition-merged] .hf-settings-tabs{padding:5px!important;gap:5px!important}
+}

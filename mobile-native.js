@@ -1,3 +1,4 @@
+import {installMobileInventory} from './mobile-inventory.js?build=portfolio-demo-inventory-128';
 /* A dedicated touch-first navigation shell. The original authoritative nodes
    move, not clone: their IDs, handlers, forms, state and accessible labels
    remain the same. Desktop receives the exact original DOM when unmounted. */
@@ -12,6 +13,7 @@ function icon(key){const svg=document.createElementNS('http://www.w3.org/2000/sv
 function tab(key,label,callback){const b=node('button','mn-tab');b.type='button';b.dataset.mnTab=key;b.append(icon(key),node('span','',label));b.addEventListener('click',callback);return b}
 function panel(key,title,subtitle){const p=node('section','mn-page');p.dataset.mnPage=key;p.setAttribute('aria-label',title);if(title){const h=node('div','mn-page-heading');h.append(node('h2','',title));if(subtitle)h.append(node('p','',subtitle));p.append(h)}return p}
 export function installMobileNative(){
+ const inventory=installMobileInventory();
  const media=matchMedia('(pointer:coarse) and (max-width:1100px), (pointer:coarse) and (orientation:landscape) and (max-height:620px)');
  let active=false, moved=[],created=[],observers=[],frontNav,frontPages,packNav,packPages,packKey='equipped',buildKey='abilities',settingsKey='gameplay',settingsNav,settingsPages,lastPlay='',prevPackHidden=true,filterFns=[];
  const create=(parent,tag,cls,text)=>{const e=node(tag,cls,text);parent.append(e);created.push(e);return e};
@@ -32,34 +34,6 @@ export function installMobileNative(){
   for(const b of frontNav.querySelectorAll('button'))b.disabled=step!=='home'&&b.dataset.mnTab!=='play';
  }
  function syncWallet(){const t=$('mn-wallet-value');if(t)t.textContent=$('meta-front-balance').textContent}
- function switchBuild(key){
-  buildKey=key;
-  const sub=$('mn-build-subnav');if(!sub)return;
-  for(const b of sub.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.buildTab===key));
-  for(const p of sub.parentElement.querySelectorAll('[data-build-page]'))p.hidden=p.dataset.buildPage!==key;
- }
- function switchPack(key,{scroll=true}={}){
-  if(!active||!packPages)return false;
-  if(!['equipped','bag','detail','stats','build'].includes(key))return false;
-  packKey=key;visiblePages(packPages,key);chosen(packNav,key);
-  if(scroll)$('pack').scrollTop=0;
-  $('pack').dataset.mnPack=key;
-  return true
- }
- function routePack(target){
-  if(!active||!target)return false;
-  const page=target.closest?.('[data-mn-page]');
-  if(page&&packPages.contains(page)){if(page.dataset.mnPage==="build"){const sub=target.closest("[data-build-page]");if(sub)switchBuild(sub.dataset.buildPage)}return switchPack(page.dataset.mnPage)}
-  if(typeof target==='string')return switchPack(target);
-  return false
- }
- function syncPack(){
-  if(!active)return;
-  const pack=$('pack');
-  if(pack.hidden){prevPackHidden=true;return}
-  if(prevPackHidden){prevPackHidden=false;switchPack(pack.classList.contains('shopping')?'bag':'equipped')}
-  if(pack.classList.contains('shopping')&&packKey==='equipped')switchPack('bag');
- }
  function switchSettings(key){settingsKey=key;visiblePages(settingsPages,key);chosen(settingsNav,key);$('controls').scrollTop=0}
  function searchPanel(parent,container,selector,placeholder){
   const input=node('input','mn-search');input.type='search';input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);input.autocomplete='off';
@@ -93,31 +67,9 @@ export function installMobileNative(){
   observe(front.querySelector('.front-tabs'),syncFront,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
   observe($('meta-front-balance'),syncWallet,{childList:true,characterData:true,subtree:true});
   syncWallet();syncFront();
-  // Inventory pages: exactly one task at a time. Each original item button,
-  // selected-item detail, action and total remains the live renderer's node.
-  const layout=pack.querySelector('.pack-layout'),worn=layout.querySelector('.worn'),carried=layout.querySelector('.carried'),inspection=layout.querySelector('.inspection');
-  packPages=create(layout,'div','mn-pack-pages');
-  const equipped=panel('equipped','Equipped','Tap an item for details'),bag=panel('bag','Backpack','Tap gear to inspect or equip'),detail=panel('detail','Gear details','Compare, equip or salvage'),stats=panel('stats','Total stats','Current expedition build'),build=panel('build','Your build','Cards, abilities and sigils');
-  packPages.append(equipped,bag,detail,stats,build);
-  move(worn,equipped);move(carried,bag);move(inspection,detail);
-  move($('pack-total-stats'),stats);
-  const sub=node('nav','mn-build-subnav');sub.id='mn-build-subnav';sub.setAttribute('aria-label','Build sections');
-  const pages={};
-  for(const [key,label] of [['abilities','Abilities'],['cards','Cards'],['sigils','Sigils']]){
-   const b=node('button','',label);b.type='button';b.dataset.buildTab=key;b.onclick=()=>switchBuild(key);sub.append(b);
-   const p=node('section','mn-build-page');p.dataset.buildPage=key;pages[key]=p
-  }
-  build.append(sub,...Object.values(pages));
-  const cards=$('pack-upgrade-build'),sigils=$('pack-sigils');
-  move($('ability-summary'),pages.abilities);move(cards.previousElementSibling,pages.cards);move(cards,pages.cards);move(sigils.previousElementSibling,pages.sigils);move(sigils,pages.sigils);
-  switchBuild('abilities');
-  packNav=create(pack,'nav','mn-bottom-nav mn-pack-nav');packNav.setAttribute('aria-label','Inventory navigation');
-  for(const [key,label] of [['equipped','Gear'],['bag','Bag'],['detail','Details'],['stats','Stats'],['build','Build']])packNav.append(tab(key,label,()=>switchPack(key)));
-  observe(pack,syncPack,{attributes:true,attributeFilter:['hidden','class']});switchPack('equipped');syncPack();
-  window.hfMobilePackRoute=routePack;
  }
  function unmount(){
-  active=false;delete document.documentElement.dataset.mobileNative;delete window.hfMobilePackRoute;delete $('pack').dataset.mnPack;
+  active=false;delete document.documentElement.dataset.mobileNative;
   for(const o of observers)o.disconnect();observers=[];
   for(const fn of filterFns)fn();filterFns=[];
   for(const [e,mark] of moved.reverse()){if(mark.isConnected)mark.replaceWith(e)}moved=[];
@@ -126,5 +78,5 @@ export function installMobileNative(){
  }
  function sync(){if(media.matches&&!active)mount();else if(!media.matches&&active)unmount()}
  media.addEventListener('change',sync);sync();
- return {get active(){return active},switchPack,routePack}
+ return {get active(){return active},switchPack:inventory.switchPack,routePack:inventory.routePack}
 }

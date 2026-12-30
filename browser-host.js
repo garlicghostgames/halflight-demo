@@ -1,9 +1,9 @@
-import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-shoreline-127';
-import {LevelGate} from './level-gate.js?build=portfolio-demo-shoreline-127';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-shoreline-127';
-import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-shoreline-127';
-import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-shoreline-127';
-import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-shoreline-127';
+import {chapterUnlocked,chapterRequirement,difficultyUnlocked,difficultyRequirement} from './difficulty.js?build=portfolio-demo-inventory-128';
+import {LevelGate} from './level-gate.js?build=portfolio-demo-inventory-128';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-inventory-128';
+import {IncomingFrames,OutgoingFrames,compressPacket,readPacket} from './network-stream.js?build=portfolio-demo-inventory-128';
+import {UNLOCKABLE_CARD_IDS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-inventory-128';
+import {sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-inventory-128';
 
 // The relay speaks v12, also used by the older web game. Negotiate the
 // simulation separately in the private host/guest offer and answer, even

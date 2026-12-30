@@ -1,6 +1,6 @@
 export const titleArt=["./ue-emblem-chapter-1.webp","./ue-emblem-chapter-2.webp","./ue-emblem-sol.png","./ue-emblem-type.svg"];
 export const replacedTitles=["drowned-coast-preview.png","hollowwood-preview.png","sword-eclipse.png","halflight-logo.svg"];
-import { SCORE } from './score.js?build=portfolio-demo-shoreline-127';
+import { SCORE } from './score.js?build=portfolio-demo-inventory-128';
 
 export const illustrations=[
  "menu-ring.png",

@@ -1,6 +1,6 @@
-import * as afflict from './afflictions.js?build=portfolio-demo-shoreline-127';
-import {CLASSES,passable} from './world.js?build=portfolio-demo-shoreline-127';
-import {collisionSteps,equalScreenMovement} from './isometric-movement.js?build=portfolio-demo-shoreline-127';
+import * as afflict from './afflictions.js?build=portfolio-demo-inventory-128';
+import {CLASSES,passable} from './world.js?build=portfolio-demo-inventory-128';
+import {collisionSteps,equalScreenMovement} from './isometric-movement.js?build=portfolio-demo-inventory-128';
 
 // Only the rendered guest and its camera use this position. Game actions, damage,
 // pickups and the map continue to use the host's authoritative snapshot.

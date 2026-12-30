@@ -1,6 +1,6 @@
 
-import {REGIONS,MAPS,MAP_SCALE,seeded,distance,passable,tileAt} from './world.js?build=portfolio-demo-shoreline-127';
-import {PATROL_POOLS,balancePatrolPack} from './enemy-mix.js?build=portfolio-demo-shoreline-127';
+import {REGIONS,MAPS,MAP_SCALE,seeded,distance,passable,tileAt} from './world.js?build=portfolio-demo-inventory-128';
+import {PATROL_POOLS,balancePatrolPack} from './enemy-mix.js?build=portfolio-demo-inventory-128';
 
 export const ROAM_ACTIVATE_RADIUS=22;
 const forest=REGIONS.forest;

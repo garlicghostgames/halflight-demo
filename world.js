@@ -1,11 +1,11 @@
-import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-shoreline-127';
-import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-shoreline-127';
-import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-shoreline-127';
+import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-inventory-128';
+import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-inventory-128';
+import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-inventory-128';
 import {ASH_REGIONS,ASH_MAPS,ashGateOpen,ashKeyForged} from './demo-absent.js';
 import {ASH_ENEMIES,ASH_RECOVERY} from './demo-absent.js';
-import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './coast-world.js?build=portfolio-demo-shoreline-127';
-import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-shoreline-127';
-import {COAST_ENEMIES,COAST_RECOVERY} from './coast-combat.js?build=portfolio-demo-shoreline-127';
+import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './coast-world.js?build=portfolio-demo-inventory-128';
+import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-inventory-128';
+import {COAST_ENEMIES,COAST_RECOVERY} from './coast-combat.js?build=portfolio-demo-inventory-128';
 
 export const MAP_SCALE = 4;
 export const BAG_LIMIT=16;

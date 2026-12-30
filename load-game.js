@@ -1,5 +1,5 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-shoreline-127';
-import {illustrations as originalIllustrations, titleArt, soundFiles, loadAudio} from './game-assets.js?build=portfolio-demo-shoreline-127';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-inventory-128';
+import {illustrations as originalIllustrations, titleArt, soundFiles, loadAudio} from './game-assets.js?build=portfolio-demo-inventory-128';
 
 const illustrations=[...originalIllustrations,...titleArt.slice(-2),'./ue-cards-skills.png'];
 const byId=id=>document.getElementById(id);
@@ -51,13 +51,13 @@ async function start(){
   // Decode the original sheets first, so retrying a failed image cannot leave
   // an already-initialized character atlas with an empty source.
   await batch(illustrations,loadImage,'Preparing the realms…');
-  await Promise.all([import('./simulation.js?build=portfolio-demo-shoreline-127'),import('./art.js?build=portfolio-demo-shoreline-127').then(a=>a.artReady),document.fonts.ready]);
+  await Promise.all([import('./simulation.js?build=portfolio-demo-inventory-128'),import('./art.js?build=portfolio-demo-inventory-128').then(a=>a.artReady),document.fonts.ready]);
   const missing=[...document.querySelectorAll('link[rel="stylesheet"]')].some(link=>!link.sheet);
   if(missing)throw Error('Menu styles unavailable');
   finished=loaded.size+1;
   await batch(startupSounds,loadAudio,'Loading music and sounds…');
   report('Gathering the heroes…');
-  await import('./client.js?build=portfolio-demo-shoreline-127');
+  await import('./client.js?build=portfolio-demo-inventory-128');
   await frame();await frame();
   report('Ready',1);
   await frame();

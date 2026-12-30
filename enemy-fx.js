@@ -82,7 +82,7 @@ export function recoveryArc(c,e,p,now){
   c.fillStyle='#fbf7e5';c.fillRect(Math.round(r*Math.cos(a1))-1,Math.round(r*.52*Math.sin(a1))-1,2,2);
   c.restore();
 }
-import {drawForestHD} from './ue-enemy.js?build=portfolio-demo-shoreline-127';
+import {drawForestHD} from './ue-enemy.js?build=portfolio-demo-inventory-128';
 export function drawFoe(c,e,index,image,t,now,density=1,simplified=false){
   const boss=index===7,air=index===2||index===3;
   const frozen=e.frozen>now,rooted=e.rooted>now;

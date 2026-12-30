@@ -1,4 +1,4 @@
-import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-shoreline-127';
+import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-inventory-128';
 // Chapter II is authored directly in walking units. Each polyline doubles as
 // a route for placing breakables, so every pier and side path has a purpose.
 const at=(x,y)=>({x,y});

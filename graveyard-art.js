@@ -1,6 +1,6 @@
 // One shared texture contains the chapel masonry, graves, ground
 // shadows, inlays and foliage. Contacts use the same footprints as world.js.
-import {REST,GRAVE_SITES} from './grave-layout.js?build=portfolio-demo-shoreline-127';
+import {REST,GRAVE_SITES} from './grave-layout.js?build=portfolio-demo-inventory-128';
 let sheet=null;
 export const graveReady=typeof Image==='undefined'?Promise.resolve(false):
  (async()=>{const sprite=new Image();sprite.decoding='async';

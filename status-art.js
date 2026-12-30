@@ -1,7 +1,7 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-shoreline-127';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-inventory-128';
 // Atlas rows and seal indices follow Tools/StatusHD.mjs. The entire combat
 // overlay is baked. No sprite emits particles, allocates gradients or owns a clock.
-import {DURATION} from './afflictions.js?build=portfolio-demo-shoreline-127';
+import {DURATION} from './afflictions.js?build=portfolio-demo-inventory-128';
 const keys=['bleeding','fractured','staggered','burning','chilled','frozen','shocked','poisoned','rooted','drenched','exposed','weakened','unstable','slowed','rot','strengthened'];
 const index=Object.fromEntries(keys.map((name,i)=>[name,i]));
 const colors=['#ff7586','#ffb35a','#ffcf50','#ff9555','#cbeaff','#70ecff','#ffef54','#a4ee60','#63efae','#7cc8ff','#ffe68f','#da9cff','#ff93fb','#87eada','#dbd471','#ffb767','#cadbf4','#ffc176'];

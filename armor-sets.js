@@ -1,5 +1,5 @@
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-shoreline-127';
-import {DEFAULT_WEAPONS,LOOT_WEAPONS,WEAPONS,SET_WEAPON_FAMILIES} from './weapons.js?build=portfolio-demo-shoreline-127';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-inventory-128';
+import {DEFAULT_WEAPONS,LOOT_WEAPONS,WEAPONS,SET_WEAPON_FAMILIES} from './weapons.js?build=portfolio-demo-inventory-128';
 
 export const ARMOR_SLOTS=Object.freeze(['helmet','chest','gloves','boots']);
 const stats=(power,guard,vital)=>Object.freeze({power,guard,vital});

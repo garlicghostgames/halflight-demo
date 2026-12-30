@@ -1,4 +1,4 @@
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-shoreline-127';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-inventory-128';
 
 export const CAMERA_ZOOM=1.65;
 

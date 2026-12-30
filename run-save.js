@@ -1,5 +1,5 @@
-import {seeded,CLASSES} from './world.js?build=portfolio-demo-shoreline-127';
-import {migrateProjectileCaps} from './simulation.js?build=portfolio-demo-shoreline-127';
+import {seeded,CLASSES} from './world.js?build=portfolio-demo-inventory-128';
+import {migrateProjectileCaps} from './simulation.js?build=portfolio-demo-inventory-128';
 const VERSION=1,RULESET='halflight-demo-run-121',MAX=8*1024*1024;
 const fail=message=>{throw new Error(message)};
 const assert=(condition,message='Invalid expedition save.')=>{if(!condition)fail(message)};
