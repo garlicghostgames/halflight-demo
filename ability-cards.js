@@ -1,10 +1,10 @@
-import {permanentValue} from './meta-ranks.js?build=portfolio-demo-inventory-128';
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-inventory-128';
+import {permanentValue} from './meta-ranks.js?build=portfolio-demo-ornate-129';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-ornate-129';
 import {ashMelee} from './demo-absent.js';
 // Universal triggered abilities. This module has no connection to transport or UI;
 // authoritative simulation injects its normal combat primitives below.
-import {distance,angle,clamp,passable,projectilePassable} from './world.js?build=portfolio-demo-inventory-128';
-import {coastMelee} from './coast-combat.js?build=portfolio-demo-inventory-128';
+import {distance,angle,clamp,passable,projectilePassable} from './world.js?build=portfolio-demo-ornate-129';
+import {coastMelee} from './coast-combat.js?build=portfolio-demo-ornate-129';
 
 const card=(id,name,color,trigger,baseCooldown,description)=>Object.freeze({id,name,color,kind:id,step:12,unit:'% power',classId:null,ability:true,trigger,baseCooldown,description});
 export const ABILITY_CARDS=Object.freeze([

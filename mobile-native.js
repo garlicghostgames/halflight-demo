@@ -1,4 +1,4 @@
-import {installMobileInventory} from './mobile-inventory.js?build=portfolio-demo-inventory-128';
+import {installMobileInventory} from './mobile-inventory.js?build=portfolio-demo-ornate-129';
 /* A dedicated touch-first navigation shell. The original authoritative nodes
    move, not clone: their IDs, handlers, forms, state and accessible labels
    remain the same. Desktop receives the exact original DOM when unmounted. */

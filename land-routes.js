@@ -1,5 +1,5 @@
-import {MAPS,passable,projectilePassable} from './world.js?build=portfolio-demo-inventory-128';
-import {roamSameRoom} from './roaming.js?build=portfolio-demo-inventory-128';
+import {MAPS,passable,projectilePassable} from './world.js?build=portfolio-demo-ornate-129';
+import {roamSameRoom} from './roaming.js?build=portfolio-demo-ornate-129';
 
 // A pack shares a reverse search from its target instead of running a full
 // pathfinder per monster. Only blocked approaches need a field. Flood one

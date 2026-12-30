@@ -1,5 +1,5 @@
-import {drawFloorAttack} from './arena-art.js?build=portfolio-demo-inventory-128';
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-inventory-128';
+import {drawFloorAttack} from './arena-art.js?build=portfolio-demo-ornate-129';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-ornate-129';
 
 // Gameplay, guest movement and the projected warning layer share these bounds.
 export const entranceSeconds=3.2;

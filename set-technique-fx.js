@@ -1,6 +1,6 @@
-import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-inventory-128';
-import {WEAPONS} from './weapons.js?build=portfolio-demo-inventory-128';
-import {CLASSES} from './world.js?build=portfolio-demo-inventory-128';
+import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-ornate-129';
+import {WEAPONS} from './weapons.js?build=portfolio-demo-ornate-129';
+import {CLASSES} from './world.js?build=portfolio-demo-ornate-129';
 
 // Events carry source and target in world coordinates. Project every frame so
 // the shapes stay on the battlefield if the camera moves during an attack.

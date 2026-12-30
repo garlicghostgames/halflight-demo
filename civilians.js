@@ -1,4 +1,4 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-inventory-128';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-ornate-129';
 // Civilian sprites are independent of the hero frame atlases. Draw each set
 // of eight frames once. Feet stay planted while hands and accessories move.
 const frames=new Map(), ink='#100f22';
