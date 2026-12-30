@@ -189,3 +189,71 @@ html[data-mobile-native=true] #controls .mn-settings-pages #reset-bindings{min-h
  html[data-mobile-native=true] #pack .mn-pack-pages .character-card canvas{width:51px!important;height:44px!important}
  html[data-mobile-native=true] #pack .mn-pack-nav .mn-tab{flex-direction:row}
 }
+
+/* Mobile polish: breathing room at the edges, shorter content without
+   reducing interactive controls below a comfortable fingertip target. */
+html[data-mobile-native=true]{--mn-edge:clamp(14px,4.3vw,20px);--mn-bottom:58px}
+html[data-mobile-native=true] #front{padding-bottom:calc(var(--mn-bottom) + env(safe-area-inset-bottom) + 20px)!important}
+html[data-mobile-native=true] .mn-topbar{padding-inline:4px;margin:5px 0 0;border:1px solid #705f46;border-radius:6px}
+html[data-mobile-native=true] .mn-settings{min-width:44px;min-height:44px}
+html[data-mobile-native=true] .mn-bottom-nav{left:max(var(--mn-edge),env(safe-area-inset-left));right:max(var(--mn-edge),env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));min-height:var(--mn-bottom);padding:4px;border:1px solid #aa8a56;border-radius:8px;gap:2px}
+html[data-mobile-native=true] .mn-tab{min-height:44px;padding:3px 2px!important;gap:2px}
+html[data-mobile-native=true] .mn-tab svg{width:20px;height:20px}
+html[data-mobile-native=true] .mn-page-heading{padding:4px 0;gap:2px}
+html[data-mobile-native=true] .mn-page-heading h2{font-size:19px}
+html[data-mobile-native=true] .mn-page-heading p{font-size:11px}
+html[data-mobile-native=true] #front #front-play .mn-page:not([hidden]){gap:7px}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero{min-height:173px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero-copy{padding:12px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero-copy h2{font-size:27px!important}
+html[data-mobile-native=true] #front #start-panel button{min-height:44px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-card,html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-art{min-height:94px!important}
+html[data-mobile-native=true] #front #front-play .mn-page #difficulty-picks button{min-height:58px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks{grid-auto-rows:76px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks button{min-height:72px!important}
+html[data-mobile-native=true] #front .meta-tile,html[data-mobile-native=true] #front .card-library-tile{min-height:102px!important}
+html[data-mobile-native=true] #pack{padding-bottom:calc(var(--mn-bottom) + env(safe-area-inset-bottom) + 16px)!important}
+html[data-mobile-native=true] #pack>header{margin:5px var(--mn-edge) 0!important;border:1px solid var(--mn-line)!important;border-radius:6px;min-height:46px;padding-right:50px!important}
+html[data-mobile-native=true] #pack>header #pack-title{font-size:18px!important}
+html[data-mobile-native=true] #pack>header #close-pack{width:44px!important;height:44px!important;min-width:44px!important;top:0!important}
+html[data-mobile-native=true] #pack .mn-pack-pages{padding:6px var(--mn-edge) 14px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .character-card{min-height:67px!important;padding:6px!important;gap:9px}
+html[data-mobile-native=true] #pack .mn-pack-pages .character-card canvas{width:65px!important;height:55px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .worn-item{min-height:57px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-items>*{height:56px!important;min-height:50px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-items .item-icon{width:34px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-sort{min-height:44px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail{grid-template-columns:54px minmax(0,1fr)!important;gap:4px 6px!important;padding:6px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .inspection-art{height:52px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail h3{font-size:18px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions{bottom:calc(var(--mn-bottom) + max(7px,env(safe-area-inset-bottom)));gap:4px!important;padding:4px!important;flex-wrap:wrap!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions button{min-height:44px!important;flex:1 1 0;min-width:0;white-space:nowrap;font-size:12px!important;padding-inline:4px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions .ring-choice{flex-basis:100%}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions .discard[data-inline-confirm]{background:#65451b!important;color:#fff0b3!important;border-color:#edbf65!important;box-shadow:inset 0 0 0 1px #f1cd77}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .stat-list div{min-height:18px!important;font-size:11px!important;line-height:1.25!important;column-gap:4px!important;grid-template-columns:minmax(68px,1fr) repeat(3,minmax(40px,auto))}
+html[data-mobile-native=true] #pack .mn-pack-pages #pack-stats>div{min-height:40px!important;padding:5px!important}
+html[data-mobile-native=true] #pack .mn-build-subnav button{min-height:44px}
+html[data-mobile-native=true] #pack .mn-build-page .guide-row{padding:7px!important;margin-bottom:6px!important}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true]{--mn-edge:clamp(14px,2vw,20px);--mn-bottom:52px}
+ html[data-mobile-native=true] .mn-bottom-nav{padding:2px 4px;min-height:52px}
+ html[data-mobile-native=true] .mn-topbar{margin-top:3px;padding:2px 5px;min-height:33px}
+ html[data-mobile-native=true] .mn-settings{min-height:44px}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero{min-height:150px!important}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-card,html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-art{min-height:80px!important}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks{grid-auto-rows:66px!important}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks button{min-height:64px!important}
+ html[data-mobile-native=true] #pack .mn-pack-pages .character-card{min-height:49px!important}
+ html[data-mobile-native=true] #pack .mn-pack-pages .character-card canvas{width:51px!important;height:44px!important}
+ html[data-mobile-native=true] #pack .mn-pack-pages #bag-items>*{height:50px!important}
+}
+/* Tighten catalogue rows themselves, not only their min-height. */
+html[data-mobile-native=true] #front #card-library .card-library-tile{grid-template-rows:48px minmax(30px,auto) 17px!important;gap:2px!important;padding:4px!important;min-height:108px!important}
+html[data-mobile-native=true] #front #card-library .card-library-art{width:45px!important;height:45px!important}
+html[data-mobile-native=true] #front .meta-grid-uniform .meta-tile{grid-template-rows:42px minmax(27px,auto) 14px 15px!important;gap:2px!important;padding:4px!important;min-height:112px!important}
+html[data-mobile-native=true] #front .meta-grid-uniform .meta-glyph{width:39px!important;height:39px!important}
+html[data-mobile-native=true] #front :is(#meta-panel,#cards-panel,#save-panel) .meta-head h2{font-size:21px!important}
+html[data-mobile-native=true] #front .card-library-heading h3{font-size:18px!important}
+html[data-mobile-native=true] #front .card-library-heading{margin-block:5px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .stat-list div{column-gap:6px!important;grid-template-columns:minmax(68px,1fr) minmax(40px,auto) minmax(40px,auto) minmax(47px,auto)!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions [data-inline-cancel]:not(:disabled){background:#253745!important;color:#f1debc!important;border-color:#776b54!important}

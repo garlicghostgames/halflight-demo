@@ -161,3 +161,37 @@
  #play .health-emblem,#play #experience{width:94px}
 }
 #controls #fullscreen-toggle:not([hidden]){min-height:44px;touch-action:manipulation}
+
+/* Bigger touch surfaces without a wider full-screen HUD. The controls remain
+   independent pointers; all extra target size is actual button geometry. */
+@media (max-width:720px), (max-width:1050px) and (max-height:600px), (pointer:coarse){
+ #play:has(#touch-stick){
+  --tap:clamp(52px,15vw,60px);
+  --primary:calc(var(--tap) + 12px);
+  --stick:clamp(96px,27vw,116px);
+  --touch-gap:10px;
+  --tray:calc(var(--tap) + var(--primary) + var(--touch-gap) + 28px);
+  --context-width:calc(var(--tap) + 10px);
+  --context-gap:8px;
+ }
+ #play #ability-bar .ability:not([hidden]){font-size:12px;gap:3px}
+ #play #ability-bar [data-action=attack]:not([hidden]){font-size:13px}
+ #play #ability-bar .ability svg{width:48%;height:48%}
+ #play #ability-bar .cooldown-text:not(:empty){font-size:14px}
+ #play:has(#touch-stick) :is(#touch-interact,#touch-equip,#touch-salvage):not([hidden]){
+  width:var(--context-width);height:var(--tap);min-height:48px;min-width:0;
+  font-size:12px;touch-action:none;
+ }
+ #play:has(#touch-stick) #touch-equip:not([hidden]){right:calc(var(--right) + var(--context-width) + var(--context-gap))}
+ #play:has(#touch-stick) #touch-salvage:not([hidden]){right:calc(var(--right) + 2 * (var(--context-width) + var(--context-gap)))!important}
+}
+@media (orientation:portrait) and (max-width:350px){
+ #play:has(#touch-stick){--tap:52px;--primary:64px;--stick:96px;--touch-gap:8px}
+ #play #ability-bar .ability:not([hidden]){font-size:11px}
+}
+@media (orientation:landscape) and (max-height:600px){
+ #play:has(#touch-stick){--tap:clamp(50px,14vh,60px);--primary:calc(var(--tap) + 12px);--stick:clamp(92px,24vh,108px);--touch-gap:10px}
+ #play #feed,#play #interact{
+  max-width:calc(100vw - var(--left) - var(--right) - var(--stick) - 3 * var(--tap) - 78px);
+ }
+}

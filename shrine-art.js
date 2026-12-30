@@ -193,7 +193,7 @@ function build(zone){
   return slab;
 }
 
-import {offerings,shrineBase} from './ue-relic.js?build=portfolio-demo-native-123';
+import {offerings,shrineBase} from './ue-relic.js?build=portfolio-demo-polish-124';
 export function prepareShrine(zone){
 
   if(art.has(zone))return art.get(zone);

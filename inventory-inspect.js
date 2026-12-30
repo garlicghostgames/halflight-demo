@@ -1,8 +1,8 @@
 // The cursor can read a different slot without moving the bag's action target.
 // A single tooltip outside the transformed panel stays in viewport coordinates.
-import {CARDS,cardStatLines,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-native-123';
-import {abilityCooldown} from './ability-cards.js?build=portfolio-demo-native-123';
-import {cardPicture} from './card-icons.js?build=portfolio-demo-native-123';
+import {CARDS,cardStatLines,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-polish-124';
+import {abilityCooldown} from './ability-cards.js?build=portfolio-demo-polish-124';
+import {cardPicture} from './card-icons.js?build=portfolio-demo-polish-124';
 const ui=(tag,cls,text)=>{
  const n=document.createElement(tag);n.className=cls;
  if(text!=null)n.textContent=text;

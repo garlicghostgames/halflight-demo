@@ -1,7 +1,7 @@
-import {itemStatus} from './item-status.js?build=portfolio-demo-native-123';
-import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-native-123';
-import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-native-123';
-import {weaponPerformance} from './character-stats.js?build=portfolio-demo-native-123';
+import {itemStatus} from './item-status.js?build=portfolio-demo-polish-124';
+import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-polish-124';
+import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-polish-124';
+import {weaponPerformance} from './character-stats.js?build=portfolio-demo-polish-124';
 // Ground actions use the same eligible pickup radius, not a separate one-tile test.
 export const GROUND_GEAR_REACH=1.72;
 export const inSalvageRange=(hero,drop)=>!!hero&&!!drop&&hero.zone===drop.zone&&Math.hypot(hero.x-drop.x,hero.y-drop.y)<GROUND_GEAR_REACH;

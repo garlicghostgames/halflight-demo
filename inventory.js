@@ -1,18 +1,18 @@
-import {installInspection} from './inventory-inspect.js?build=portfolio-demo-native-123';
-import {ELEMENTS} from './afflictions.js?build=portfolio-demo-native-123';
-import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-native-123';
-import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-native-123';
-import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-native-123';
-import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-native-123';
-export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-native-123';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-native-123';
-import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-native-123';
-import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-native-123';
-import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-native-123';
-import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-native-123';
-import { itemIcon } from './item-art.js?build=portfolio-demo-native-123';
-import {skillCardDetail} from './upgrades.js?build=portfolio-demo-native-123';
-import { weaponPerformance } from './character-stats.js?build=portfolio-demo-native-123';
+import {installInspection} from './inventory-inspect.js?build=portfolio-demo-polish-124';
+import {ELEMENTS} from './afflictions.js?build=portfolio-demo-polish-124';
+import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-polish-124';
+import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-polish-124';
+import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-polish-124';
+import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-polish-124';
+export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-polish-124';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-polish-124';
+import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-polish-124';
+import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-polish-124';
+import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-polish-124';
+import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-polish-124';
+import { itemIcon } from './item-art.js?build=portfolio-demo-polish-124';
+import {skillCardDetail} from './upgrades.js?build=portfolio-demo-polish-124';
+import { weaponPerformance } from './character-stats.js?build=portfolio-demo-polish-124';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,label)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;
@@ -176,12 +176,31 @@ export function createInventory({command,drawHero}){
   confirmNo.type=confirmYes.type='button';confirmNo.onclick=()=>cancel();confirmYes.onclick=()=>approve();
   confirmButtons.append(confirmNo,confirmYes);confirmBox.append(confirmTitle,confirmText,confirmButtons);confirmOverlay.append(confirmBox);root.after(confirmOverlay);
   new MutationObserver(()=>{if(root.hidden&&confirm){confirm=false;syncConfirm();}}).observe(root,{attributes:true,attributeFilter:['hidden']});
-  let confirmKeys={scrap:'F',back:'Esc',primary:'E'};
+  let confirmKeys={scrap:'F',back:'Esc',primary:'E'},inlineConfirm=false;
+  const mobileTouch=()=>document.documentElement.dataset.mobileNative==='true'&&document.documentElement.dataset.inputDevice!=='pad';
+  function clearInline(){if(inlineConfirm){confirm=false;syncConfirm();}}
+  // A different navigation or action cancels the pending touch confirmation;
+  // a tap on Equip merely cancels, rather than performing an unintended swap.
+  root.addEventListener('click',e=>{if(!inlineConfirm||e.target.closest('.discard'))return;
+   const action=e.target.closest('#item-detail .item-actions button');if(!action&&!e.target.closest('button,a,[data-select]'))return;clearInline();if(action){e.preventDefault();e.stopImmediatePropagation();}
+  },true);
+  new MutationObserver(()=>{if(root.hidden||root.dataset.mnPack!=='detail')clearInline();}).observe(root,{attributes:true,attributeFilter:['hidden','data-mn-pack']});
+  new MutationObserver(()=>{if(!mobileTouch())clearInline();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-input-device','data-mobile-native']});
   function syncConfirm(takeFocus=false){
    const open=!!confirm&&current?.id===confirm;
-   confirmOverlay.hidden=!open;
-   root.inert=open;
-   if(open){
+   if(!open)inlineConfirm=false;
+   const inline=open&&inlineConfirm;
+   confirmOverlay.hidden=!open||inline;
+   root.inert=open&&!inline;
+   const button=detail.querySelector('.discard');
+   if(button&&(inline||button.hasAttribute('data-inline-confirm'))){button.toggleAttribute('data-inline-confirm',!!inline);button.textContent=inline?'Confirm · '+salvageValue(current)+' g':button.dataset.salvageLabel??button.textContent;if(inline)button.setAttribute('aria-label','Confirm salvage '+current.name+' for '+salvageValue(current)+' gold');else button.removeAttribute('aria-label');}
+   // Keep an explicit, same-size escape hatch next to the armed button.
+   const alternatives=[...detail.querySelectorAll('.item-actions .gold')];
+   for(let i=0;i<alternatives.length;i++){const alt=alternatives[i];
+    if(inline&&!alt.hasAttribute('data-inline-cancel')){alt.dataset.inlineCancel=alt.textContent;alt.dataset.inlineDisabled=String(alt.disabled);if(i===0){alt.textContent='Cancel';alt.disabled=false;}else alt.disabled=true;}
+    else if(!inline&&alt.hasAttribute('data-inline-cancel')){alt.textContent=alt.dataset.inlineCancel;alt.disabled=alt.dataset.inlineDisabled==='true';delete alt.dataset.inlineCancel;delete alt.dataset.inlineDisabled;}
+   }
+   if(open&&!inline){
     confirmText.textContent='Salvage '+current.name+' for '+salvageValue(current)+' gold?';
     const touch=mobilePack()&&document.documentElement.dataset.inputDevice!=='pad'&&matchMedia('(pointer:coarse)').matches; confirmYes.textContent=(touch?'':confirmKeys.scrap+'  ')+'Confirm salvage';confirmNo.textContent=(touch?'':confirmKeys.back+'  ')+'Keep item';
     if(takeFocus)confirmNo.focus({preventScroll:true});
@@ -213,7 +232,8 @@ export function createInventory({command,drawHero}){
   const first=()=>$('bag-items').querySelector('button')||gear.querySelector('button');
   const equipped=slot=>pack.equipment[slot]??null;
   function select(button,force=false){
-    if(!button||(!force&&(confirm||selection===button.dataset.select)))return;
+    if(!button||(!force&&((confirm&&!inlineConfirm)||selection===button.dataset.select)))return;
+    if(inlineConfirm)clearInline();
     selectedButton()?.setAttribute('aria-pressed','false');
     selection=button.dataset.select;button.setAttribute('aria-pressed','true');
     if(button.parentElement===bag)activeIndex=Number(button.dataset.index);
@@ -299,12 +319,16 @@ export function createInventory({command,drawHero}){
     if(current.slot==='ring1'&&pack.equipment[slot]&&ringScore(current)<ringScore(pack.equipment[slot])){status('Not a net ring upgrade. Choose Ring 1 or Ring 2 manually to swap anyway.');return;}
     send('equip',slot);
   }
-  function salvage(){
+  function salvageFromButton(e){
+    if(inlineConfirm){if(e.detail!==0||e.pointerType==='touch')approve();return;}
+    salvage(mobileTouch()&&e.detail!==0);
+  }
+  function salvage(inline=false){
     if(!gift.hidden||busy||shopping||confirm||!current||current.potion||!selection?.startsWith('bag-'))return;cards.clear();
     if(submitted?.id===current.id&&performance.now()<submitted.until)return;
-    confirm=current.id;
+    confirm=current.id;inlineConfirm=inline;
     restoreButton=document.activeElement?.matches('.discard')?'discard':'';
-    syncConfirm(true);
+    syncConfirm(!inlineConfirm);
   }
   function approve(){
     if(!confirm||confirm!==current?.id||busy)return;
@@ -391,7 +415,7 @@ export function createInventory({command,drawHero}){
       equip.disabled=!!locked;footer.append(equip);
     }
     if(!locked)detail.append(comparison);
-    footer.append(action('Salvage • '+salvageValue(item)+' g',salvage,'discard'));
+    const salvageAction=action('Salvage • '+salvageValue(item)+' g',salvageFromButton,'discard');salvageAction.dataset.salvageLabel=salvageAction.textContent;footer.append(salvageAction);
     detail.append(footer);
   }
   const gift=$('gift'),amount=$('gift-amount'),give=$('give-gold'),layout=root.querySelector('.pack-layout');
@@ -528,7 +552,7 @@ export function createInventory({command,drawHero}){
     const oldScroll=root.scrollTop,detailScroll=inspection.scrollTop;
     const onAction=detail.contains(active)&&!open;
     const actionSelector=onAction?(active.matches('.discard')?'.discard':active.dataset.ring?'[data-ring="'+active.dataset.ring+'"]':'.gold:not(:disabled)'):null;
-    const oldConfirm=confirm;
+    const oldConfirm=confirm,oldInline=inlineConfirm;
     if(open||view!==lastView){confirm=false;syncConfirm();}
     lastView=view;
     const list=shopping?stockFor(me.classId,pack.shopSeed,pack.equipment):orderedBag(stackedBag(pack.bag),sort);
@@ -553,7 +577,7 @@ export function createInventory({command,drawHero}){
     const prior=!keepCell&&[...root.querySelectorAll('[data-select]')].find(b=>b.dataset.select===old);
     const next=prior||bag.querySelectorAll('button')[Math.min(activeIndex,list.length-1)]||first();
     select(next,true);
-    if(!open&&oldConfirm&&oldConfirm===current?.id&&!shopping){confirm=oldConfirm;}syncConfirm(!!confirm);
+    if(!open&&oldConfirm&&oldConfirm===current?.id&&!shopping){confirm=oldConfirm;inlineConfirm=oldInline&&mobileTouch()&&root.dataset.mnPack==='detail';}syncConfirm(!!confirm&&!inlineConfirm);
     if(submitted?.previous&&pack.equipment[submitted.slot]?.id===submitted.id){
       const i=list.findIndex(item=>item.id===submitted.previous.id);
       if(i>=0&&!shopping)status(submitted.previous.name+' returned to backpack · slot '+(i+1));

@@ -1,8 +1,8 @@
-import {installMobileNative} from './mobile-native.js?build=portfolio-demo-native-123';
-import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-native-123';
-import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-native-123';
+import {installMobileNative} from './mobile-native.js?build=portfolio-demo-polish-124';
+import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-polish-124';
+import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-polish-124';
 const mobileBudget=useMobileBudget();
-import './ue-glyphs.js?build=portfolio-demo-native-123';
+import './ue-glyphs.js?build=portfolio-demo-polish-124';
 // Legacy icons remain a fallback when an HD card atlas fails on the browser.
 document.addEventListener('error',ev=>{
  const img=ev.target;
@@ -13,52 +13,52 @@ document.addEventListener('error',ev=>{
  for(const [k,v] of Object.entries(values))img.setAttribute(k,v);
  img.setAttribute('href',cover);
 },true);
-import {syncStatusHUD} from './status-art.js?build=portfolio-demo-native-123';
-import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-native-123';
-import {createRestoration} from './restoration.js?build=portfolio-demo-native-123';
-import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-native-123';
-import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-native-123';
-import {titleScenes} from './title-scenes.js?build=portfolio-demo-native-123';
-import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-native-123';
-import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-native-123';
-import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-native-123';
-import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-native-123';
-import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-native-123';
-import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-native-123';
-import {healingTarget} from './healing-target.js?build=portfolio-demo-native-123';
-import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-native-123';
-import {createSaveManager} from './save-ui.js?build=portfolio-demo-native-123';
-import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-native-123';
-import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-native-123';
-import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-native-123';
-import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-native-123';
-import { migrateStorage } from './branding.js?build=portfolio-demo-native-123';
-import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-native-123';
-import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-native-123';
+import {syncStatusHUD} from './status-art.js?build=portfolio-demo-polish-124';
+import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-polish-124';
+import {createRestoration} from './restoration.js?build=portfolio-demo-polish-124';
+import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-polish-124';
+import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-polish-124';
+import {titleScenes} from './title-scenes.js?build=portfolio-demo-polish-124';
+import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-polish-124';
+import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-polish-124';
+import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-polish-124';
+import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-polish-124';
+import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-polish-124';
+import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-polish-124';
+import {healingTarget} from './healing-target.js?build=portfolio-demo-polish-124';
+import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-polish-124';
+import {createSaveManager} from './save-ui.js?build=portfolio-demo-polish-124';
+import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-polish-124';
+import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-polish-124';
+import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-polish-124';
+import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-polish-124';
+import { migrateStorage } from './branding.js?build=portfolio-demo-polish-124';
+import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-polish-124';
+import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-polish-124';
 import { drawCampaignArt } from './demo-absent.js';
-import { drawBindings } from './controller-map.js?build=portfolio-demo-native-123';
-import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-native-123';
-import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-native-123';
-import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-native-123';
-import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-native-123';
-import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-native-123';
-import * as art from './art.js?build=portfolio-demo-native-123';
-import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-native-123';
-import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-native-123';
-import { itemIcon } from './item-art.js?build=portfolio-demo-native-123';
-import { weaponFor } from './weapons.js?build=portfolio-demo-native-123';
-import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-native-123';
-import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-native-123';
-import { setScoreScene } from './music.js?build=portfolio-demo-native-123';
-import { scoreScene } from './score.js?build=portfolio-demo-native-123';
-import { bossRead } from './morcant.js?build=portfolio-demo-native-123';
-import { floorName } from './arena.js?build=portfolio-demo-native-123';
+import { drawBindings } from './controller-map.js?build=portfolio-demo-polish-124';
+import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-polish-124';
+import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-polish-124';
+import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-polish-124';
+import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-polish-124';
+import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-polish-124';
+import * as art from './art.js?build=portfolio-demo-polish-124';
+import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-polish-124';
+import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-polish-124';
+import { itemIcon } from './item-art.js?build=portfolio-demo-polish-124';
+import { weaponFor } from './weapons.js?build=portfolio-demo-polish-124';
+import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-polish-124';
+import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-polish-124';
+import { setScoreScene } from './music.js?build=portfolio-demo-polish-124';
+import { scoreScene } from './score.js?build=portfolio-demo-polish-124';
+import { bossRead } from './morcant.js?build=portfolio-demo-polish-124';
+import { floorName } from './arena.js?build=portfolio-demo-polish-124';
 import { saintRead } from './demo-absent.js';
-import { widowRead } from './coast-combat.js?build=portfolio-demo-native-123';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-native-123';
-import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-native-123';
-import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-native-123';
-import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-native-123';
+import { widowRead } from './coast-combat.js?build=portfolio-demo-polish-124';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-polish-124';
+import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-polish-124';
+import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-polish-124';
+import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-polish-124';
 
 const { createView, drawHero, drawMap, mapPoints }=art;
 
@@ -289,7 +289,7 @@ async function connect(){
   const info=await getNetworkInfo();
   if(selected!==session)return;
   if(info.browserHost){
-    const engine=await import('./simulation.js?build=portfolio-demo-native-123');
+    const engine=await import('./simulation.js?build=portfolio-demo-polish-124');
     if(selected!==session)return;
     events=new BrowserHostTransport({
       session:selected,request:api,engine,unrealLoadout:metaProfile.unlockedAbilityCards??[],unrealRanks:metaProfile.ranks,waitForLevel:true,onLevelStart:room=>beginLevelLoad(chapterIndex(room)),
@@ -804,7 +804,7 @@ async function startSolo(event){
  pending=true;updateSoloStart();frontError.textContent='';unlockSound();mobileFullscreen.enter(event);
  try{const load=beginLevelLoad(selectedChapter);await load.painted;
  await metaQueue;await difficultyQueue;if(levelLoad!==load)return;
- metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-native-123');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
+ metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-polish-124');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
  catch(error){resetSession();frontError.textContent='Could not start solo: '+error.message;}
  finally{pending=false;updateSoloStart();refreshMetaUI();}
 }
@@ -853,7 +853,7 @@ $('resume-expedition').onclick=async event=>{
   const {run,ownerId}=decodeRunSave(savedRun,{kind:runSlotKind});
   const load=beginLevelLoad(run.chapter-1);await load.painted;await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
   if(levelLoad!==load)throw new Error('Loading interrupted.');
-  const engine=await import('./simulation.js?build=portfolio-demo-native-123');
+  const engine=await import('./simulation.js?build=portfolio-demo-polish-124');
   session={id:ownerId,solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});
   events.suspended=true;events.resumeSolo(run);
   const host=events;host.sendSnapshots(performance.now(),true);

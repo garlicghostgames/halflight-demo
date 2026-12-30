@@ -1,10 +1,10 @@
 // A low-resolution, perspective painting of the actual overworld. The two
 // exposures are prepared once. Only the light front and actors animate.
-import {diorama} from './ue-diorama.js?build=portfolio-demo-native-123';
-import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-native-123';
-import {restorationGate} from './temple-gates.js?build=portfolio-demo-native-123';
-import {enemySprite} from './art.js?build=portfolio-demo-native-123';
-import {hash} from './terrain.js?build=portfolio-demo-native-123';
+import {diorama} from './ue-diorama.js?build=portfolio-demo-polish-124';
+import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-polish-124';
+import {restorationGate} from './temple-gates.js?build=portfolio-demo-polish-124';
+import {enemySprite} from './art.js?build=portfolio-demo-polish-124';
+import {hash} from './terrain.js?build=portfolio-demo-polish-124';
 
 const {sin,cos,floor,round,min,max,abs,sqrt,PI,hypot}=Math,TAU=PI*2;
 const clamp=x=>min(1,max(0,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
