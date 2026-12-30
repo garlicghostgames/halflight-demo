@@ -285,3 +285,11 @@
  .mini-upgrade-rank{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.upgrade-card{transition:none}}
+
+/* Scoped chain/bounce labels in the limited demo. */
+.card-effect-tag{display:inline-block;margin:0 5px 3px 0;vertical-align:baseline;font:600 9px/1.15 system-ui;color:var(--card-color,#e2dac9);border:1px solid currentColor;border-radius:2px;background:#101715bb;padding:2px 4px;text-transform:uppercase;letter-spacing:.02em}
+
+/* Preserve the library's world of cards, not the menu header, through unlocks. */
+#front #cards-panel{overflow-anchor:none}
+#front #card-library .card-library-tile[data-catalog-focus]:focus{outline:2px solid #9cecef;outline-offset:-3px}
+.card-library-action-spacer{visibility:hidden;pointer-events:none;flex-shrink:0}

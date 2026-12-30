@@ -323,7 +323,7 @@ body:has(#front:not([hidden]))::before{
 #front #front-play[data-chapters=party] .campaign-card[aria-pressed=true]{opacity:1}
 #front #front-play[data-chapters=party] .campaign-card[data-available=true]:disabled{opacity:.9}
 #front #front-play:is([data-chapters=solo],[data-chapters=party]) .campaign-heading h2{font-size:clamp(22px,1.85vw,38px)}
-#front #front-play:is([data-chapters=solo],[data-chapters=party]) .difficulty-section{order:2;border:0;border-top:1px solid #cba45d52;margin:12px 0 0;padding:12px 0 0}
+#front #front-play:is([data-chapters=solo],[data-chapters=party]) .difficulty-section{order:-1;border:0;border-bottom:1px solid #cba45d52;margin:0 0 12px;padding:0 0 12px}
 #front #front-play #chapter-actions{order:3}
 @media(min-width:1000px){
  #front #front-play[data-chapters=solo]{grid-template-columns:minmax(0,1fr);width:min(100%,1740px);align-self:center;margin-inline:auto}

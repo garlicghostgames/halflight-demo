@@ -1,8 +1,9 @@
-import {installMobileNative} from './mobile-native.js?build=portfolio-demo-polish-124';
-import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-polish-124';
-import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-polish-124';
+import {installMenuFeedback} from './menu-feedback.js';
+import {installMobileNative} from './mobile-native.js?build=portfolio-demo-title-126';
+import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-title-126';
+import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-title-126';
 const mobileBudget=useMobileBudget();
-import './ue-glyphs.js?build=portfolio-demo-polish-124';
+import './ue-glyphs.js?build=portfolio-demo-title-126';
 // Legacy icons remain a fallback when an HD card atlas fails on the browser.
 document.addEventListener('error',ev=>{
  const img=ev.target;
@@ -13,52 +14,52 @@ document.addEventListener('error',ev=>{
  for(const [k,v] of Object.entries(values))img.setAttribute(k,v);
  img.setAttribute('href',cover);
 },true);
-import {syncStatusHUD} from './status-art.js?build=portfolio-demo-polish-124';
-import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-polish-124';
-import {createRestoration} from './restoration.js?build=portfolio-demo-polish-124';
-import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-polish-124';
-import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-polish-124';
-import {titleScenes} from './title-scenes.js?build=portfolio-demo-polish-124';
-import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-polish-124';
-import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-polish-124';
-import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-polish-124';
-import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-polish-124';
-import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-polish-124';
-import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-polish-124';
-import {healingTarget} from './healing-target.js?build=portfolio-demo-polish-124';
-import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-polish-124';
-import {createSaveManager} from './save-ui.js?build=portfolio-demo-polish-124';
-import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-polish-124';
-import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-polish-124';
-import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-polish-124';
-import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-polish-124';
-import { migrateStorage } from './branding.js?build=portfolio-demo-polish-124';
-import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-polish-124';
-import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-polish-124';
+import {syncStatusHUD} from './status-art.js?build=portfolio-demo-title-126';
+import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-title-126';
+import {createRestoration} from './restoration.js?build=portfolio-demo-title-126';
+import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-title-126';
+import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-title-126';
+import {titleScenes} from './title-scenes.js?build=portfolio-demo-title-126';
+import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-title-126';
+import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-title-126';
+import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-title-126';
+import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-title-126';
+import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-title-126';
+import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-title-126';
+import {healingTarget} from './healing-target.js?build=portfolio-demo-title-126';
+import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-title-126';
+import {createSaveManager} from './save-ui.js?build=portfolio-demo-title-126';
+import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-title-126';
+import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-title-126';
+import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-title-126';
+import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-title-126';
+import { migrateStorage } from './branding.js?build=portfolio-demo-title-126';
+import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-title-126';
+import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-title-126';
 import { drawCampaignArt } from './demo-absent.js';
-import { drawBindings } from './controller-map.js?build=portfolio-demo-polish-124';
-import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-polish-124';
-import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-polish-124';
-import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-polish-124';
-import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-polish-124';
-import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-polish-124';
-import * as art from './art.js?build=portfolio-demo-polish-124';
-import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-polish-124';
-import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-polish-124';
-import { itemIcon } from './item-art.js?build=portfolio-demo-polish-124';
-import { weaponFor } from './weapons.js?build=portfolio-demo-polish-124';
-import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-polish-124';
-import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-polish-124';
-import { setScoreScene } from './music.js?build=portfolio-demo-polish-124';
-import { scoreScene } from './score.js?build=portfolio-demo-polish-124';
-import { bossRead } from './morcant.js?build=portfolio-demo-polish-124';
-import { floorName } from './arena.js?build=portfolio-demo-polish-124';
+import { drawBindings } from './controller-map.js?build=portfolio-demo-title-126';
+import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-title-126';
+import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-title-126';
+import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-title-126';
+import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-title-126';
+import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-title-126';
+import * as art from './art.js?build=portfolio-demo-title-126';
+import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-title-126';
+import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-title-126';
+import { itemIcon } from './item-art.js?build=portfolio-demo-title-126';
+import { weaponFor } from './weapons.js?build=portfolio-demo-title-126';
+import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-title-126';
+import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-title-126';
+import { setScoreScene } from './music.js?build=portfolio-demo-title-126';
+import { scoreScene } from './score.js?build=portfolio-demo-title-126';
+import { bossRead } from './morcant.js?build=portfolio-demo-title-126';
+import { floorName } from './arena.js?build=portfolio-demo-title-126';
 import { saintRead } from './demo-absent.js';
-import { widowRead } from './coast-combat.js?build=portfolio-demo-polish-124';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-polish-124';
-import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-polish-124';
-import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-polish-124';
-import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-polish-124';
+import { widowRead } from './coast-combat.js?build=portfolio-demo-title-126';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-title-126';
+import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-title-126';
+import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-title-126';
+import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-title-126';
 
 const { createView, drawHero, drawMap, mapPoints }=art;
 
@@ -123,6 +124,10 @@ let minimapExpanded=false;
 let padInput={},padStatus='',activePad=-1,padReady=false,gamepadAvailable=true,lastPadNavigation=0;
 const lastPadTokens=new Map();
 const invite=null;
+let draftRoute='home';
+const lastHeroKey='halflight-demo-last-confirmed-hero';
+const rememberHero=id=>{try{if(id)localStorage.setItem(lastHeroKey,id);}catch{}};
+const rememberedHero=()=>{try{const id=localStorage.getItem(lastHeroKey);return Object.hasOwn(CLASSES,id)&&classUnlocked(classProgress,id)?id:'';}catch{return '';}};
 if(invite)roomCode.value=invite.slice(0,6).toUpperCase();
 const savedName=validatePlayerName(preference.name);
 meName.value=savedName.ok&&savedName.name.toLowerCase()!=='pilgrim'?savedName.name:'';
@@ -148,10 +153,76 @@ const hudCounters=Object.fromEntries([['gold','party-gold'],['pending','lightsha
 // Retain the illustrated catalogs while their owner, balance and
 // unlock state are unchanged. Re-evaluate immediately after every purchase.
 const catalogStamp=new WeakMap();
+// A permanent purchase may rebuild the catalog twice (saved and no longer
+// busy). Capture the view at each actual DOM mutation, not across the await,
+// so scrolling away or changing tabs while a save is pending stays respected.
+function preserveCardCatalog(root,mutate){
+ if(!root.childElementCount||root.closest('[hidden]'))return mutate();
+ const selector='.card-library-tile[data-card-id]',oldTiles=[...root.querySelectorAll(selector)];
+ const active=document.activeElement,focused=active?.closest(selector);
+ const role=active?.dataset?.catalogFocus??(active?.matches('.mobile-catalog-preview')?'preview':'buy');
+ const focusedId=focused&&root.contains(focused)?focused.dataset.cardId:null;
+ const page=document.scrollingElement;
+ const scrolls=[];
+ let top=0,bottom=innerHeight;
+ for(let node=root;node;node=node.parentElement){
+   if(node===page||node===document.documentElement||node===document.body)continue;
+   if(!/auto|scroll/.test(getComputedStyle(node).overflowY))continue;
+   if(node.clientHeight<=0)continue;
+   scrolls.push({node,x:node.scrollLeft,y:node.scrollTop});
+   const r=node.getBoundingClientRect();
+   top=Math.max(top,r.top+node.clientTop);bottom=Math.min(bottom,r.top+node.clientTop+node.clientHeight);
+ }
+ if(page)scrolls.push({node:page,x:page.scrollLeft,y:page.scrollTop});
+ const visible=tile=>{const r=tile?.getBoundingClientRect();return !!r&&r.bottom>top&&r.top<bottom&&r.height>0;};
+ const visibleTiles=oldTiles.filter(visible);
+ if(focusedId&&visible(focused)){const idx=visibleTiles.indexOf(focused);if(idx>=0)visibleTiles.splice(idx,1);visibleTiles.unshift(focused);}
+ const anchors=visibleTiles.map(tile=>({id:tile.dataset.cardId,top:tile.getBoundingClientRect().top}));
+ const result=mutate();
+ // Match the mobile search filter before measuring the rebuilt catalogue.
+ root.hfSyncMobileFilter?.();
+ const fresh=[...root.querySelectorAll(selector)],byId=id=>fresh.find(tile=>tile.dataset.cardId===id);
+ // A purchased card no longer has a buy button. Keep keyboard/D-pad focus on
+ // the same tile (or its touch details button) instead of resetting to Cards.
+ if(focusedId&&!active.isConnected&&(document.activeElement===document.body||!document.activeElement)){
+   const original=byId(focusedId),tile=original?.getClientRects().length?original:anchors.map(a=>byId(a.id)).find(t=>t?.getClientRects().length);
+   if(tile){
+     const usable=el=>el&&!el.disabled&&el.getClientRects().length;
+     const buy=tile.querySelector('[data-buy-card]'),preview=tile.querySelector('.mobile-catalog-preview');
+     const target=(role==='preview'&&usable(preview)?preview:null)||(usable(buy)?buy:null)||(usable(preview)?preview:null);
+     if(target)target.focus({preventScroll:true});
+     else{
+       tile.tabIndex=-1;tile.dataset.catalogFocus=role;
+       tile.addEventListener('blur',()=>{delete tile.dataset.catalogFocus;tile.removeAttribute('tabindex');},{once:true});
+       tile.focus({preventScroll:true});
+     }
+   }
+ }
+ // restore after forcing layout: replaceChildren() may temporarily shrink
+ // the document; scroll anchoring/focus may otherwise jump to the header.
+ for(const {node,x,y} of scrolls){
+   if(node.scrollLeft!==x||node.scrollTop!==y)node.scrollTo({left:x,top:y,behavior:'instant'});
+ }
+ const anchor=anchors.find(a=>byId(a.id)?.getClientRects().length),restored=anchor&&byId(anchor.id);
+ if(restored){
+   let delta=restored.getBoundingClientRect().top-anchor.top;
+   for(const {node} of scrolls){
+     if(Math.abs(delta)<.25)break;
+     if(node!==page&&!node.contains(restored))continue;
+     const before=node.scrollTop;
+     node.scrollTo({top:before+delta,left:node.scrollLeft,behavior:'instant'});
+     delta-=node.scrollTop-before;
+   }
+ }
+ return result;
+}
+
 function catalog(root,draw,profile,buy,busy){
  const key=JSON.stringify([profile,busy]);
  if(catalogStamp.get(root)===key&&root.childElementCount)return;
- draw(root,profile,buy,busy);catalogStamp.set(root,key);
+ if(root.id==='card-library')preserveCardCatalog(root,()=>draw(root,profile,buy,busy));
+ else draw(root,profile,buy,busy);
+ catalogStamp.set(root,key);
 }
 function refreshMetaUI(){
  setText('meta-front-balance',metaProfile.balance);
@@ -167,9 +238,7 @@ function refreshMetaUI(){
    if(focused)$('meta-upgrade-list').querySelector('[data-buy-meta="'+focused+'"]:not([disabled])')?.focus({preventScroll:true});
  }
  if(!$('cards-panel').hidden){
-   const focused=document.activeElement?.dataset?.buyCard;
    catalog($('card-library'),renderCardCatalog,metaProfile,purchaseAbilityCard,metaBusy);
-   if(focused)$('card-library').querySelector('[data-buy-card="'+focused+'"]:not([disabled])')?.focus({preventScroll:true});
  }
 }
 function transactMeta(change){
@@ -194,7 +263,7 @@ async function purchaseAbilityCard(id){
  unlockSound();metaBusy=true;
  const result=await transactMeta(p=>buyAbilityUnlock(p,id));metaBusy=false;refreshMetaUI();
  purchaseFeedback(result,'card',id);
- setText('cards-status',result.bought?'Card unlocked for all future expeditions.'+(result.saved?'':' Progress cannot be saved in this browser.'):'Not enough Lightshards or already unlocked.');
+ preserveCardCatalog($('card-library'),()=>setText('cards-status',result.bought?'Card unlocked for all future expeditions.'+(result.saved?'':' Progress cannot be saved in this browser.'):'Not enough Lightshards or already unlocked.'));
 }
 function metaRewardText(packet,profile=metaProfile){
  const r=metaRewardSummary(profile,packet);
@@ -241,13 +310,20 @@ const saveManager=createSaveManager({
    updateSoloStart();refreshMetaUI();roomListKey='';browseRooms();
  }
 });
+let selectionCatalog='',selectionCatalogBusy=false,selectionCatalogScroll=0,selectionCatalogFocus=null;
+function showSelectionCatalog(kind){selectionCatalog=kind;show('front-play',false);show('meta-panel',kind==='boons');show('cards-panel',kind==='cards');setText('meta-status','');setText('cards-status','');syncTitleFlow();refreshMetaUI();window.scrollTo({top:0,behavior:'instant'});$('draft-back').focus({preventScroll:true});}
+async function openSelectionCatalog(kind){if(!inSelection()||state||pending||selectionCatalogBusy||readyPending||classChangePending||metaBusy)return;if(selectionCatalog){showSelectionCatalog(kind);return;}selectionCatalogBusy=true;selectionCatalogScroll=window.scrollY;selectionCatalogFocus=document.activeElement;try{await metaQueue;if(inSelection()&&!state)showSelectionCatalog(kind);}finally{selectionCatalogBusy=false;}}
+async function closeSelectionCatalog(){if(!selectionCatalog||selectionCatalogBusy||metaBusy)return;selectionCatalogBusy=true;$('draft-back').disabled=true;try{await metaQueue;selectionCatalog='';show('front-play',true);show('meta-panel',false);show('cards-panel',false);syncTitleFlow();refreshMetaUI();window.scrollTo({top:selectionCatalogScroll,behavior:'instant'});selectionCatalogFocus?.focus({preventScroll:true});}finally{selectionCatalogBusy=false;$('draft-back').disabled=false;}}
+for(const kind of ['boons','cards']){$('selection-'+kind).onclick=()=>void openSelectionCatalog(kind);$('selection-switch-'+kind).onclick=()=>{if(!selectionCatalogBusy&&!metaBusy)showSelectionCatalog(kind);};}
+function syncTitleFlow(){const tab=!$('meta-panel').hidden?'boons':!$('cards-panel').hidden?'cards':!$('save-panel').hidden?'progress':null;const page=selectionCatalog?'selection-'+selectionCatalog:inSelection()?'characters':choosingChapter()?'chapters':tab||draftRoute;$('front').dataset.draftPage=page;show('draft-main-menu',page==='home');show('draft-upgrade-menu',page==='upgrades');show('draft-subnav',['saved','boons','cards','progress','selection-boons','selection-cards'].includes(page));show('draft-back',true);show('selection-catalog-switch',!!selectionCatalog);setText('draft-back',selectionCatalog?'← Return to characters':'← Back');for(const kind of ['boons','cards'])$('selection-switch-'+kind).setAttribute('aria-pressed',String(selectionCatalog===kind));setText('draft-breadcrumb',({saved:'Single Player · Saved expedition',boons:'Upgrades · Boons',cards:'Upgrades · Cards',progress:'Progress & Saves','selection-boons':'Character selection · Boons','selection-cards':'Character selection · Cards'})[page]||'');}
+function goTitleFlow(route){if(pending||session||isPreparing())return;draftRoute=route;selectFrontTab('play');syncTitleFlow();window.scrollTo({top:0,behavior:'instant'});}
 const frontTabNames=['play','boons','cards','progress'],frontTabIds=['front-play-tab','meta-open','cards-open','save-open'];
 function selectFrontTab(tab,focus=false){
  const active=session||pending||isPreparing()||!frontTabNames.includes(tab)?'play':tab;
  show('front-play',active==='play');show('meta-panel',active==='boons');show('cards-panel',active==='cards');show('save-panel',active==='progress');if(active==='progress')saveManager.open();else saveManager.cancel();
  for(const [i,id] of frontTabIds.entries()){const selected=frontTabNames[i]===active,button=$(id);button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;}
  if(active==='boons'){setText('meta-status','');refreshMetaUI();}else if(active==='cards'){setText('cards-status','');refreshMetaUI();}
- if(focus)$(frontTabIds[frontTabNames.indexOf(active)]).focus({preventScroll:true});
+ syncTitleFlow();if(focus){const page=$('front').dataset.draftPage;$(page==='home'?'draft-single':page==='upgrades'?'draft-boons':'draft-back')?.focus({preventScroll:true});}
  window.scrollTo({top:0,behavior:'instant'});
 }
 for(const [i,id] of frontTabIds.entries()){
@@ -289,7 +365,7 @@ async function connect(){
   const info=await getNetworkInfo();
   if(selected!==session)return;
   if(info.browserHost){
-    const engine=await import('./simulation.js?build=portfolio-demo-polish-124');
+    const engine=await import('./simulation.js?build=portfolio-demo-title-126');
     if(selected!==session)return;
     events=new BrowserHostTransport({
       session:selected,request:api,engine,unrealLoadout:metaProfile.unlockedAbilityCards??[],unrealRanks:metaProfile.ranks,waitForLevel:true,onLevelStart:room=>beginLevelLoad(chapterIndex(room)),
@@ -384,7 +460,7 @@ function resetSession({preserveRun=false}={}){
   campfireVoteId=null;campfireSending=false;
   clearUpgradeReveal();renderedUpgradeId=null;revealedUpgradeLevel=null;upgradeSending=false;
   show('front',true);
-  renderSelectionPage();requestedClass='';classChangePending=false;classUnlockChoice='';show('class-unlock-confirm',false);show('difficulty-clear-reward',false);selectCard('');
+  selectionCatalog='';selectionCatalogBusy=false;draftRoute=preserveRun?'saved':'home';renderSelectionPage();requestedClass='';classChangePending=false;classUnlockChoice='';show('class-unlock-confirm',false);show('difficulty-clear-reward',false);selectCard('');
   setScoreScene('menu');
   setText('front-error','');selectFrontTab('play');selectChapter(DEFAULT_CHAPTER);refreshMetaUI();
 }
@@ -502,7 +578,7 @@ function drawLobby(packet){
 }
 function selectCard(id){
   setText('class-heading',inSelection()?'Choose your class':'Available classes');
-  selectedClass=id;
+  selectedClass=id;if(id&&inSelection()&&classUnlocked(classProgress,id))rememberHero(id);
   updateClassCards();updateSoloStart();previewClass(id||Object.keys(CLASSES)[0]);
 }
 const showMoves=rosterLoops($('class-details'),drawHero,art.drawPreviewEnemy);
@@ -731,7 +807,7 @@ for(const [id,role] of Object.entries(CLASSES)){
     <g class="clear-crest"><path fill="#09261c" stroke="#a3d88d" d="M1 1h16v11l-8 7-8-7Z"/><path fill="#175735" d="M3 3h12v8l-6 5-6-5Z"/><path fill="none" stroke="#75ff9c" stroke-width="2.5" d="m4 9 3 3 7-8"/></g>
     <g class="locked-crest"><path stroke="#101416" stroke-width="5" fill="none" d="M5 10V5l2-2h4l2 2v5"/><path stroke="#afb5b8" stroke-width="2" fill="none" d="M5 10V5l2-2h4l2 2v5"/><path fill="#777f86" stroke="#0a1014" d="M2 8h14v10H2z"/><path fill="#c5c8c5" d="M3 9h12v2H3z"/><path fill="#13202b" d="M8 11h2v5H8z"/></g>
   </svg>`;
-  button.append(portrait,create('span',null,role.name),taken,locked,crest);
+  const mark=create('i','hf-selected-mark','✓');mark.setAttribute('aria-hidden','true');button.append(portrait,create('span',null,role.name),taken,locked,crest,mark);
   button.addEventListener('focus',()=>previewClass(id));
   button.addEventListener('pointerenter',()=>{if(inSelection()&&device!=='pad')previewClass(id);});
   button.addEventListener('click',async()=>{
@@ -797,6 +873,11 @@ for(const mode of partyModes){
  tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();selectPartyMode(e.key==='Home'?'solo':e.key==='End'?'join':partyModes[(partyModes.indexOf(mode)+(e.key==='ArrowLeft'?2:1))%3],true);}});
 }
 selectPartyMode('solo');
+$('draft-single').onclick=()=>{if(pending||session||isPreparing())return;draftRoute='home';selectFrontTab('play');selectPartyMode('solo');selectChapter(DEFAULT_CHAPTER);if(savedRun||!runSlotLoaded||runSlotBusy){goTitleFlow('saved');$('draft-back').focus({preventScroll:true});return;}$('solo-continue').click();};
+$('draft-upgrades').onclick=()=>{goTitleFlow('upgrades');$('draft-boons').focus({preventScroll:true});};$('draft-progress').onclick=()=>{draftRoute='home';selectFrontTab('progress');$('draft-back').focus({preventScroll:true});};
+$('draft-boons').onclick=()=>{draftRoute='upgrades';selectFrontTab('boons');$('draft-back').focus({preventScroll:true});};$('draft-cards').onclick=()=>{draftRoute='upgrades';selectFrontTab('cards');$('draft-back').focus({preventScroll:true});};$('draft-upgrade-back').onclick=()=>goTitleFlow('home');
+$('draft-back').onclick=()=>{if(selectionCatalog){void closeSelectionCatalog();return;}const page=$('front').dataset.draftPage;goTitleFlow(page==='boons'||page==='cards'?'upgrades':'home');};
+$('draft-settings').onclick=()=>openHelp();$('draft-exit').onclick=()=>{$('draft-exit-status').textContent='';$('draft-exit-dialog').showModal();};$('draft-exit-stay').onclick=()=>$('draft-exit-dialog').close();$('draft-exit-close').onclick=()=>{setText('draft-exit-status','If this tab cannot close automatically, close it in your browser.');window.close();};syncTitleFlow();
 meName.addEventListener('input',()=>{meName.removeAttribute('aria-invalid');frontError.textContent='';});
 meName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();enter(partyMode,roomCode.value);}});
 async function startSolo(event){
@@ -804,7 +885,7 @@ async function startSolo(event){
  pending=true;updateSoloStart();frontError.textContent='';unlockSound();mobileFullscreen.enter(event);
  try{const load=beginLevelLoad(selectedChapter);await load.painted;
  await metaQueue;await difficultyQueue;if(levelLoad!==load)return;
- metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-polish-124');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
+ metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-title-126');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
  catch(error){resetSession();frontError.textContent='Could not start solo: '+error.message;}
  finally{pending=false;updateSoloStart();refreshMetaUI();}
 }
@@ -853,7 +934,7 @@ $('resume-expedition').onclick=async event=>{
   const {run,ownerId}=decodeRunSave(savedRun,{kind:runSlotKind});
   const load=beginLevelLoad(run.chapter-1);await load.painted;await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
   if(levelLoad!==load)throw new Error('Loading interrupted.');
-  const engine=await import('./simulation.js?build=portfolio-demo-polish-124');
+  const engine=await import('./simulation.js?build=portfolio-demo-title-126');
   session={id:ownerId,solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});
   events.suspended=true;events.resumeSolo(run);
   const host=events;host.sendSnapshots(performance.now(),true);
@@ -904,7 +985,7 @@ $('chapter-next').onclick=()=>{
   if(!choosingChapter()||!canChooseChapter()||$('chapter-next').disabled)return;
   if(lobby){void prepareParty('characters');return;}
   soloChoosing=false;soloSelecting=true;
-  renderSelectionPage(true);selectCard('');
+  renderSelectionPage(true);selectCard(rememberedHero());
 };
 function renderSelectionPage(scroll=false){
   const selection=inSelection(),chapters=choosingChapter(),front=$('front-play');
@@ -926,6 +1007,7 @@ function renderSelectionPage(scroll=false){
     $('selection-back').title=host?'Return everyone to chapter selection and clear character choices.':'';
     setText('selection-context',TEMPLES[selectedChapter].land+' · '+difficultyFor(lobby?.difficulty??chapterDifficulties[selectedChapter]).name+(lobby?' · '+(lobby.public?'Public lobby':'Private lobby'):' · Solo expedition'));
   }
+  syncTitleFlow();
   if(scroll){
     if(window.scrollY||window.scrollX)window.scrollTo({top:0,behavior:'instant'});
     // Allow the incoming lobby packet to enable the new step's controls.
@@ -948,6 +1030,7 @@ function setLobbyExit(confirming,focus=false){
   if(device==='pad')centerCursorOn(button);
 }
 function backFromSelection(){
+  if(selectionCatalog){void closeSelectionCatalog();return;}
   if(pending||readyPending||classChangePending)return;
   if(classUnlockChoice){closeClassUnlock();return;}
   if(lobby){
@@ -958,7 +1041,7 @@ function backFromSelection(){
   if(soloSelecting||soloChoosing){
     soloChoosing=soloSelecting;soloSelecting=false;
     selectChapter(selectedChapter);renderSelectionPage(true);selectCard('');
-    if(!soloChoosing)$('solo-continue').focus();
+    if(!soloChoosing){goTitleFlow('home');$('draft-single').focus({preventScroll:true});}
   }
 }
 $('selection-back').onclick=backFromSelection;
@@ -1041,6 +1124,8 @@ function unlockSound(){
   }
   if(sound.state==='suspended'&&!combatTimeline.suspended)sound.resume().catch(()=>{});
 }
+let menuAudio=null;
+const menuFeedback=installMenuFeedback({getContext:()=>{if(!menuAudio){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;menuAudio=new Audio({latencyHint:'interactive'})}return menuAudio},volume:()=>muted?0:effectsVolume/100,inputDevice:()=>device,activePanel:()=>activePanel()});
 const timeText=t=>{
   const seconds=Math.max(0,Math.floor(t??0)),minutes=Math.floor(seconds/60);
   return minutes+':'+String(seconds%60).padStart(2,'0');
@@ -2015,6 +2100,7 @@ $('reset-bindings').onclick=()=>{
 };
 
 function activePanel(){
+  if($('draft-exit-dialog').open)return $('draft-exit-dialog');
   if(finale)return restorationDialog;
   if(shrinePanel.dialog.open)return shrinePanel.dialog;
   if(levelLoad)return $('level-loading');
@@ -2168,10 +2254,12 @@ function packShortcut(action){
 }
 const packBinding=token=>PACK_ACTIONS.find(action=>bindings.desktop[action].includes(token));
 function closePanel(panel){
+  if(panel===$('draft-exit-dialog')){panel.close();return true;}
+  if(panel===$('front')&&selectionCatalog){void closeSelectionCatalog();return true;}
   if(panel===$('leave-confirm-dialog')){cancelLeave();return true;}
   if(panel===$('campfire-vote')){answerCampfire(false);return true;}
   if(panel===$('front')&&(isPreparing()||lobby)){backFromSelection();return true;}
-  if(panel===$('front')&&(!$('meta-panel').hidden||!$('cards-panel').hidden||!$('save-panel').hidden)){selectFrontTab('play',true);return true;}
+  if(panel===$('front')&&$('front').dataset.draftPage!=='home'){if(!$('draft-back').hidden)$('draft-back').click();else goTitleFlow('home');return true;}
   if(panel===$('upgrade-panel'))return true;
   if(panel===$('pack')&&inventory.cancel())return true;
   if(panel===controls){controls.close();return true;}
@@ -2231,7 +2319,7 @@ document.addEventListener('keydown',e=>{
     else if(e.key!=='Tab'){e.preventDefault();e.stopImmediatePropagation();}
     return;
   }
-  if(!state&&(!$('meta-panel').hidden||!$('cards-panel').hidden||!$('save-panel').hidden)&&!controls.open){if(frontTabIds.includes(e.target?.id)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;if(e.key==='Escape'){e.preventDefault();if(!e.repeat)selectFrontTab('play',true);return;}const dir={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[action]??({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]}[e.key]);if(dir){e.preventDefault();navigatePad($('front'),...dir);}return;}
+  if(!state&&(!$('meta-panel').hidden||!$('cards-panel').hidden||!$('save-panel').hidden)&&!controls.open){if(frontTabIds.includes(e.target?.id)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;if(e.key==='Escape'){e.preventDefault();if(!e.repeat){if(selectionCatalog)void closeSelectionCatalog();else $('draft-back').click();}return;}const dir={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[action]??({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]}[e.key]);if(dir){e.preventDefault();navigatePad($('front'),...dir);}return;}
   if(activePanel()===$('upgrade-panel')){
     if(upgradeRevealing){e.preventDefault();e.stopImmediatePropagation();return;}
     if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&$('upgrade-panel').contains(document.activeElement)&&document.activeElement.matches('button:not(:disabled)'))document.activeElement.click();return;}
@@ -2403,7 +2491,7 @@ function setPadStatus(message){
   if(controls.open&&profile==='pad')setText('controller-status',message);
 }
 function menuItems(panel){
-  return [...panel.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[data-inventory-read]')]
+  return [...panel.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),a[href],[data-inventory-read],[data-catalog-focus]')]
     .filter(element=>!element.closest('[hidden]')&&element.getClientRects().length);
 }
 function focusMenu(panel,items){
@@ -2423,7 +2511,7 @@ function navigatePad(panel,x,y){
   if(!items.includes(current)){focusMenu(panel,items);return;}
   const horizontal=Math.abs(x)>Math.abs(y);
   const direction=Math.sign(horizontal?x:y);
-  if(panel===controls&&horizontal&&current.matches('input[type=range]')){
+  if((panel===controls||current.id==='menu-music-volume')&&horizontal&&current.matches('input[type=range]')){
     const before=current.value;
     if(direction>0)current.stepUp();else current.stepDown();
     if(current.value!==before)current.dispatchEvent(new Event('input',{bubbles:true}));
@@ -2441,7 +2529,7 @@ function navigatePad(panel,x,y){
   }
   if(panel===controls&&!horizontal&&direction>0){
     if(current===$('layout-choice')||current===$('keyboard-profile')||current===$('controller-profile')){
-      next=$('auto-attack-setting');
+      if(items.includes($('auto-attack-setting')))next=$('auto-attack-setting');
     }
   }
   if(panel===controls&&!horizontal&&current.dataset.binding){
@@ -2516,6 +2604,7 @@ function selectCursorTarget(scope){
 
 let expeditionHint=null;
 function expeditionAction(){
+  if(['home','upgrades','boons','cards','progress','selection-boons','selection-cards'].includes($('front').dataset.draftPage))return null;
   if(pending||readyPending||classChangePending||classUnlockChoice||classUnlockPending||saveManager.busy||
     !$('class-unlock-confirm').hidden||!$('selection-leave-confirm').hidden||!$('save-preview').hidden||
     document.body.hasAttribute('data-loading')||document.querySelector('dialog[open]'))return null;
@@ -2623,6 +2712,8 @@ function pollGamepad(now){
     shrinePanel.pad(newTokens,chosen.axes[0],pressed('interact'));clearMenuCursor();return;
   }
   const scope=activePanel();
+  if(scope===$('front')&&newTokens.has('button:1')&&window.hfCloseMenuMusicVolume?.())return;
+  if(scope&&newTokens.has('button:1'))menuFeedback.back();
   if(Math.hypot(chosen.axes?.[0]??0,chosen.axes?.[1]??0)>.2||scope&&Math.abs(chosen.axes?.[3]??0)>.2)useDevice('pad');
   if(scope===$('upgrade-panel')){
     if(upgradeRevealing){upgradePadAwaitNeutral=true;clearMenuCursor();return;}
@@ -2635,7 +2726,7 @@ function pollGamepad(now){
   if(expeditionPad(scope,newTokens))return;
   // Physical bumpers switch main-menu tabs only while idle. They remain
   // class skill/ultimate in an expedition, and never dismiss confirmation UI.
-  const tabCycleAllowed=scope===$('front')&&!state&&!session&&!pending&&!saveManager.busy&&$('save-preview').hidden&&$('class-unlock-confirm').hidden&&!isPreparing();
+  const tabCycleAllowed=false&&scope===$('front')&&!state&&!session&&!pending&&!saveManager.busy&&$('save-preview').hidden&&$('class-unlock-confirm').hidden&&!isPreparing();
   const activeTab=frontTabIds.findIndex(id=>$(id).getAttribute('aria-selected')==='true');
   const tabIndex=frontTabIndex(activeTab,frontTabNames.length,newTokens,tabCycleAllowed);
   if(tabIndex!==null){

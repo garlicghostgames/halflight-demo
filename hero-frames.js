@@ -1,6 +1,6 @@
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-polish-124';
-import { densityFor } from './particle-light.js?build=portfolio-demo-polish-124';
-import { drawWeaponShape } from './weapon-art.js?build=portfolio-demo-polish-124';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-title-126';
+import { densityFor } from './particle-light.js?build=portfolio-demo-title-126';
+import { drawWeaponShape } from './weapon-art.js?build=portfolio-demo-title-126';
 // A frame is a complete, individually drawn pose. No body-part transforms,
 // rotations, cutouts, interpolation or silhouette scaling during animation.
 export const FRAME_DURATIONS=Object.freeze({dodge:.32,attack:.29,melee:.24,chargedRelease:.44,skill:.58,ultimate:.78,flask:.52,interact:.36,hurt:.24,down:.75,revive:.55});
@@ -16,7 +16,7 @@ shade:[3,1,3,3],
 keeper:[4,2,3,3]};
 const expansionCells=[3,1,2,3];
 const moves={attack:0,chargedRelease:1,skill:2,ultimate:3};
-import {contactTime} from './contact.js?build=portfolio-demo-polish-124';
+import {contactTime} from './contact.js?build=portfolio-demo-title-126';
 export {contactTime};
 export function selectHeroFrame(state,actions,role=state.classId){
   const t=state.runTime??0,age=Math.max(0,t-(state.poseAt??-100));
@@ -42,7 +42,7 @@ function bowTension(shape,{action,drawPhase}){
   if(action==='attack'||(shape!=='runebow'&&action==='ultimate'))return Math.min(1,.23+drawPhase*.98);
   return 0;
 }
-import {HERO_ATLAS} from './ue-heroes.js?build=portfolio-demo-polish-124';
+import {HERO_ATLAS} from './ue-heroes.js?build=portfolio-demo-title-126';
 // Match the original attack contact cell even on the special two-handed sheets.
 // Travel and revive also use these crops. Negative offsets are in atlas pixels.
 function heroCrop(book,f,action,index){

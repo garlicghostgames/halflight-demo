@@ -1,9 +1,9 @@
-import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-polish-124';
-import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-polish-124';
-import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-polish-124';
-import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-polish-124';
-import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-polish-124';
-import {CLASSES} from './world.js?build=portfolio-demo-polish-124';
+import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-title-126';
+import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-title-126';
+import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-title-126';
+import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-title-126';
+import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,cardMaxRank} from './upgrades.js?build=portfolio-demo-title-126';
+import {CLASSES} from './world.js?build=portfolio-demo-title-126';
 // Drawn specifically for Halflight; vector rune engravings stay crisp at any scale.
 const art={
  sword:'<path d="M55 19l19-10-8 20-28 28-11-11z" fill="currentColor" fill-opacity=".22"/><path d="M65 20L30 55M25 39l16 16M20 52l12 13-6 7L13 59z"/><path d="M50 30l10-3-3 10M39 41l5-5M17 74l-5-5"/><path d="M15 18l5 10m-10-5l15 0M68 56l5 10m-10-5h15"/>',
@@ -30,7 +30,7 @@ const special={
  'thorn-quiver':'<path d="M12 77Q22 40 8 11m68 66Q66 40 80 11M11 33l8-5m50 0 8 5M14 49l8 4m44 0 8-4"/>',
  'phantom-echo':'<path d="M7 59Q3 12 36 8m45 51Q85 12 52 8" opacity=".6"/>'
 };
-import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-polish-124';
+import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-title-126';
 function paintCard(node,card){
  node.style.setProperty('--card-color',card.color);
  node.dataset.cardId=card.id;
@@ -41,13 +41,16 @@ function icon(c){
  return '<svg viewBox="0 0 104 104" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="none" stroke="currentColor" opacity=".26" stroke-width=".6"><circle cx="52" cy="52" r="47"/><circle cx="52" cy="52" r="41" stroke-dasharray="1 4"/><path d="M52 3l49 49-49 49L3 52z"/></g><g transform="translate(8 8)" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(ABILITY_ART[c.id]??art[c.kind]??art.target)+(special[c.id]??'')+'</g></svg>';
 }
 const el=(tag,cl,text)=>{const x=document.createElement(tag);if(cl)x.className=cl;if(text!=null)x.textContent=text;return x;};
+const chainBounceTags=Object.freeze({ricochet:'Bounce',chainstorm:'Chain','doom-curse':'Chain'});
+function attackBadge(id){const label=chainBounceTags[id];if(!label)return null;const badge=el('small','card-effect-tag',label);badge.setAttribute('aria-label',label+' effect');return badge;}
 function levelComparison(id){
- const start=cardStatLines(id,1),max=cardStatLines(id,MAX_CARD_RANK);
+ const rankMax=cardMaxRank(id);
+ const start=cardStatLines(id,1),max=cardStatLines(id,rankMax);
  const range=el('span','card-level-range');
  const describe=stats=>stats.map(s=>s.value+' '+s.label).join(', ');
  range.setAttribute('role','group');
- range.setAttribute('aria-label','Level 1: '+describe(start)+'. Level '+MAX_CARD_RANK+': '+describe(max));
- range.append(el('span','card-level-heading','Level 1'),el('span','card-level-heading is-max','Level '+MAX_CARD_RANK));
+ range.setAttribute('aria-label','Level 1: '+describe(start)+'. Level '+rankMax+': '+describe(max));
+ range.append(el('span','card-level-heading','Level 1'),el('span','card-level-heading is-max','Level '+rankMax));
  for(const [i,stat] of start.entries()){
   const row=el('span','card-level-row');
   const arrow=el('span','card-level-arrow','→');arrow.setAttribute('aria-hidden','true');
@@ -74,18 +77,20 @@ function offerComparison(id,rank){
 }
 export function renderUpgradeCard(choice,choose){
  const c=CARDS[choice.cardId];if(!c)return null;
+ const rankMax=cardMaxRank(c.id);
  const rank=choice.rank,button=el('button','upgrade-card'),range=offerComparison(c.id,rank);button.type='button';
  paintCard(button,c);
  const category=cardCategory(c),categoryLabel=category==='ability'?'ABILITY':'SUPPORT';
- button.dataset.exclusive=String(!!c.classId);button.dataset.ability=String(!!c.ability);button.dataset.category=category;button.setAttribute('aria-label',c.name+', '+categoryLabel+', rank '+rank+' of '+MAX_CARD_RANK+', '+cardText(c.id,rank)+'. '+c.description+' '+range.getAttribute('aria-label'));
+ button.dataset.exclusive=String(!!c.classId);button.dataset.ability=String(!!c.ability);button.dataset.category=category;button.setAttribute('aria-label',c.name+', '+categoryLabel+', rank '+rank+' of '+rankMax+', '+cardText(c.id,rank)+'. '+c.description+' '+range.getAttribute('aria-label'));
  const type=el('span','upgrade-type',c.classId?categoryLabel+' · '+(CLASSES[c.classId]?.name??c.classId).toUpperCase():categoryLabel);
  const picture=el('span','upgrade-art');picture.innerHTML=icon(c);
  const title=el('strong','upgrade-title',c.name),desc=el('span','upgrade-description',c.description);
  const stat=el('span','upgrade-value');
  stat.append(range);
- const pips=el('span','upgrade-pips');for(let i=1;i<=MAX_CARD_RANK;i++){const pip=el('i');if(i<rank)pip.className='current';if(i===rank)pip.className='next';pips.append(pip)}
+ const pips=el('span','upgrade-pips');pips.style.gridTemplateColumns='repeat('+rankMax+',minmax(0,1fr))';for(let i=1;i<=rankMax;i++){const pip=el('i');if(i<rank)pip.className='current';if(i===rank)pip.className='next';pips.append(pip)}
  const next=el('span','upgrade-next',rank===1?'SELECT CARD':'UPGRADE CARD');
  const back=el('span','upgrade-card-back');back.setAttribute('aria-hidden','true');
+ const attackTag=attackBadge(c.id);if(attackTag)desc.prepend(attackTag);
  button.append(type,picture,title,desc,stat,pips,next,back);
  if(choose)button.addEventListener('click',()=>choose(choice.id));else button.tabIndex=-1;
  return button;
@@ -94,15 +99,15 @@ function miniCard(item,category,inPack){
  const slot=el('span','upgrade-build-slot');
  slot.dataset.category=category;
  if(item){
-   const [id,rank]=item,card=CARDS[id];paintCard(slot,card);
-   slot.setAttribute('aria-label',card.name+', '+category+', rank '+rank+' of '+MAX_CARD_RANK+', '+cardText(id,rank));
+   const [id,rank]=item,card=CARDS[id],rankMax=cardMaxRank(id);paintCard(slot,card);
+   slot.setAttribute('aria-label',card.name+', '+category+', rank '+rank+' of '+rankMax+', '+cardText(id,rank));
    if(inPack){
      slot.dataset.inspectCard=id;slot.dataset.inspectRank=String(rank);
      slot.tabIndex=0;slot.setAttribute('data-inventory-read','');slot.setAttribute('role','group');
    }else slot.title=card.description;
    const picture=el('span','mini-upgrade-art');picture.innerHTML=icon(card);
-   const name=el('strong','mini-upgrade-title',card.name),stat=el('b','mini-upgrade-stat',cardText(id,rank)),pips=el('span','mini-upgrade-rank-pips');pips.setAttribute('role','img');pips.setAttribute('aria-label','Rank '+rank+' of '+MAX_CARD_RANK);
-   for(let i=1;i<=MAX_CARD_RANK;i++){const pip=el('i',i<=rank?'owned':'');pip.setAttribute('aria-hidden','true');pips.append(pip);}
+   const name=el('strong','mini-upgrade-title',card.name),stat=el('b','mini-upgrade-stat',cardText(id,rank)),pips=el('span','mini-upgrade-rank-pips');pips.setAttribute('role','img');pips.style.gridTemplateColumns='repeat('+rankMax+',minmax(0,1fr))';pips.setAttribute('aria-label','Rank '+rank+' of '+rankMax);
+   for(let i=1;i<=rankMax;i++){const pip=el('i',i<=rank?'owned':'');pip.setAttribute('aria-hidden','true');pips.append(pip);}
    slot.append(picture,name,stat,pips);
  }else{
    slot.classList.add('empty');slot.setAttribute('aria-label','Empty '+category+' slot');slot.append(el('span','mini-upgrade-placeholder','?'),el('span','mini-upgrade-rank','Empty slot'));
@@ -158,6 +163,7 @@ export function renderCardCatalog(container,profile,onBuy,busy=false){
      const name=el('h4','card-library-name',card.name),description=el('p','card-library-desc',card.description),effect=el('div','card-library-effect');
      effect.append(levelComparison(card.id));
      if(card.classId){const owner=el('span','card-library-class',(CLASSES[card.classId]?.name??card.classId));head.append(owner);}
+     const attackTag=attackBadge(card.id);if(attackTag)description.prepend(attackTag);
      tile.append(head,picture,name,description,effect);
      let action=null;
      if(!unlocked){
@@ -165,6 +171,9 @@ export function renderCardCatalog(container,profile,onBuy,busy=false){
        const crystal=el('span','meta-crystal');crystal.setAttribute('aria-hidden','true');action.append(crystal,el('span',null,String(price)));action.addEventListener('click',()=>onBuy(card.id));tile.append(action);
      }
      compactCatalogTile(tile,{name:card.name,summary:card.classId?(CLASSES[card.classId]?.name??card.classId):unlocked?'Unlocked':'◆ '+price,fields:[head,picture,description,effect],buy:action});
+     // Reserve the purchase footprint after unlocking so a deep or bottom-row
+     // purchase does not shrink the collection underneath the viewport.
+     if(unlocked&&price!==null){const space=el('span','card-library-buy card-library-action-spacer');space.setAttribute('aria-hidden','true');tile.append(space);}
      grid.append(tile);
    }
    section.append(heading,desc,grid);container.append(section);

@@ -1,6 +1,6 @@
-import { migrateStorage } from './branding.js?build=portfolio-demo-polish-124';
-import { audioSource } from './game-assets.js?build=portfolio-demo-polish-124';
-import { SCORE, pickTake, titleShuffle } from './score.js?build=portfolio-demo-polish-124';
+import { migrateStorage } from './branding.js?build=portfolio-demo-title-126';
+import { audioSource } from './game-assets.js?build=portfolio-demo-title-126';
+import { SCORE, pickTake, titleShuffle } from './score.js?build=portfolio-demo-title-126';
 
 let gain=.32;
 const volumeInput=document.getElementById('music-volume'),volumeValue=document.getElementById('music-volume-value');
@@ -27,6 +27,46 @@ function label(button,value){
   button.setAttribute('aria-label',value);
 }
 
+
+/* Front-menu volume popover uses the authoritative score gain, not another audio state. */
+const menuVolumeButton=document.createElement('button');
+menuVolumeButton.type='button';menuVolumeButton.id='music-menu-volume';menuVolumeButton.setAttribute('aria-label','Music volume');menuVolumeButton.title='Music volume';menuVolumeButton.setAttribute('aria-expanded','false');menuVolumeButton.setAttribute('aria-controls','music-volume-popup');
+menuVolumeButton.append(mute.querySelector('svg').cloneNode(true));
+const volumePopup=document.createElement('div');volumePopup.id='music-volume-popup';volumePopup.hidden=true;
+const menuSlider=document.createElement('input');menuSlider.type='range';menuSlider.id='menu-music-volume';menuSlider.min='0';menuSlider.max='100';menuSlider.step='1';menuSlider.setAttribute('aria-label','Music volume');
+const menuVolumeValue=document.createElement('output');menuVolumeValue.htmlFor=menuSlider.id;
+const menuVolumeLabel=document.createElement('label');menuVolumeLabel.htmlFor=menuSlider.id;menuVolumeLabel.textContent='Music volume';volumePopup.append(menuVolumeLabel,menuSlider,menuVolumeValue);player.append(menuVolumeButton,volumePopup);
+
+let volumeCloseTimer=0,draggingVolume=false,keyboardVolume=false,lastMenuPointer=-Infinity,closingVolume=false;
+let volumeMouse=null;
+function noteVolumePointer(e){if(Number.isFinite(e.clientX)&&Number.isFinite(e.clientY))volumeMouse={x:e.clientX,y:e.clientY}}
+const volumeZone=()=>{if(!volumeMouse)return menuVolumeButton.matches(':hover')||volumePopup.matches(':hover');return [menuVolumeButton,volumePopup].some(el=>{const b=el.getBoundingClientRect();return b.width>0&&b.height>0&&volumeMouse.x>=b.left-4&&volumeMouse.x<=b.right+4&&volumeMouse.y>=b.top-3&&volumeMouse.y<=b.bottom+3})};
+function stopVolumeTimer(){clearTimeout(volumeCloseTimer);volumeCloseTimer=0}
+function openMenuVolume(focus=false){if(!player.closest('#front'))return;stopVolumeTimer();volumePopup.hidden=false;player.dataset.volumeExpanded='true';menuVolumeButton.setAttribute('aria-expanded','true');if(focus){keyboardVolume=true;menuSlider.focus({preventScroll:true})}}
+function closeMenuVolume(focus=false){stopVolumeTimer();draggingVolume=false;keyboardVolume=false;closingVolume=true;volumePopup.hidden=true;delete player.dataset.volumeExpanded;menuVolumeButton.setAttribute('aria-expanded','false');if((focus||document.activeElement===menuSlider)&&menuVolumeButton.getClientRects().length)menuVolumeButton.focus({preventScroll:true});closingVolume=false}
+function scheduleVolumeClose(){stopVolumeTimer();volumeCloseTimer=setTimeout(()=>{if(!draggingVolume&&!keyboardVolume&&!volumeZone())closeMenuVolume()},160)}
+for(const n of [menuVolumeButton,volumePopup]){
+ n.addEventListener('pointerenter',e=>{noteVolumePointer(e);if(e.pointerType==='mouse'||e.pointerType==='pen')openMenuVolume()});
+ n.addEventListener('pointerleave',scheduleVolumeClose);
+}
+menuVolumeButton.addEventListener('focus',()=>{if(!closingVolume&&performance.now()-lastMenuPointer>500){keyboardVolume=true;openMenuVolume()}});
+menuVolumeButton.addEventListener('pointerdown',()=>{lastMenuPointer=performance.now();keyboardVolume=false;openMenuVolume()});
+menuVolumeButton.addEventListener('click',e=>{if(e.detail===0){openMenuVolume(true)}else openMenuVolume()});
+menuSlider.addEventListener('pointerdown',()=>{lastMenuPointer=performance.now();keyboardVolume=false;draggingVolume=true;stopVolumeTimer()});
+document.addEventListener('pointermove',e=>{noteVolumePointer(e);if(!volumePopup.hidden&&!draggingVolume&&!keyboardVolume&&!volumeZone()&&!volumeCloseTimer)scheduleVolumeClose()},true);
+for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{noteVolumePointer(e);if(draggingVolume){draggingVolume=false;scheduleVolumeClose()}},true);
+menuSlider.addEventListener('input',()=>applyMusicVolume(Number(menuSlider.value),false));
+document.addEventListener('pointerdown',e=>{if(!volumePopup.hidden&&!player.contains(e.target))closeMenuVolume()},true);
+document.addEventListener('keydown',e=>{if(!volumePopup.hidden&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeMenuVolume(true)}},true);
+window.hfCloseMenuMusicVolume=()=>{if(volumePopup.hidden)return false;closeMenuVolume(true);return true};
+player.addEventListener('focusout',e=>{if(!volumePopup.hidden&&e.relatedTarget&&!player.contains(e.relatedTarget)){keyboardVolume=false;scheduleVolumeClose()}});
+const frontTabs=document.querySelector('.front-tabs');if(frontTabs)new MutationObserver(()=>closeMenuVolume()).observe(frontTabs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+
+const menuDialog=document.getElementById('controls'),gameScreen=document.getElementById('play');
+const closeOffMenu=()=>{if(menuDialog?.open||gameScreen&&!gameScreen.hidden||!player.closest('#front'))closeMenuVolume()};
+if(menuDialog)new MutationObserver(closeOffMenu).observe(menuDialog,{attributes:true,attributeFilter:['open']});
+if(gameScreen)new MutationObserver(closeOffMenu).observe(gameScreen,{attributes:true,attributeFilter:['hidden']});
+
 function syncButtons(){
   const playing=!paused&&!!(current||pending);
   player.dataset.playing=String(playing);
@@ -37,7 +77,7 @@ function syncButtons(){
   label(play,playing?'Pause music':'Play music');
   label(mute,enabled?'Mute music':'Unmute music');
   volumeInput.value=String(enabled?Math.round(gain*100):0);
-  volumeValue.textContent=volumeInput.value+'%';
+  volumeValue.textContent=volumeInput.value+'%'; menuSlider.value=volumeInput.value;menuVolumeValue.textContent=volumeValue.textContent;
   for(const button of buttons){
     button.hidden=!Object.keys(SCORE).length;
     button.textContent=enabled&&playing?'Mute music':'Play music';
@@ -130,7 +170,7 @@ function playScene(){
     pending=null;
     stop(next);
     if(current===next)current=null;
-    take=current?.scoreUrl??null;
+    take=current?.scoreUrl??take;
     unlocked=false;
     syncButtons();
   });
@@ -140,7 +180,7 @@ export function setScoreScene(next){
   if(next!==scene){
     scene=next;
     if(paused){if(current)stop(current);current=null;}
-    take=null;
+    take=next==='menu'?choose(current?.scoreUrl):null;
     syncButtons();
   }
   playScene();
@@ -152,10 +192,10 @@ function unlock(event){
   playScene();
 }
 
-function applyMusicVolume(percent){
+function applyMusicVolume(percent,start=true){
   enabled=percent>0;
   if(enabled){
-    unlocked=true;
+    if(start)unlocked=true;
     gain=Math.max(.01,Math.min(1,percent/100));
   }
   // Mute leaves the playback position, shuffle and sound effects untouched.
@@ -163,7 +203,7 @@ function applyMusicVolume(percent){
     track.muted=!enabled;
     track.volume=(track.scoreLevel??0)*gain;
   }
-  if(enabled)playScene();
+  if(enabled&&start)playScene();
   try{localStorage.setItem('halflight-demo-music',enabled?'on':'off');localStorage.setItem('halflight-demo-music-volume',String(gain));}catch{}
   syncButtons();
 }
@@ -182,4 +222,5 @@ for(const button of buttons)button.addEventListener('click',()=>{
 });
 document.addEventListener('pointerdown',unlock,true);
 document.addEventListener('keydown',unlock,true);
+take=choose(null);
 syncButtons();

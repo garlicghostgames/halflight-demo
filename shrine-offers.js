@@ -1,8 +1,8 @@
-import {BAG_LIMIT, RARITIES, SLOTS, distance, seeded} from './world.js?build=portfolio-demo-polish-124';
-import {CARDS, MAX_CARD_RANK, cardRank, cardText, eligibleCards} from './upgrades.js?build=portfolio-demo-polish-124';
-import {bagSlotsUsed} from './market.js?build=portfolio-demo-polish-124';
-import {GEAR_SLOTS, applyUniqueBonus, rollGearBase} from './gear-bases.js?build=portfolio-demo-polish-124';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-polish-124';
+import {BAG_LIMIT, RARITIES, SLOTS, distance, seeded} from './world.js?build=portfolio-demo-title-126';
+import {CARDS, cardMaxRank, cardRank, cardText, eligibleCards} from './upgrades.js?build=portfolio-demo-title-126';
+import {bagSlotsUsed} from './market.js?build=portfolio-demo-title-126';
+import {GEAR_SLOTS, applyUniqueBonus, rollGearBase} from './gear-bases.js?build=portfolio-demo-title-126';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-title-126';
 
 const blessings={power:[5,14],guard:[4,10],vital:[18,48]};
 const names={power:'Power',guard:'Guard',vital:'Vitality'};
@@ -84,7 +84,7 @@ export function shrineOffer(run,p,site){
     reward=itemLabel(r.item);
     if(!c.item&&bagSlotsUsed(p.bag)>=BAG_LIMIT)blocked='Free one slot in your pack.';
   }else if(r.card){
-    const rank=cardRank(p,r.card),next=Math.min(rank+2,MAX_CARD_RANK);
+    const rank=cardRank(p,r.card),next=Math.min(rank+2,cardMaxRank(r.card));
     reward=CARDS[r.card].name+' · Rank '+rank+' → '+next+' · '+cardText(r.card,next);
     if(!eligibleCards(p).some(card=>card.id===r.card))blocked='This ability no longer fits your deck or is unavailable.';
   }else reward='+'+r.amount+' '+names[r.stat]+' for this run';
@@ -116,7 +116,7 @@ export function applyShrineOffer(run,p,site,key){
   if(cost.stat)stats[cost.stat]+=cost.amount;
   if(reward.stat)stats[reward.stat]+=reward.amount;
   if(reward.item)p.bag.push({...reward.item,id:run.next++});
-  if(reward.card)p.upgradeRanks[reward.card]=Math.min(MAX_CARD_RANK,cardRank(p,reward.card)+2);
+  if(reward.card)p.upgradeRanks[reward.card]=Math.min(cardMaxRank(reward.card),cardRank(p,reward.card)+2);
   p.claimedShrines.push(site.id);
   return true;
 }

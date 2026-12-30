@@ -10,7 +10,7 @@ export const PERMANENT_UPGRADES=Object.freeze([
  permanentDef('damage','Valor','#ff7a65','sword',5,15,4,'%','Deal more damage throughout every expedition.','Survival'),
  permanentDef('flasks','Wellspring','#9eeed6','flask',3,25,1,' flask','Increase your healing flask capacity from 2 to 5.','Survival'),
  permanentDef('moveSpeed','Swiftstep','#78f4ae','boot',5,12,3,'%','Move faster throughout every expedition.','Survival'),
- permanentDef('projectiles','Twinflight','#6de9ff','arrows',2,30,1,' projectile','Add one base-attack projectile per rank; melee weapons emit spectral strikes.','Survival'),
+ permanentDef('projectiles','Twinflight','#6de9ff','arrows',3,30,1,' projectile','Add one base-attack projectile per rank; melee weapons emit spectral strikes.','Survival'),
  permanentDef('resistance','Iron Ward','#7fbaff','shield',5,15,3,'%','Reduce damage received throughout every expedition.','Survival'),
  permanentDef('startingGold','Provision','#ffdb7b','coin',5,10,20,' gold','Start with more gold to spend; the free stipend cannot be exchanged for shards.','Fortune'),
  permanentDef('xpGain','Wisdom','#a9d8ff','star',5,15,5,'%','Earn more XP from encounters and milestones.','Fortune'),

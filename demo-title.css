@@ -1,0 +1,124 @@
+/* Limited demo integration of the approved title, carousel and 4E plaque. */
+html #front[data-draft-page] .site-bar .front-tabs,html #front[data-draft-page]>.mn-topbar,html #front[data-draft-page]>.mn-bottom-nav{display:none!important}
+html #front:is([data-draft-page=home],[data-draft-page=upgrades])>.mn-front-pages{display:none!important}
+html #front:is([data-draft-page=home],[data-draft-page=upgrades]) #front-play{display:none!important}
+html #front[data-draft-page=saved] #front-play{display:block!important;width:min(620px,100%)!important;margin:0 auto!important;min-height:0!important;height:auto!important}
+html #front[data-draft-page=saved] #front-play :is(.hero,.campaign-selector,.roster){display:none!important}
+html #front[data-draft-page=saved] #front-play .entry-layout{display:block!important}
+html #front[data-draft-page=saved] #front-play #start-panel{display:block!important;width:100%!important}
+html #front[data-draft-page=saved] #front-play #solo-options{display:grid!important}
+html #front[data-draft-page=saved] #front-play .mn-page-heading,html #front[data-draft-page=saved] #front-play .mn-demo-info{display:none!important}
+html #front[data-draft-page=chapters] #front-play .hero{display:none!important}
+html #front[data-draft-page=chapters] #front-play .campaign-selector{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;margin:0 auto!important}
+html #front[data-draft-page=chapters] #front-play .campaign-selector .difficulty-section{order:-1!important;margin:0 0 6px!important;padding:0 0 8px!important;border-top:0!important;border-bottom:1px solid #a892645e!important}
+html #front[data-draft-page=chapters] #front-play .campaign-levels{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;max-width:none!important}
+html #front[data-draft-page=chapters] #front-play .campaign-card:nth-child(n){grid-column:auto!important}
+html #front[data-draft-page=characters] #selection-heading .selection-actions{margin-left:auto}
+html #front[data-draft-page=characters] #selection-heading .selection-catalog-actions button{min-height:40px}
+html #front[data-draft-page] #draft-exit-dialog .leave-confirm-actions button{min-height:44px}
+#draft-exit-dialog{width:min(92vw,440px);max-width:100%;background:#172523;color:#eee2c6;border:1px solid #8f7950;border-radius:8px;padding:0}
+#draft-exit-dialog::backdrop{background:#000b}
+#draft-exit-status{min-height:1.3em;margin:5px 0;font-size:13px}
+html #front .hf-carousel{display:contents}
+html #front .hf-carousel :is(.hf-carousel-arrow,.hf-carousel-caption,.hf-hero-confirm,.hf-carousel-status){display:none}
+html #front .class-card{position:relative}
+html #front .class-card .hf-selected-mark{display:none}
+html #front .class-card[aria-pressed=true] .hf-selected-mark{position:absolute;top:4px;right:4px;display:block;width:19px;height:19px;color:#d8ffdc;background:#1a5833;border:1px solid #b9f0c2;border-radius:50%;font:800 13px/17px system-ui;text-align:center;z-index:3}
+
+/* Inscribed Plaque 4E: equivalent corner SVGs layered into backgrounds so
+   existing key badges, art, icons and hit boxes are not disturbed. */
+:root{--hf-inscribed-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cpath d='M1 28V9Q1 1 9 1H28M5 15V8Q5 5 9 5H15M19 1L22 4 25 1M1 19L4 22 1 25' stroke='%23e3c185' fill='none' stroke-width='1'/%3E%3C/svg%3E");--hf-inscribed-bottom:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cg transform='translate(38 38) rotate(180)'%3E%3Cpath d='M1 28V9Q1 1 9 1H28M5 15V8Q5 5 9 5H15M19 1L22 4 25 1M1 19L4 22 1 25' stroke='%23e3c185' fill='none' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E")}
+html body button:is(.gold,.plain,.meta-buy,.card-library-buy,.hf-hero-confirm,.hf-setting-tab,.mn-tab,.shop-shelf,#upgrade-shuffle,#upgrade-dispel,#upgrade-skip,#bag-sort,#shop-reroll,.pack-return,.mobile-catalog-close):not(.class-card,.campaign-card,.difficulty-card,.upgrade-card,.meta-tile,.worn-item,.pack-item,.ability,.draft-menu-button,.mobile-catalog-preview,.hf-carousel-arrow,[role=switch],.close,[data-inline-confirm],[data-inline-cancel]){
+ --hf-plaque-fill:linear-gradient(180deg,#273935,#142520);
+ box-sizing:border-box!important;border:1px solid #776e53!important;border-radius:8px!important;
+ background:var(--hf-inscribed-top) left 3px top 3px/26px 26px no-repeat,var(--hf-inscribed-bottom) right 3px bottom 3px/26px 26px no-repeat,var(--hf-plaque-fill)!important;
+ box-shadow:inset 0 0 0 3px #172522d0!important;color:#e9deca!important;text-shadow:0 1px 3px #000!important;transition:background .12s,border-color .12s,box-shadow .12s!important;
+}
+html body button:is(.gold,.meta-buy,.card-library-buy,.hf-hero-confirm):not(.draft-menu-button,.mobile-catalog-preview,[data-inline-confirm],[data-inline-cancel]){--hf-plaque-fill:linear-gradient(180deg,#52422bc4,#14221ff1 65%);border-color:#91794f!important;color:#ffe4a7!important}
+html body button:is(.gold,.plain,.meta-buy,.card-library-buy,.hf-hero-confirm,.hf-setting-tab,.mn-tab,.shop-shelf,#upgrade-shuffle,#upgrade-dispel,#upgrade-skip,#bag-sort,#shop-reroll,.pack-return,.mobile-catalog-close):not(.class-card,.campaign-card,.difficulty-card,.upgrade-card,.meta-tile,.worn-item,.pack-item,.ability,.draft-menu-button,.mobile-catalog-preview,.hf-carousel-arrow,[role=switch],.close,[data-inline-confirm],[data-inline-cancel]):enabled:is(:hover,:focus-visible,[data-cursor-hover=true],[aria-selected=true],[aria-pressed=true],.active){
+ --hf-plaque-fill:linear-gradient(#74552e,#353a29);border-color:#eec67f!important;color:#fff4cf!important;box-shadow:0 0 11px #d5a5547a,inset 0 0 0 3px #2b3426!important;filter:none!important;translate:none!important;transform:none!important;
+}
+html body button:is(.gold,.plain,.meta-buy,.card-library-buy,.hf-hero-confirm,.hf-setting-tab,.mn-tab,.shop-shelf,#upgrade-shuffle,#upgrade-dispel,#upgrade-skip,#bag-sort,#shop-reroll,.pack-return,.mobile-catalog-close):not(.draft-menu-button):focus-visible{outline:2px solid #ffe1a4!important;outline-offset:-3px!important}
+html body button:is(.gold,.plain,.meta-buy,.card-library-buy,.hf-hero-confirm,.hf-setting-tab,.mn-tab,.shop-shelf,#upgrade-shuffle,#upgrade-dispel,#upgrade-skip,#bag-sort,#shop-reroll,.pack-return,.mobile-catalog-close):disabled{color:#96958b!important;opacity:.57!important;filter:none!important;box-shadow:none!important}
+html body button:is(#leave-confirm,#draft-exit-close,#upgrade-dispel,#discard-expedition):enabled{color:#f4ab9c!important;border-color:#9a6d57!important}
+html body #front #draft-main-menu .draft-menu-button,html body #front #draft-upgrade-menu .draft-menu-button{border:1px solid transparent!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html body #front #draft-main-menu .draft-menu-button:focus-visible,html body #front #draft-upgrade-menu .draft-menu-button:focus-visible{outline:0!important}
+html #front[data-draft-page] #front-play #chapter-actions button.gold,
+html #front[data-draft-page] #front-play #solo-selection-panel #solo-start,
+html #front[data-draft-page] #front-play .hf-carousel .hf-hero-confirm{background:var(--hf-inscribed-top) left 3px top 3px/26px 26px no-repeat,var(--hf-inscribed-bottom) right 3px bottom 3px/26px 26px no-repeat,linear-gradient(180deg,#52422bc4,#14221ff1 65%)!important;border:1px solid #91794f!important;border-radius:8px!important;box-shadow:inset 0 0 0 3px #172522d0!important}
+html #front[data-draft-page] #front-play #chapter-actions button.gold:enabled:is(:hover,:focus-visible),html #front[data-draft-page] #front-play #solo-selection-panel #solo-start:enabled:is(:hover,:focus-visible),html #front[data-draft-page] #front-play .hf-carousel .hf-hero-confirm:enabled:is(:hover,:focus-visible){background:var(--hf-inscribed-top) left 3px top 3px/26px 26px no-repeat,var(--hf-inscribed-bottom) right 3px bottom 3px/26px 26px no-repeat,linear-gradient(#74552e,#353a29)!important;border-color:#eec67f!important}
+html #front[data-draft-page] #front-play .hf-carousel .hf-hero-confirm:disabled{color:#abe9bf!important;background:none!important;border-color:transparent!important;box-shadow:none!important;opacity:1!important}
+html #front[data-draft-page] #front-play #solo-selection-panel #solo-start:disabled{background:none!important;opacity:.55!important}
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page]{padding:5px max(6px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important}
+ html[data-mobile-native=true] #front:is([data-draft-page=home],[data-draft-page=upgrades]){display:flex!important;min-height:100dvh!important;justify-content:center!important;align-items:center!important;gap:20px!important;padding:12px!important}
+ html #front[data-draft-page]>.mn-utility{display:none!important}
+ html #front[data-draft-page]>.mn-topbar,html #front[data-draft-page]>.mn-bottom-nav{display:none!important}
+ html[data-mobile-native=true] #front[data-draft-page]>.hf-mobile-logo{display:flex!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters]>.hf-mobile-logo{display:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading h1{display:block!important;font-size:17px!important;line-height:1.1!important;margin:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading{min-height:44px!important;flex-wrap:nowrap!important;justify-content:space-between!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading .selection-actions{flex-wrap:nowrap!important;gap:3px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading .selection-actions button{min-height:44px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading #selection-context{font-size:9px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #class-picks{margin:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #solo-selection-panel{position:static!important;margin:0!important;bottom:auto!important;min-height:44px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #solo-hint{display:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #class-details .class-preview-ability{overflow:visible!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] .hf-carousel{display:grid!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] .hf-carousel :is(.hf-carousel-arrow,.hf-carousel-caption,.hf-hero-confirm,.hf-carousel-status){display:block!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] .hf-carousel-status:empty{visibility:hidden}
+ html[data-mobile-native=true] #front[data-draft-page=chapters] #front-play .mn-page-heading{display:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=chapters] #front-play .campaign-heading{display:flex!important;order:0!important}
+ html #front #draft-subnav{margin:3px 0 6px!important;gap:5px!important}
+ html #front #draft-subnav button{min-height:44px}
+ html #front #selection-catalog-switch{gap:4px!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front:is([data-draft-page=home],[data-draft-page=upgrades]){gap:4px!important;padding-block:5px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] .mn-page[data-mn-page=hero] #selection-heading #selection-context{font-size:9px!important}
+}
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=saved] #front-play .mn-page[data-mn-page=home] .hero{display:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=saved] #front-play .mn-page[data-mn-page=home]:not([hidden]){display:block!important}
+}
+
+/* Mobile native shell: explicit grid areas (the existing controls are not copied). */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .mn-page[data-mn-page=hero] #selection-heading h1{display:block!important;font:700 16px/1.05 Georgia,serif!important;margin:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=chapters] #front-play .mn-page[data-mn-page=journey] .campaign-heading{display:flex!important;order:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;grid-template-rows:auto 12px 44px 13px!important;gap:1px 2px!important;align-items:center!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel #class-picks{grid-column:2!important;grid-row:1!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;outline:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-carousel-arrow:first-child{grid-column:1!important;grid-row:1!important;align-self:center!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-carousel-arrow:nth-child(3){grid-column:3!important;grid-row:1!important;align-self:center!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-carousel-caption{grid-column:1/-1!important;grid-row:2!important;text-align:center!important;white-space:nowrap;margin:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-hero-confirm{grid-column:1/-1!important;grid-row:3!important;text-align:center!important;margin:0!important;min-height:44px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-carousel-status{grid-column:1/-1!important;grid-row:4!important;text-align:center!important;margin:0!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .hf-carousel .hf-carousel-arrow{font-size:34px!important;color:#f0cc91!important;width:44px!important;height:44px!important;padding:0!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .mn-page[data-mn-page=hero] #selection-heading{min-height:42px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .mn-page[data-mn-page=hero] #selection-heading h1{font-size:14px!important}
+}
+
+
+/* Shared wordmark: only one unboxed, centered logo on every mobile menu. */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=characters]>.hf-mobile-logo{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;height:34px!important;min-height:34px!important;margin:0 auto!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters]>.hf-mobile-logo .game-wordmark{width:min(152px,65vw)!important;height:auto!important;flex:none!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=characters]>.hf-mobile-logo{height:29px!important;min-height:29px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters]>.hf-mobile-logo .game-wordmark{width:min(126px,65vw)!important}
+ html[data-mobile-native=true] #front[data-draft-page=chapters] #front-play .mn-page[data-mn-page=journey] .campaign-selector{gap:4px!important}
+ html[data-mobile-native=true] #front[data-draft-page=chapters] #front-play .mn-page[data-mn-page=journey] .campaign-heading{margin:0!important}
+}
+
+
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front[data-draft-page=characters]{padding-top:max(2px,env(safe-area-inset-top))!important;padding-bottom:env(safe-area-inset-bottom)!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .mn-page[data-mn-page=hero]{gap:3px!important}
+ html[data-mobile-native=true] #front[data-draft-page=characters] #front-play .mn-page[data-mn-page=hero] #class-details .class-preview-ability{padding-block:2px!important}
+}

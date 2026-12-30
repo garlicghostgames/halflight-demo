@@ -23,7 +23,7 @@ export function compactCatalogTile(tile,{name,summary,fields,buy}){
   body.style.setProperty('--card-color',tile.style.getPropertyValue('--card-color')||tile.style.getPropertyValue('--meta-color')||'#e4bd82');
   for(const field of fields){if(!field)continue;const copy=field.cloneNode(true);copy.removeAttribute('id');body.append(copy);}
   if(buy){const action=buy.cloneNode(true);action.removeAttribute('data-buy-card');action.removeAttribute('data-buy-meta');
-   action.addEventListener('click',()=>{if(buy.disabled)return;panel.close();buy.click();});body.append(action);}
+   action.addEventListener('click',()=>{if(buy.disabled)return;panel.close();preview.focus({preventScroll:true});buy.click();});body.append(action);}
   panel.showModal();closeButton.focus({preventScroll:true});
  });
  tile.append(badge,preview);

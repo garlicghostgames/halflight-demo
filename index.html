@@ -6,22 +6,30 @@
 <meta name="theme-color" content="#121917">
 <title>Halflight — The Hollowwood</title>
 <link rel="icon" type="image/svg+xml" href="./art/halflight-emblem.svg">
-<link rel="stylesheet" href="./style.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./meta.css?build=portfolio-demo-polish-124"><link rel="stylesheet" href="./save.css?build=portfolio-demo-polish-124"><link rel="stylesheet" href="./results.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-polish-124">
-<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-polish-124">
+<link rel="stylesheet" href="./style.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./meta.css?build=portfolio-demo-title-126"><link rel="stylesheet" href="./save.css?build=portfolio-demo-title-126"><link rel="stylesheet" href="./results.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-title-126">
 <link rel="stylesheet" href="./demo.css?ui=6">
-<link rel="stylesheet" href="./mobile-native.css?build=portfolio-demo-polish-124">
+<link rel="stylesheet" href="./mobile-native.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./mobile-density.css?build=portfolio-demo-title-126">
+<script type="module" src="./mobile-header.js?ui=clean-header-4"></script>
+<script type="module" src="./mobile-settings.js?ui=unified-tabs-2"></script>
+<link rel="stylesheet" href="./title-flow-draft.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./hero-carousel.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./elegant-controls.css?build=portfolio-demo-title-126">
+<link rel="stylesheet" href="./demo-title.css?build=portfolio-demo-title-126">
+<script type="module" src="./hero-carousel.js?build=portfolio-demo-title-126"></script>
 </head>
 <body data-loading>
-<img id="cursor-ring" src="./art/menu-ring.png" alt="" width="48" height="48" fetchpriority="high" hidden>
+<img id="cursor-ring" src="./art/menu-ring.png?v=target-cursor-2" alt="" width="48" height="48" fetchpriority="high" hidden>
 <section id="loading-screen" aria-label="Loading Halflight">
  <div class="loading-shrine">
   <img src="./ue-emblem-sol.png" alt="" width="184" height="184" fetchpriority="high">
@@ -41,7 +49,7 @@
     <button type="button" id="level-return" hidden>Return to menu</button>
   </div>
 </section>
-<main id="front" inert>
+<main id="front" data-draft-page="home" inert>
   <header class="site-bar">
     <h1 id="title"><a href="./" aria-label="Halflight home"><span class="game-wordmark"><img class="title-eclipse" src="./ue-emblem-sol.png" alt="" aria-hidden="true"><img class="title-letters" src="./ue-emblem-type.svg" alt="Halflight" width="940" height="210"></span></a></h1>
     <nav class="front-tabs" role="tablist" aria-label="Main menu"><span class="front-tab-hint" id="front-tab-prev" aria-hidden="true">LB</span><button id="front-play-tab" type="button" role="tab" aria-controls="front-play" aria-selected="true">Play</button><button id="meta-open" type="button" role="tab" aria-controls="meta-panel" aria-selected="false" tabindex="-1">Boons</button><button id="cards-open" type="button" role="tab" aria-controls="cards-panel" aria-selected="false" tabindex="-1">Cards</button><button id="save-open" type="button" role="tab" aria-controls="save-panel" aria-selected="false" tabindex="-1">Progress</button><span class="front-tab-hint" id="front-tab-next" aria-hidden="true">RB</span></nav><div class="meta-front-actions"><span class="front-wallet"><span class="meta-crystal" aria-hidden="true"></span> <b id="meta-front-balance">0</b> <span>Lightshards</span></span><span class="site-status"><i></i> <span id="server-status">Solo demo</span></span></div>
@@ -67,7 +75,8 @@
       <span>Settings</span>
     </button>
   </div>
-  <div id="front-play" data-selection="false" role="tabpanel" aria-labelledby="front-play-tab">
+  <nav id="draft-main-menu" aria-label="Main menu"><button class="draft-menu-button" id="draft-single" type="button"><span>Single Player</span></button><button class="draft-menu-button" id="draft-upgrades" type="button"><span>Upgrades</span></button><button class="draft-menu-button" id="draft-progress" type="button"><span>Progress</span></button><button class="draft-menu-button" id="draft-settings" type="button"><span>Settings</span></button><button class="draft-menu-button" id="draft-exit" type="button"><span>Exit</span></button></nav><nav id="draft-upgrade-menu" aria-label="Upgrades" hidden><button class="draft-menu-button" id="draft-boons" type="button"><span>Boons</span></button><button class="draft-menu-button" id="draft-cards" type="button"><span>Cards</span></button><button class="draft-menu-button" id="draft-upgrade-back" type="button"><span>Back</span></button></nav><div id="draft-subnav" hidden><button class="plain" id="draft-back" type="button">← Back</button><span id="draft-breadcrumb" aria-live="polite"></span><div id="selection-catalog-switch" hidden><button class="plain" id="selection-switch-boons" type="button">Boons</button><button class="plain" id="selection-switch-cards" type="button">Cards</button></div><span id="selection-catalog-status" role="status"></span></div>
+<div id="front-play" data-selection="false" role="tabpanel" aria-labelledby="front-play-tab">
 
   <section class="hero" aria-labelledby="hero-chapter hero-land">
     <div class="hero-copy">
@@ -89,7 +98,7 @@
     </div>
   </section>
 
-  <section id="selection-heading" class="panel selection-heading" hidden><div><p class="eyebrow">STEP 2 OF 2</p><h1>Choose your character</h1><p id="selection-context" class="lobby-hint"></p></div><button id="selection-back" class="plain" type="button">Back</button></section>
+  <section id="selection-heading" class="panel selection-heading" hidden><div><p class="eyebrow">STEP 2 OF 2</p><h1>Choose your character</h1><p id="selection-context" class="lobby-hint"></p></div><div class="selection-actions"><div class="selection-catalog-actions" aria-label="Permanent upgrades"><button id="selection-boons" type="button" class="plain">Boons</button><button id="selection-cards" type="button" class="plain">Cards</button></div><button id="selection-back" class="plain" type="button">Back</button></div></section>
   <div class="entry-layout">
     <section class="panel roster" aria-labelledby="class-heading">
       <div class="panel-heading"><h2 id="class-heading">Available classes</h2><span id="role-label" class="role-label"></span></div>
@@ -324,10 +333,11 @@
   </div>
 </dialog>
 <dialog id="leave-confirm-dialog" aria-labelledby="leave-confirm-title"><section class="leave-confirm-box"><p class="eyebrow">END EXPEDITION</p><h2 id="leave-confirm-title">Leave expedition?</h2><p>Leaving early forfeits all Lightshards collected or earned during this expedition, all expedition gold, levels, equipment, cards, and items. Gold will not convert to Lightshards. Previously banked Lightshards and permanent upgrades are kept.</p><p id="leave-confirm-party" class="lobby-hint"></p><div class="leave-confirm-actions"><button id="leave-stay" type="button" class="gold">Stay</button><button id="leave-confirm" type="button" class="plain">Leave expedition</button></div></section></dialog>
+<dialog id="draft-exit-dialog" aria-labelledby="draft-exit-title"><section class="leave-confirm-box"><p class="eyebrow">HALFLIGHT</p><h2 id="draft-exit-title">Exit game?</h2><p>Close this tab to exit. Your saved progress stays on this device.</p><div class="leave-confirm-actions"><button class="gold" type="button" id="draft-exit-stay">Stay</button><button class="plain" type="button" id="draft-exit-close">Close tab</button></div><p id="draft-exit-status" role="status"></p></section></dialog>
 <dialog id="restoration" aria-label="Restoring the temple light">
   <canvas id="restoration-scene" aria-hidden="true"></canvas>
   <button type="button" id="skip-restoration" class="plain">Skip</button>
 </dialog>
-<script type="module" src="./load-game.js?build=portfolio-demo-polish-124"></script>
+<script type="module" src="./load-game.js?build=portfolio-demo-title-126"></script>
 </body>
 </html>

@@ -65,7 +65,7 @@ export function installMobileNative(){
   const input=node('input','mn-search');input.type='search';input.placeholder=placeholder;input.setAttribute('aria-label',placeholder);input.autocomplete='off';
   const tools=node('div','mn-searchbar'),count=node('span','mn-search-count');tools.append(input,count);container.before(tools);created.push(tools);
   const apply=()=>{const q=input.value.trim().toLowerCase();let n=0,total=0;for(const tile of container.querySelectorAll(selector)){const yes=!q||tile.textContent.toLowerCase().includes(q);tile.toggleAttribute('data-mn-filtered',!yes);total++;if(yes)n++}count.textContent=q?n+' / '+total:total+' options'};
-  input.addEventListener('input',apply);filterFns.push(()=>{for(const tile of container.querySelectorAll('[data-mn-filtered]'))tile.removeAttribute('data-mn-filtered')});observe(container,apply,{childList:true,subtree:true});apply()
+  input.addEventListener('input',apply);container.hfSyncMobileFilter=apply;filterFns.push(()=>{delete container.hfSyncMobileFilter;for(const tile of container.querySelectorAll('[data-mn-filtered]'))tile.removeAttribute('data-mn-filtered')});observe(container,apply,{childList:true,subtree:true});apply()
  }
  function mount(){
   active=true;document.documentElement.dataset.mobileNative='true';
@@ -115,20 +115,6 @@ export function installMobileNative(){
   for(const [key,label] of [['equipped','Gear'],['bag','Bag'],['detail','Details'],['stats','Stats'],['build','Build']])packNav.append(tab(key,label,()=>switchPack(key)));
   observe(pack,syncPack,{attributes:true,attributeFilter:['hidden','class']});switchPack('equipped');syncPack();
   window.hfMobilePackRoute=routePack;
-  // Settings become two dedicated screens, with existing save/fullscreen
-  // buttons at the top of the Gameplay page, and bindings on Controls.
-  const dialog=control.querySelector('.controls-dialog');
-  settingsNav=create(dialog,'nav','mn-settings-nav');
-  for(const [key,label] of [['gameplay','Game'],['controls','Controls']])settingsNav.append(tab(key,label,()=>switchSettings(key)));
-  settingsPages=create(dialog,'div','mn-settings-pages');
-  const game=panel('gameplay','Game settings','Audio, display and expedition'),bindings=panel('controls','Control settings','Controller and keyboard bindings');
-  settingsPages.append(game,bindings);
-  move(dialog.querySelector('.game-settings'),game);
-  move(dialog.querySelector('.controls-actions'),game);
-  move(dialog.querySelector('.settings-bar'),bindings);
-  move($('binding-capture'),bindings);move(dialog.querySelector('.control-body'),bindings);move($('reset-bindings'),bindings);
-  switchSettings('gameplay');
-  observe(control,()=>{if(control.open)switchSettings('gameplay')},{attributes:true,attributeFilter:['open']});
  }
  function unmount(){
   active=false;delete document.documentElement.dataset.mobileNative;delete window.hfMobilePackRoute;delete $('pack').dataset.mnPack;

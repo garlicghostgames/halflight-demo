@@ -1,0 +1,532 @@
+/* Halflight compact touch layout. Desktop and combat input routing untouched. */
+.hf-density-search{display:none}
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+:root{--density-edge:max(6px,env(safe-area-inset-left),env(safe-area-inset-right))}
+#front{--edge:var(--density-edge);padding-inline:var(--density-edge);padding-bottom:max(8px,var(--screen-bottom))}
+html:not([data-mobile-native=true]) #front{position:relative}
+html:not([data-mobile-native=true]) #front .site-bar{grid-template-columns:minmax(0,1fr) auto 178px;grid-template-rows:44px 44px;gap:2px;padding:2px 0 4px}
+html:not([data-mobile-native=true]) #front .site-bar #title{grid-column:1;grid-row:1;min-width:0;justify-self:start}
+html:not([data-mobile-native=true]) #front #title a{width:min(100%,176px);max-height:42px}
+html:not([data-mobile-native=true]) #front .site-bar .meta-front-actions{grid-column:2;grid-row:1;margin:0;align-self:center;justify-self:end;min-width:0}
+html:not([data-mobile-native=true]) #front .site-bar .front-tabs{grid-column:1/-1;grid-row:2;width:100%;max-width:none;gap:3px}
+#front .front-tabs button{min-height:44px;font-size:13px;padding:3px 2px}
+html:not([data-mobile-native=true]) #front .front-tools{position:absolute;inset:2px var(--density-edge) auto auto;width:178px;max-width:178px;height:44px;min-height:44px;margin:0;gap:0;transform:none;justify-content:flex-end}
+html:not([data-mobile-native=true]) #front .front-tools #music-player button,html:not([data-mobile-native=true]) #front .front-tools #front-help{width:44px;height:44px;min-width:44px;min-height:44px;padding:0}
+html:not([data-mobile-native=true]) #front #music-player{min-width:0}
+html:not([data-mobile-native=true]) #front .front-wallet{font-size:11px;gap:2px}
+html:not([data-mobile-native=true]) #front .front-wallet>span:last-child{display:none}
+html:not([data-mobile-native=true]) #front #front-play:not([hidden]){display:flex;flex-direction:column;gap:5px}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=false][data-chapters=off] .entry-layout{order:1}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=false][data-chapters=off] .campaign-selector{order:2}
+/* The landing roster is decorative and noninteractive; all actual heroes remain on step 2. */
+html:not([data-mobile-native=true]) #front #front-play[data-selection=false] .roster{display:none}
+html:not([data-mobile-native=true]) #front #front-play .hero{min-height:0;margin:0}
+html:not([data-mobile-native=true]) #front #front-play .hero-copy{width:80%;padding:7px 6px 9px 10px}
+#front #front-play .hero-copy #hero-land{font-size:21px;line-height:1.1;margin:2px 0}
+#front #front-play .hero-text{font-size:12px;line-height:1.28;margin:3px 0}
+#front #front-play .hero-copy .eyebrow{font-size:10px;margin:0}
+html:not([data-mobile-native=true]) #front #front-play .entry-layout{margin:0;gap:5px;width:100%;min-height:0}
+html:not([data-mobile-native=true]) #front #front-play .campaign-selector{margin:0;padding:6px;gap:4px}
+#front #front-play :is(#start-panel,#lobby-panel){padding:7px}
+#front #front-play .panel-heading{margin:0 0 4px;gap:3px}
+#front #front-play :is(.panel-heading h2,.campaign-heading h2){font-size:17px;line-height:1.18;margin:0}
+#front #front-play .party-tabs{margin:0 0 5px;gap:4px}
+#front #front-play .party-tabs button,#front #front-play #player-name{min-height:44px}
+#front #front-play .lobby-hint,#front #front-play .chapter-host-hint{margin:3px 0;font-size:12px;line-height:1.25}
+#front #front-play #front-error{min-height:1.3em;margin:3px 0 0}
+#front #front-play #lobby-hint{min-height:2.5em;margin:3px 0 0}
+#front #front-play .start-panel :is(.gold,.plain){font-size:14px;min-height:44px}
+html:not([data-mobile-native=true]) #front #front-play:is([data-chapters=solo],[data-chapters=party]) .campaign-levels,html:not([data-mobile-native=true]) #front #front-play .campaign-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-card:nth-child(n){grid-column:auto;min-height:96px;height:auto;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:48px auto auto;gap:0;align-content:start}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-card .campaign-art{height:48px;min-height:0;width:100%;flex:none;grid-row:1}
+html:not([data-mobile-native=true]) #front #front-play .campaign-art :is(img,canvas),html:not([data-mobile-native=true]) #front #front-play .campaign-art::after{height:48px}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-card .campaign-copy{display:flex;min-height:0;padding:3px 4px;gap:2px;width:100%;box-sizing:border-box;grid-row:2;grid-column:1}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-card .campaign-copy strong{font:700 12px/1.12 Georgia,serif;overflow-wrap:anywhere}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-copy .campaign-temple{font:500 10px/1.1 system-ui}
+html:not([data-mobile-native=true]) #front #front-play .campaign-levels .campaign-card .campaign-available{display:block!important;position:static;transform:none;font:650 9px/1.15 system-ui;text-align:center;white-space:normal;padding:1px 3px 4px;grid-row:3;grid-column:1}
+#front #front-play .campaign-heading{margin:0;gap:4px}
+#front #front-play .difficulty-section{gap:4px;padding-block:4px;margin:0}
+#front #front-play #difficulty-summary{font-size:11px;line-height:1.3}
+#front #front-play #difficulty-picks .difficulty-card{min-height:48px;padding:3px;gap:2px}
+#front #front-play .difficulty-card strong{font-size:12px}
+#front #front-play .difficulty-card small{font-size:10px}
+#front #front-play .difficulty-skull{width:18px;height:18px}
+#front #front-play #chapter-actions:not([hidden]){gap:4px;margin:4px 0 0;padding:4px 0 0}
+#front #front-play #chapter-choice{margin:0;font-size:12px}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .entry-layout{display:flex;flex-direction:column;align-items:stretch}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .roster{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;height:auto;max-height:none;padding:6px;gap:4px}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .roster>*{grid-column:1;grid-row:auto;min-width:0}
+#front #front-play[data-selection=true] .selection-heading{padding:5px 7px;margin:0;gap:5px}
+#front #front-play[data-selection=true] .selection-heading h1{font-size:19px}
+#front #front-play[data-selection=true] .class-progression{margin:0;gap:3px;font-size:11px}
+#front #front-play[data-selection=true] .class-progression p{font-size:11px;margin:0}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-picks{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:62px;gap:3px;max-height:none;min-height:0;overflow:visible}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card{min-height:60px;height:100%;font:600 10px/1.1 system-ui;gap:1px;padding:2px 1px}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card canvas{width:42px;height:34px;max-height:34px;object-fit:contain}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card span{min-height:0;max-width:100%;font-size:10px;line-height:1.1;overflow-wrap:anywhere}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card[data-locked=true]{padding-bottom:12px}
+#front #front-play[data-selection=true] .class-card .class-lock{font-size:9px;bottom:2px}
+#front #front-play[data-selection=true] #class-details{min-height:0;height:auto;max-height:none;overflow:visible;padding:4px}
+#front #front-play[data-selection=true] #class-details .class-preview-abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#front #front-play[data-selection=true] #class-details .class-preview-ability{padding:4px;gap:2px}
+#front #front-play[data-selection=true] #class-details .class-preview-ability :is(p,small){font-size:11px;line-height:1.3}
+#front #front-play[data-selection=true] #class-details .class-preview-ability h3{font-size:13px;line-height:1.15}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] #solo-selection-panel:not([hidden]){order:-1;position:sticky;top:0;z-index:9;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 5px;padding:5px 6px;background:#152332f7}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] #solo-selection-panel .panel-heading{display:none}
+html:not([data-mobile-native=true]) #front #solo-selection-panel #solo-hint{grid-column:1/-1;margin:0;font-size:11px}
+#front #solo-selection-panel #solo-start{min-height:44px;margin:0}
+#front :is(#meta-panel,#cards-panel,#save-panel){margin:3px 0;padding:6px}
+#front :is(#meta-panel,#cards-panel,#save-panel) .meta-head{gap:4px;margin:0;padding:0}
+#front :is(#meta-panel,#cards-panel,#save-panel) .meta-head h2{font-size:20px;line-height:1.1;margin:0}
+#front :is(#meta-panel,#cards-panel) .meta-explain{font:400 11px/1.28 system-ui;margin:4px 0 5px}
+#front .meta-wallet{padding:3px 5px;font-size:11px}
+#front .card-library-section{margin:6px 0 12px}
+#front .card-library-heading{gap:3px;margin:0}
+#front .card-library-heading h3{font-size:15px;line-height:1.2;margin:0}
+#front .card-library-explain{font:400 11px/1.25 system-ui;margin:2px 0 4px}
+#front .card-library-grid,#front .meta-grid-uniform{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#front .card-library-tile,#front .meta-grid-uniform .meta-tile{box-sizing:border-box;--rim:10px;min-width:0;width:100%;height:101px;min-height:101px;grid-template-rows:38px minmax(30px,1fr) 15px;gap:2px;padding:4px 3px;align-content:stretch;content-visibility:auto;contain-intrinsic-size:auto 101px}
+#front .card-library-tile .card-library-art,#front .meta-grid-uniform .meta-glyph{width:37px;height:37px;margin:0}
+#front .card-library-tile .card-library-name,#front .meta-grid-uniform .meta-name{font:650 11px/1.18 system-ui;max-width:100%;margin:0;min-height:0;overflow-wrap:anywhere}
+#front .mobile-catalog-summary{font-size:10px}
+#front .meta-grid-uniform .meta-tile{height:106px;min-height:106px;grid-template-rows:35px minmax(25px,1fr) 13px 14px;contain-intrinsic-size:auto 106px}
+#front .meta-grid-uniform .meta-glyph{width:34px;height:34px}
+#front .hf-density-search{display:flex;gap:5px;align-items:center;margin:4px 0 6px}
+#front .hf-density-search input{font:500 16px/1.2 system-ui;min-height:44px;flex:1 1 auto;background:#101b26;border:1px solid #756148;border-radius:4px;padding:5px 7px;color:#fbecd0;width:0;min-width:0}
+#front .hf-density-search output{font:600 11px/1.15 system-ui;color:#d0c7b7;white-space:nowrap}
+#front [data-density-filtered]{display:none!important}
+.mobile-catalog-dialog[open]{padding:9px;max-height:calc(100dvh - 12px);width:min(95vw,420px)}
+.mobile-catalog-header{padding-bottom:5px;gap:5px}
+.mobile-catalog-header h2{font-size:19px}
+.mobile-catalog-body{gap:6px;padding-top:7px}
+.mobile-catalog-body :is(.card-library-art,.meta-glyph){width:68px;height:68px}
+.mobile-catalog-body :is(.card-library-desc,.meta-desc,.card-library-effect,.meta-stat){font-size:14px;line-height:1.32}
+}
+
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+#pack{width:calc(100% - 2 * var(--density-edge));max-height:calc(100dvh - 2 * max(6px,env(safe-area-inset-top),env(safe-area-inset-bottom)))}
+#pack>header{padding:4px 48px 4px 7px;gap:3px 6px}
+#pack #pack-title,#pack.shopping #pack-title{font-size:18px}
+#pack #close-pack{width:44px;height:44px;min-width:44px;right:3px;top:2px}
+#pack :is(#trade-switch,#view-abilities,#give-gold,#bag-sort,#shop-reroll,.pack-return){min-height:44px;font-size:12px;padding:4px 6px}
+#pack :is(#inventory-gold,#inventory-shards,#pack-level){font:650 11px/1.2 system-ui;padding:2px 3px}
+#pack .pack-layout{gap:4px;padding:5px 6px 9px}
+#pack .pack-layout .pack-label{font-size:10px;letter-spacing:.04em;margin:2px 0 0}
+#pack .pack-layout #gear-slots{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#pack .worn-item{min-height:47px;font-size:11px;gap:1px}
+#pack .worn-item .item-icon{width:26px}
+#pack .bag-heading{gap:3px;margin:0}
+#pack :is(#bag-title,#pack-total-title){font-size:15px}
+#pack #bag-count{font-size:11px}
+#pack #bag-items,#pack.shopping #bag-items{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#pack #bag-items>.pack-item,#pack.shopping #bag-items>.pack-item{min-height:48px;height:52px;aspect-ratio:auto;padding:2px;gap:1px}
+#pack #bag-items .item-icon,#pack.shopping #bag-items .item-icon{width:30px;max-width:90%;height:auto}
+#pack.shopping #bag-items .pack-item .price{font-size:10px}
+#pack #shop-controls{margin:3px 0}
+#pack #shop-shelves{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+#pack .shop-shelf{font:650 10px/1.15 system-ui;white-space:normal;min-height:44px}
+#pack .shop-refresh{margin-top:4px;gap:5px}
+#pack #shop-policy{font-size:11px;margin:2px 0}
+#pack #rarity-legend{font-size:10px;line-height:1.3;gap:3px 6px}
+#pack .pack-layout>.inspection{padding:4px 0 0;gap:4px}
+#pack #item-detail{grid-template-columns:44px minmax(0,1fr);gap:3px 5px}
+#pack #item-detail .inspection-art{height:44px}
+#pack #item-detail .inspection-art .item-icon{width:33px}
+#pack #item-detail .item-tier{font-size:10px}
+#pack #item-detail h3{font-size:17px}
+#pack #item-detail .stat-list div{font-size:12px;line-height:1.35}
+#pack #item-detail .item-actions{gap:3px;margin:3px 0}
+#pack #item-detail .item-actions button{min-height:44px;font-size:12px;padding:4px 5px}
+#pack :is(#item-detail p,.armor-set,#ability-summary p){font-size:12px;line-height:1.3}
+#pack #pack-total-stats{margin-top:6px;padding-top:5px}
+#pack #pack-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+#pack #pack-stats>div{min-height:28px;padding:3px 4px}
+#pack #pack-stats>div span{font-size:11px}
+#pack #pack-stats>div b{font-size:12px}
+#pack #pack-hints{font-size:11px;padding:4px;gap:3px}
+#upgrade-panel .upgrade-dialog{width:100%;max-width:none;padding:6px}
+#upgrade-panel .upgrade-kicker{font-size:10px;margin:0}
+#upgrade-panel h2{font-size:19px;line-height:1.1;margin:2px 0}
+#upgrade-panel .upgrade-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:4px;margin:5px 0 7px;align-items:stretch}
+#upgrade-panel .upgrade-card{--rim:10px;min-height:148px;padding:5px;gap:2px;height:auto;max-width:none}
+#upgrade-panel .upgrade-type{font-size:9px;line-height:1.1;padding-inline:3px}
+#upgrade-panel .upgrade-title{font-size:14px;line-height:1.14;margin:0}
+#upgrade-panel .upgrade-description{font-size:11px;line-height:1.24;padding:0;margin:0}
+#upgrade-panel .upgrade-art{width:42px;height:42px}
+#upgrade-panel .upgrade-value{font-size:13px;min-height:0;padding:2px 0;gap:2px}
+#upgrade-panel .upgrade-value .rank-increase{font-size:11px}
+#upgrade-panel .upgrade-footer{position:sticky;bottom:0;z-index:7;background:#141e2bf4;padding:4px 0;gap:4px}
+#upgrade-panel .upgrade-footer button{min-height:44px;flex-direction:row;gap:3px;padding:4px;font-size:12px}
+#upgrade-panel .upgrade-footer b{font-size:11px}
+#upgrade-panel :is(.upgrade-build,.upgrade-build-row){gap:3px}
+#upgrade-panel .upgrade-build-label{font-size:11px;margin:2px 0}
+#play{--tap:46px;--stick:92px;--tray:calc(2 * var(--tap) + 12px)}
+#play .game-header{min-height:50px;padding-top:var(--top)}
+#play .game-header nav button{min-width:44px;min-height:44px;padding:0 4px}
+#play #ability-bar{gap:4px}
+#play #mini-button #minimap{width:76px}
+#play #mini-button[data-expanded=true] #minimap{width:min(89vw,calc(100dvh - 120px),480px)}
+#play .health-emblem{height:18px}
+#play #experience{top:calc(var(--top) + 20px)}
+#play #chapter-timer{top:calc(var(--top) + 39px)}
+#play :is(#touch-interact,#touch-equip,#touch-salvage):not([hidden]){height:var(--tap);min-width:44px}
+html[data-mobile-native=true]{--mn-edge:var(--density-edge)!important;--mn-bottom:49px!important}
+html[data-mobile-native=true] #front{padding-bottom:calc(var(--mn-bottom) + env(safe-area-inset-bottom) + 9px)!important}
+html[data-mobile-native=true] .mn-topbar{min-height:44px;padding:0 3px;margin:2px 0 0;gap:4px}
+html[data-mobile-native=true] .mn-brand img{width:24px;height:24px}
+html[data-mobile-native=true] .mn-brand strong{font-size:14px;letter-spacing:.03em}
+html[data-mobile-native=true] .mn-wallet{column-gap:2px}
+html[data-mobile-native=true] .mn-wallet b{font-size:12px}
+html[data-mobile-native=true] .mn-bottom-nav{min-height:var(--mn-bottom);padding:2px;bottom:max(3px,env(safe-area-inset-bottom));gap:2px}
+html[data-mobile-native=true] .mn-tab{min-height:44px;padding:2px!important;gap:1px;font-size:11px}
+html[data-mobile-native=true] .mn-tab svg{width:18px;height:18px}
+html[data-mobile-native=true] .mn-utility{margin:2px 0}
+html[data-mobile-native=true] .mn-utility #music-player{padding:0!important;gap:1px!important}
+html[data-mobile-native=true] .mn-utility #music-player button{width:44px!important;height:44px!important;min-height:44px!important;min-width:44px!important}
+html[data-mobile-native=true] .mn-page-heading{padding:3px 0;gap:1px}
+html[data-mobile-native=true] .mn-page-heading h2{font-size:18px}
+html[data-mobile-native=true] .mn-page-heading p{font-size:11px}
+html[data-mobile-native=true] #front #front-play .mn-page:not([hidden]){gap:4px}
+html[data-mobile-native=true] #front #front-play .mn-page .panel{padding:6px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero{min-height:120px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero-copy{padding:8px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero-copy h2{font-size:24px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=home] .hero-text{font-size:12px!important;line-height:1.28!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-selector{padding:6px!important;gap:4px}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-levels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-card{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:48px auto auto!important;min-height:94px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-card .campaign-art{grid-row:1!important;grid-column:1!important;height:48px!important;min-height:48px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-copy{grid-row:2!important;grid-column:1!important;padding:3px 4px!important;gap:2px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-copy strong{font-size:14px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-temple{font-size:10px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-available{grid-row:3!important;grid-column:1!important;padding:0 4px 4px!important;font-size:10px!important}
+html[data-mobile-native=true] #front #front-play .mn-page #difficulty-picks button{min-height:48px!important}
+html[data-mobile-native=true] #front #front-play .mn-page #chapter-actions{padding:5px!important;gap:4px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks{grid-auto-rows:62px!important;gap:3px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks button{min-height:60px!important;padding:2px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-picks button canvas{height:35px!important;max-width:44px!important}
+html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #solo-selection-panel{bottom:calc(var(--mn-bottom) + 3px);padding:4px!important}
+html[data-mobile-native=true] #front :is(#meta-panel,#cards-panel,#save-panel){padding:6px!important}
+html[data-mobile-native=true] #front :is(#meta-panel,#cards-panel,#save-panel) .meta-head h2{font-size:20px!important}
+html[data-mobile-native=true] #front .mn-searchbar{margin:3px 0 5px;gap:4px}
+html[data-mobile-native=true] #front .mn-search{min-height:44px;font-size:16px;padding:5px}
+html[data-mobile-native=true] #front .meta-grid-uniform,html[data-mobile-native=true] #front .card-library-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+html[data-mobile-native=true] #front #card-library .card-library-tile{min-height:101px!important;height:101px!important;grid-template-rows:38px minmax(30px,1fr) 15px!important;padding:4px 3px!important;gap:2px!important}
+html[data-mobile-native=true] #front #card-library .card-library-art{width:37px!important;height:37px!important}
+html[data-mobile-native=true] #front .meta-grid-uniform .meta-tile{min-height:106px!important;height:106px!important;grid-template-rows:35px minmax(25px,1fr) 13px 14px!important;padding:4px 3px!important;gap:2px!important}
+html[data-mobile-native=true] #front .meta-grid-uniform .meta-glyph{width:34px!important;height:34px!important}
+html[data-mobile-native=true] #front .card-library-heading h3{font-size:15px!important;margin:0}
+html[data-mobile-native=true] #front .card-library-heading{margin:3px 0!important}
+html[data-mobile-native=true] #pack{padding-bottom:calc(var(--mn-bottom) + env(safe-area-inset-bottom) + 7px)!important}
+html[data-mobile-native=true] #pack>header{margin:2px var(--mn-edge) 0!important;padding:3px 48px 3px 6px!important;min-height:44px}
+html[data-mobile-native=true] #pack .mn-pack-pages{padding:4px var(--mn-edge) 7px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .character-card{min-height:46px!important;padding:4px!important;gap:6px!important;margin:0 0 4px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .character-card canvas{width:47px!important;height:40px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #gear-slots{gap:3px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .worn-item{min-height:48px!important;gap:1px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-items{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-items>*{height:50px!important;min-height:48px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #bag-items .item-icon{width:28px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages .bag-heading{margin:1px 0 4px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions{bottom:calc(var(--mn-bottom) + max(3px,env(safe-area-inset-bottom)));gap:3px!important;padding:3px!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #pack-stats>div{min-height:31px!important;padding:3px 4px!important}
+}
+@media(pointer:coarse) and (max-width:359px){
+#front .card-library-grid,#front .meta-grid-uniform,html[data-mobile-native=true] #front .card-library-grid,html[data-mobile-native=true] #front .meta-grid-uniform{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#front #front-play[data-selection=true] .class-picks{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(pointer:coarse) and (min-width:390px) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+html[data-mobile-native=true] #front .mn-utility{position:absolute;top:3px;right:calc(var(--mn-edge) + 97px);z-index:13;width:135px;max-width:135px;margin:0}
+html[data-mobile-native=true] #front .mn-topbar{margin-bottom:4px}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+html:not([data-mobile-native=true]) #front .site-bar{grid-template-columns:minmax(118px,22vw) minmax(0,1fr) auto 178px;grid-template-rows:44px}
+html:not([data-mobile-native=true]) #front .site-bar .front-tabs{grid-column:2;grid-row:1}
+html:not([data-mobile-native=true]) #front .site-bar .meta-front-actions{grid-column:3;grid-row:1}
+html:not([data-mobile-native=true]) #front #title a{width:100%}
+#front .card-library-grid,#front .meta-grid-uniform,html[data-mobile-native=true] #front .card-library-grid,html[data-mobile-native=true] #front .meta-grid-uniform{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+#front .card-library-tile,html[data-mobile-native=true] #front #card-library .card-library-tile{height:94px!important;min-height:94px!important;grid-template-rows:34px minmax(28px,1fr) 14px!important;contain-intrinsic-size:auto 94px}
+#front .meta-grid-uniform .meta-tile,html[data-mobile-native=true] #front .meta-grid-uniform .meta-tile{height:99px!important;min-height:99px!important;grid-template-rows:32px minmax(23px,1fr) 13px 14px!important}
+#front .card-library-tile .card-library-art,html[data-mobile-native=true] #front #card-library .card-library-art{width:33px!important;height:33px!important}
+html:not([data-mobile-native=true]) #front #front-play:is([data-chapters=solo],[data-chapters=party]) .campaign-levels,html:not([data-mobile-native=true]) #front #front-play .campaign-levels{grid-template-columns:repeat(5,minmax(0,1fr))}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-picks{grid-template-columns:repeat(10,minmax(0,1fr))}
+html:not([data-mobile-native=true]) #front #front-play[data-selection=true] #class-details .class-preview-abilities{grid-template-columns:repeat(3,minmax(0,1fr))}
+#upgrade-panel .upgrade-choices{grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr))}
+#upgrade-panel .upgrade-card{min-height:155px}
+#pack #bag-items,#pack.shopping #bag-items,html[data-mobile-native=true] #pack .mn-pack-pages #bag-items{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #gear-slots{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+html[data-mobile-native=true] #pack .mn-pack-pages #pack-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+
+/* Final touch access polish: primary action before informational chapter overview,
+   and enough vertical space for two-line locked hero names. */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=false]:not([data-chapters=solo]):not([data-chapters=party]) .entry-layout{order:1}
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=false]:not([data-chapters=solo]):not([data-chapters=party]) .campaign-selector{order:2}
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-picks{grid-auto-rows:68px}
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card[data-locked=true] canvas{width:36px;height:26px;max-height:26px}
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card[data-locked=true] span{font-size:10px;line-height:1.05}
+ html:not([data-mobile-native=true]) #front #front-play[data-selection=true] .class-card[data-locked=true] .class-lock{font-size:8px;line-height:1;bottom:2px}
+}
+
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-details .class-preview-ability h3{font-size:14px!important;line-height:1.15!important;overflow-wrap:normal!important;word-break:normal!important}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-details .class-preview-ability :is(p,small){font-size:11px!important;line-height:1.3!important}
+ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=hero] #class-details .class-preview-ability{min-width:0!important;padding:4px!important;gap:2px!important;grid-template-columns:36px minmax(0,1fr)!important}
+}
+@media(pointer:coarse) and (min-width:360px) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front #card-library>.card-library-section:first-child .card-library-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+}
+
+
+@media(pointer:coarse) and (min-width:360px) and (max-width:389px){
+ html[data-mobile-native=true] #front .mn-utility{position:absolute;top:3px;right:calc(var(--mn-edge) + 82px);z-index:13;width:135px;max-width:135px;margin:0}
+ html[data-mobile-native=true] .mn-brand strong{font-size:13px}
+ html[data-mobile-native=true] .mn-brand img{width:21px;height:21px}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:620px){
+ #front :is(#cards-panel,#meta-panel):not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,48%);grid-template-rows:auto auto;align-items:center;gap:2px 7px}
+ #front :is(#cards-panel,#meta-panel) .meta-head{grid-column:1;grid-row:1;min-width:0}
+ #front :is(#cards-panel,#meta-panel) :is(.hf-density-search,.mn-searchbar){grid-column:2;grid-row:1;margin:0}
+ #front :is(#cards-panel,#meta-panel) .meta-explain{grid-column:1/-1;grid-row:2;margin:0 0 4px!important}
+ #front :is(#cards-panel,#meta-panel)>:is(#card-library,#meta-upgrade-list,#cards-status,#meta-status){grid-column:1/-1;min-width:0}
+ #front .card-library-tile,html[data-mobile-native=true] #front #card-library .card-library-tile{height:84px!important;min-height:84px!important;grid-template-rows:29px minmax(23px,1fr) 14px!important;contain-intrinsic-size:auto 84px;padding:3px!important}
+ #front .card-library-tile .card-library-art,html[data-mobile-native=true] #front #card-library .card-library-art{width:28px!important;height:28px!important}
+ #front .meta-grid-uniform .meta-tile,html[data-mobile-native=true] #front .meta-grid-uniform .meta-tile{height:91px!important;min-height:91px!important;grid-template-rows:28px minmax(22px,1fr) 13px 14px!important;contain-intrinsic-size:auto 91px;padding:3px!important}
+ #front .meta-grid-uniform .meta-glyph,html[data-mobile-native=true] #front .meta-grid-uniform .meta-glyph{width:27px!important;height:27px!important}
+ html[data-mobile-native=true] #front .mn-utility{right:calc(var(--mn-edge) + 96px);width:135px;max-width:135px}
+}
+
+
+@media(pointer:coarse) and (min-width:360px) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html[data-mobile-native=true] #front .mn-utility .front-tools{width:135px!important;max-width:135px!important;justify-content:flex-start!important}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-height:620px){
+ #front :is(#cards-panel,#meta-panel):not([hidden]){grid-template-columns:minmax(130px,24%) minmax(0,1fr) minmax(176px,30%);grid-template-rows:auto;gap:2px 6px}
+ #front :is(#cards-panel,#meta-panel) .meta-explain{grid-column:2;grid-row:1;font-size:11px!important;line-height:1.2!important;margin:0!important}
+ #front :is(#cards-panel,#meta-panel) :is(.mn-searchbar,.hf-density-search){grid-column:3;grid-row:1}
+ #front .card-library-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:3px 6px;margin:3px 0 7px}
+ #front .card-library-section .card-library-heading{grid-column:1;grid-row:1;margin:0!important}
+ #front .card-library-section .card-library-explain{grid-column:2;grid-row:1;margin:0;font-size:10px;line-height:1.15;text-align:right}
+ #front .card-library-section .card-library-grid{grid-column:1/-1;grid-row:2}
+}
+
+
+@media(pointer:coarse) and (min-width:650px) and (max-height:620px){
+ html[data-mobile-native=true] #front #card-library .card-library-tile{height:72px!important;min-height:72px!important;grid-template-rows:24px minmax(22px,1fr) 13px!important;contain-intrinsic-size:auto 72px}
+ html[data-mobile-native=true] #front #card-library .card-library-art{width:24px!important;height:24px!important}
+}
+
+
+/* Mobile inline catalog: full descriptions, tags, rank values and real purchase
+   buttons are always visible. No modal or duplicate purchase action required. */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #cards-panel #card-library .card-library-grid,
+ html #front #meta-panel #meta-upgrade-list.meta-grid-uniform{
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;align-items:stretch
+ }
+ html #front #cards-panel #card-library .card-library-tile,
+ html #front #meta-panel #meta-upgrade-list .meta-tile{
+   display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;
+   grid-template-rows:auto auto auto 1fr auto auto!important;
+   width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+   padding:6px!important;gap:5px!important;align-content:start;align-items:start;justify-items:stretch;
+   content-visibility:visible!important;contain-intrinsic-size:none!important;--rim:11px;
+ }
+ html #front #cards-panel #card-library .card-library-art,
+ html #front #meta-panel #meta-upgrade-list .meta-glyph{
+   display:block!important;grid-column:1!important;grid-row:1!important;width:36px!important;height:36px!important;align-self:center;justify-self:center;margin:0!important
+ }
+ html #front #cards-panel #card-library .card-library-name,
+ html #front #meta-panel #meta-upgrade-list .meta-name{
+   grid-column:2!important;grid-row:1!important;align-self:center;text-align:left;
+   font:700 13px/1.2 system-ui!important;white-space:normal!important;overflow-wrap:anywhere!important;
+   margin:0!important;max-height:none!important;overflow:visible!important;min-height:0!important
+ }
+ html #front #cards-panel #card-library .card-library-tile-head,
+ html #front #meta-panel #meta-upgrade-list .meta-category{
+   display:flex!important;grid-column:1/-1!important;grid-row:2!important;flex-wrap:wrap;justify-content:center;
+   min-height:0!important;margin:0!important;padding:0 2px!important;line-height:1.25!important;font-size:9px!important;letter-spacing:.04em
+ }
+ html #front #cards-panel #card-library .card-effect-tags{
+   display:flex!important;grid-column:1/-1!important;grid-row:3!important;gap:3px;flex-wrap:wrap;max-height:none!important;overflow:visible!important;justify-content:center;margin:0!important
+ }
+ html #front #cards-panel #card-library .card-effect-tag{font-size:9px!important;line-height:1.15!important;padding:2px 3px!important;white-space:normal!important;overflow-wrap:anywhere}
+ html #front #meta-panel #meta-upgrade-list .meta-rank-group{
+   display:flex!important;grid-column:1/-1!important;grid-row:3!important;justify-content:center;gap:4px!important;margin:0!important
+ }
+ html #front #meta-panel #meta-upgrade-list .meta-pips{display:flex!important;gap:4px!important}
+ html #front #meta-panel #meta-upgrade-list .meta-pips i{width:5px;height:5px}
+ html #front #cards-panel #card-library .card-library-desc,
+ html #front #meta-panel #meta-upgrade-list .meta-desc{
+   display:block!important;grid-column:1/-1!important;grid-row:4!important;
+   font:400 12px/1.32 system-ui!important;color:#e4e9ef!important;text-align:left!important;
+   max-width:none!important;max-height:none!important;height:auto!important;min-height:0!important;
+   white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+   -webkit-line-clamp:unset!important;line-clamp:unset!important;margin:0!important;padding:0!important;
+ }
+ html #front #cards-panel #card-library .card-library-effect,
+ html #front #meta-panel #meta-upgrade-list .meta-stat{
+   display:block!important;grid-column:1/-1!important;grid-row:5!important;align-self:end;
+   min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;
+   margin:0!important;padding:3px 0!important;font:650 12px/1.2 system-ui!important
+ }
+ html #front #card-library .card-level-range{padding-top:5px!important;gap:2px!important}
+ html #front #card-library .card-level-heading{font-size:9px!important;letter-spacing:0!important}
+ html #front #card-library .card-level-row{font-size:12px!important}
+ html #front #card-library .card-level-row strong{white-space:normal!important;overflow-wrap:anywhere!important}
+ html #front #card-library .card-level-stat{font-size:11px!important;line-height:1.2!important}
+ html #front #cards-panel #card-library .card-library-buy,
+ html #front #meta-panel #meta-upgrade-list .meta-buy{
+   display:flex!important;grid-column:1/-1!important;grid-row:6!important;width:100%!important;min-height:44px!important;
+   font-size:12px!important;line-height:1.2!important;padding:4px!important;align-self:end
+ }
+ html #front #cards-panel #card-library .card-library-action-spacer{visibility:hidden!important;pointer-events:none!important}
+ html #front :is(#card-library,#meta-upgrade-list) .mobile-catalog-preview,
+ html #front :is(#card-library,#meta-upgrade-list) .mobile-catalog-summary{display:none!important}
+}
+@media(pointer:coarse) and (min-width:650px) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (min-width:650px) and (max-height:620px){
+ html #front #cards-panel #card-library .card-library-grid,
+ html #front #meta-panel #meta-upgrade-list.meta-grid-uniform{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+
+
+
+/* Mobile header keeps the title artwork alone, with music in Settings. */
+.hf-mobile-logo{display:none}
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front>.hf-mobile-logo{display:flex!important;width:100%;height:37px;min-height:37px;align-items:center;justify-content:center;padding:2px 0 3px;margin:0;background:transparent;position:relative}
+ html:not([data-mobile-native=true]) #front .site-bar{display:block!important;padding:0 46px 3px 0!important;min-height:44px!important;height:auto!important;margin:0!important}
+ html:not([data-mobile-native=true]) #front .site-bar #title,
+ html:not([data-mobile-native=true]) #front .site-bar .meta-front-actions{display:none!important}
+ html:not([data-mobile-native=true]) #front .site-bar .front-tabs{display:flex!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:3px!important;justify-content:stretch!important}
+ html:not([data-mobile-native=true]) #front .site-bar .front-tabs button{flex:1 1 0;min-width:0;min-height:44px!important;font-size:12px!important}
+ html:not([data-mobile-native=true]) #front .front-tools{position:absolute!important;top:37px!important;right:var(--density-edge,6px)!important;width:44px!important;height:44px!important;min-height:44px!important;max-width:44px!important;padding:0!important;margin:0!important;transform:none!important}
+ html:not([data-mobile-native=true]) #front .front-tools #front-help{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;display:grid!important;place-items:center}
+ html:not([data-mobile-native=true]) #front .front-tools #front-help span{display:none!important}
+ html[data-mobile-native=true] #front .mn-topbar{position:static!important;min-height:42px!important;height:auto!important;padding:2px 4px!important;justify-content:space-between!important;gap:6px!important}
+ html[data-mobile-native=true] #front .mn-topbar .mn-brand,html[data-mobile-native=true] #front .mn-utility{display:none!important}
+ html[data-mobile-native=true] #front .mn-topbar .mn-wallet{margin:0!important;position:static!important}
+ html[data-mobile-native=true] #front .mn-topbar .mn-settings{min-width:44px;min-height:44px;margin:0}
+ html #front .front-tools #music-player{display:none!important}
+ html #controls #music-player{display:flex!important;grid-column:1/-1!important;width:100%!important;min-height:44px!important;max-width:none!important;gap:4px!important;margin:0!important;padding:3px!important;align-items:center}
+ html #controls #music-player .track-label{display:flex!important;flex:1;min-width:0;align-items:center;font-size:11px;overflow:hidden}
+ html #controls #music-player .track-label #track-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ html #controls #music-player button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front>.hf-mobile-logo{height:29px;min-height:29px;padding:0}
+ html:not([data-mobile-native=true]) #front .front-tools{top:29px!important}
+}
+
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){html #front>.hf-mobile-logo{background:linear-gradient(90deg,transparent,#0b1924e8 28%,#0b1924e8 72%,transparent)!important}html #controls #music-player button svg{width:25px!important;height:25px!important;max-width:100%;max-height:100%}}
+
+/* Use the original shared wordmark proportions on every viewport. */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front>.hf-mobile-logo .game-wordmark{width:min(152px,65vw);height:auto;flex:none}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front>.hf-mobile-logo .game-wordmark{width:min(126px,65vw)}
+}
+
+/* Related settings are grouped, without duplicating their authoritative controls. */
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #controls[data-hf-grouped=true] .game-settings{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:0!important;margin:4px 0!important}
+ html #controls[data-hf-grouped=true] .hf-settings-group{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;border:1px solid #5c6d78;background:#111e2c;padding:7px;border-radius:4px;min-width:0}
+ html #controls[data-hf-grouped=true] .hf-settings-group h3,
+ html #controls[data-hf-grouped=true] .hf-controls-heading{font:700 16px/1.2 Georgia,serif;color:#f4d49c;margin:0 0 3px!important;padding:0 0 5px;border-bottom:1px solid #71654e}
+ html #controls[data-hf-grouped=true] .hf-settings-group :is(button,select){min-height:44px;max-width:100%}
+ html #controls[data-hf-grouped=true] .hf-settings-group .cast-setting{margin:0!important;padding:0!important}
+ html #controls[data-hf-grouped=true] .hf-settings-group .volume-setting{margin:0!important;padding:4px 0!important}
+ html #controls[data-hf-grouped=true] .hf-settings-group #music-player{margin:0!important;padding:2px!important}
+ html #controls[data-hf-grouped=true] .hf-settings-group [hidden]{display:none!important}
+ html #controls[data-hf-grouped=true] .hf-settings-group[data-settings-group=expedition]:not(:has(button:not([hidden]))){display:none}
+ html #controls[data-hf-grouped=true] .controls-actions:has(> [data-music-toggle]) [data-music-toggle]{display:none!important}
+ html #controls[data-hf-grouped=true] .controls-actions:not(:has(>button:not([hidden]):not([data-music-toggle]))){display:none!important}
+ html #controls[data-hf-grouped=true] .settings-bar{padding:7px!important;margin:6px 0!important;gap:6px!important;border:1px solid #5c6d78;background:#111e2c}
+ html #controls[data-hf-grouped=true] .settings-bar #touch-guide{font:400 12px/1.35 system-ui;margin:0!important;padding:4px!important}
+ html #controls[data-hf-grouped=true] #reset-bindings{min-height:44px;width:100%;margin:6px 0!important}
+}
+
+/* Shared tab navigation: consistent category order and stable dialog geometry. */
+html #controls[data-hf-tabs]{width:min(860px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:hidden!important}
+html #controls[data-hf-tabs] .controls-dialog{display:flex!important;flex-direction:column!important;gap:8px!important;height:min(650px,calc(100dvh - 22px));max-height:none!important;min-height:0;overflow:hidden!important;padding:14px!important}
+html #controls[data-hf-tabs] .controls-heading{flex:none;margin:0!important;position:static!important}
+html #controls[data-hf-tabs] .hf-settings-tabs{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;min-width:0;flex:none;padding:3px;background:#101a27;border:1px solid #6a604d}
+html #controls[data-hf-tabs] .hf-setting-tab{flex:1 1 100px;min-width:0;min-height:42px;padding:5px!important;font:650 13px/1.15 system-ui}
+html #controls[data-hf-tabs] .hf-setting-tab[aria-selected=true]{background:#42372a;border-color:#c7a05f;color:#ffe3ac;box-shadow:inset 0 -2px #e7b978}
+html #controls[data-hf-tabs] .hf-settings-content{overflow-y:auto;overflow-x:hidden;flex:1 1 auto;min-height:0;scrollbar-gutter:stable;padding-right:3px}
+html #controls[data-hf-tabs] .hf-setting-page{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;background:#111e2c;border:1px solid #5c6d78;padding:12px;margin:0;min-width:0;border-radius:3px}
+html #controls[data-hf-tabs] .hf-setting-page[hidden],html #controls[data-hf-tabs] .hf-setting-tab[hidden],html #controls[data-hf-tabs] .hf-setting-page [hidden],html #controls[data-hf-tabs] .game-settings[hidden],html #controls[data-hf-tabs] .controls-actions[hidden]{display:none!important}
+html #controls[data-hf-tabs] .hf-setting-page>h3{font:700 21px/1.2 Georgia,serif;color:#f4d49c;margin:0;padding:0 0 8px;border-bottom:1px solid #71654e}
+html #controls[data-hf-tabs] .hf-setting-page .cast-setting{margin:0!important;padding:4px 0!important;gap:8px}
+html #controls[data-hf-tabs] .hf-setting-page .volume-setting{margin:0!important;padding:4px 0!important}
+html #controls[data-hf-tabs] .hf-setting-page #music-player{display:flex!important;grid-column:1/-1!important;width:100%!important;min-height:44px!important;gap:4px!important;margin:0!important;padding:3px!important;align-items:center;max-width:none!important}
+html #controls[data-hf-tabs] .hf-setting-page #music-player .track-label{display:flex!important;flex:1;min-width:0;align-items:center;font-size:12px;overflow:hidden}
+html #controls[data-hf-tabs] .hf-setting-page #music-player .track-label #track-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html #controls[data-hf-tabs] .hf-setting-page #music-player button{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+html #controls[data-hf-tabs] .hf-setting-page #music-player button svg{width:25px!important;height:25px!important}
+html #controls[data-hf-tabs] .hf-setting-page>.plain,html #controls[data-hf-tabs] .hf-setting-page>.gold{min-height:44px;width:100%;margin:0!important}
+html #controls[data-hf-tabs] .hf-setting-page select{min-height:44px;max-width:100%}
+html #controls[data-hf-tabs] .hf-setting-page .settings-bar{display:block!important;padding:0!important;border:0!important;margin:0!important}
+html #controls[data-hf-tabs] .hf-setting-page .control-profiles{display:flex;gap:5px;flex-wrap:wrap}
+html #controls[data-hf-tabs] .hf-setting-page .control-profiles button{min-height:44px;flex:1 1 125px}
+html #controls[data-hf-tabs] .hf-setting-page .control-body{overflow:visible!important;min-height:0!important;height:auto!important}
+html #controls[data-hf-tabs] .hf-setting-page .binding-scroll{overflow:visible!important;max-height:none!important;height:auto!important;min-width:0!important}
+html #controls[data-hf-tabs] .hf-setting-page #touch-guide{margin:0!important;font-size:12px}
+html #controls[data-hf-tabs] .hf-settings-note,html #controls[data-hf-tabs] .hf-settings-status{margin:0!important;color:#b5c3d2;font:400 13px/1.4 system-ui;min-height:1.4em}
+html #front .front-tools:has(>#front-help):not(:has(>#music-player)){justify-content:flex-end!important}
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #controls[data-hf-tabs]{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}
+ html #controls[data-hf-tabs] .controls-dialog{height:calc(100dvh - 14px);padding:6px!important;gap:5px!important}
+ html #controls[data-hf-tabs] .hf-settings-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(59px,1fr));gap:3px;padding:2px}
+ html #controls[data-hf-tabs] .hf-setting-tab{font-size:11px!important;min-height:44px;padding:3px 1px!important}
+ html #controls[data-hf-tabs] .hf-setting-page{gap:6px;padding:7px}
+ html #controls[data-hf-tabs] .hf-setting-page>h3{font-size:18px;padding:0 0 5px}
+ html #controls[data-hf-tabs] .hf-setting-page .control-body{display:block!important}
+}
+
+/* Desktop menu player: track name above three compact controls. */
+#music-menu-volume,#music-volume-popup{display:none}
+@media(pointer:fine),(min-width:1101px){
+ html #front .front-tools:has(>#music-player){--tool-height:55px;align-items:center!important}
+ html #front #music-player{position:relative;display:grid!important;grid-template-columns:repeat(3,minmax(34px,1fr));grid-template-rows:16px 30px;gap:2px 3px!important;min-width:140px;max-width:170px;height:55px!important;width:auto!important;padding:3px 4px!important}
+ html #front #music-player .track-label{display:flex!important;grid-column:1/-1;grid-row:1;align-items:center;justify-content:center;width:auto!important;min-width:0!important;max-width:100%!important;padding:0!important;margin:0!important;border:0!important;text-align:center;font:650 11px/1.15 system-ui!important;white-space:nowrap}
+ html #front #music-player .track-label svg{display:none!important}
+ html #front #music-player #track-name{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ html #front #music-player>button{height:30px!important;min-height:30px!important;width:100%!important;min-width:34px!important;padding:0!important;grid-row:2!important}
+ html #front #music-player #music-play{grid-column:1}
+ html #front #music-player #music-skip{grid-column:2}
+ html #front #music-player #music-mute{display:none!important}
+ html #front #music-player #music-menu-volume{display:inline-flex!important;grid-column:3;color:#f8dfa6}
+ html #front #music-player[data-muted=true] #music-menu-volume{color:#fca18a}
+ html #front #music-player #music-menu-volume[aria-expanded=true]{background:#384231;border-color:#c9aa69}
+ html #front #music-player #music-volume-popup:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) 38px;align-items:center;gap:5px 6px;position:absolute;top:calc(100% + 5px);left:0;padding:8px;min-width:190px;z-index:50;background:#15221f;border:1px solid #bc9b64;border-radius:3px;box-shadow:0 8px 18px #000a;color:#f5deab}
+ html #front #music-player #music-volume-popup label{grid-column:1/-1;font:650 12px/1.2 system-ui}
+ html #front #music-player #music-volume-popup input{width:100%;min-width:0;accent-color:#e4bf87}
+ html #front #music-player #music-volume-popup output{font:650 12px/1 system-ui;text-align:right}
+}
+html #controls #music-menu-volume,html #controls #music-volume-popup{display:none!important}
+
+/* Hover-only inline volume expansion. The bar sits immediately left of the
+   speaker so it cannot cover the neighboring Settings button or move rows. */
+@media(pointer:fine),(min-width:1101px){
+ html #front #music-player #music-volume-popup:not([hidden]){
+   display:flex!important;position:absolute;inset:20px calc((100% - 8px)/3 + 3px) 3px 4px!important;
+   min-width:0!important;width:auto!important;height:auto!important;padding:0 2px!important;gap:0!important;
+   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+   align-items:center!important;justify-content:center!important;transform-origin:right center;
+   animation:hfVolumeExtend .12s ease-out both;
+ }
+ html #front #music-player[data-volume-expanded=true] :is(#music-play,#music-skip){display:none!important}
+ html #front #music-player #music-volume-popup label,html #front #music-player #music-volume-popup output{
+   position:absolute!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important;
+ }
+ html #front #music-player #music-volume-popup input{display:block;width:100%!important;min-width:0!important;height:26px!important;margin:0!important;padding:0!important;accent-color:#efca8d;cursor:pointer}
+ @keyframes hfVolumeExtend{from{transform:scaleX(.1);opacity:.45}to{transform:scaleX(1);opacity:1}}
+ @media(prefers-reduced-motion:reduce){html #front #music-player #music-volume-popup:not([hidden]){animation:none}}
+}

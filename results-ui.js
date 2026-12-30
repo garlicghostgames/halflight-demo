@@ -1,6 +1,6 @@
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-polish-124';
-import {CLASSES} from './world.js?build=portfolio-demo-polish-124';
-import {formatExpeditionTime} from './expedition-results.js?build=portfolio-demo-polish-124';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-title-126';
+import {CLASSES} from './world.js?build=portfolio-demo-title-126';
+import {formatExpeditionTime} from './expedition-results.js?build=portfolio-demo-title-126';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const count=n=>n==null?'—':Math.round(n).toLocaleString();
 const percent=n=>n==null?'—':Math.round(n*100)+'%';

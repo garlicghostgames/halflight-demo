@@ -1,7 +1,7 @@
-import {itemStatus} from './item-status.js?build=portfolio-demo-polish-124';
-import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-polish-124';
-import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-polish-124';
-import {weaponPerformance} from './character-stats.js?build=portfolio-demo-polish-124';
+import {itemStatus} from './item-status.js?build=portfolio-demo-title-126';
+import {setStatus,setForItem,setBonus} from './armor-sets.js?build=portfolio-demo-title-126';
+import {WEAPONS,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-title-126';
+import {weaponPerformance} from './character-stats.js?build=portfolio-demo-title-126';
 // Ground actions use the same eligible pickup radius, not a separate one-tile test.
 export const GROUND_GEAR_REACH=1.72;
 export const inSalvageRange=(hero,drop)=>!!hero&&!!drop&&hero.zone===drop.zone&&Math.hypot(hero.x-drop.x,hero.y-drop.y)<GROUND_GEAR_REACH;
@@ -31,7 +31,10 @@ export function quickSalvageAssessment(item,equipment={},context={}){
  if(!previous)return stop('Empty equipment slot');
  for(const [key,name] of [['power','Power'],['guard','Guard'],['vital','Vitality']])if((Number(item[key])||0)>(Number(previous[key])||0))return stop(name+' increase');
  const incomingProc=itemStatus(item),priorProc=itemStatus(previous);
- if(incomingProc&&priorProc&&incomingProc.chance>priorProc.chance)return stop('Higher status chance');
+ if(incomingProc?.chance>0){
+  if(!priorProc||priorProc.chance<=0||incomingProc.element!==priorProc.element)return stop('New elemental status');
+  if(incomingProc.chance>priorProc.chance)return stop('Higher status chance');
+ }
  const set=setForItem(item);
  if(set&&set.id!==setForItem(previous)?.id){
   const status=setStatus(equipment,context.classId??item.classId,set);

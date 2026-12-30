@@ -1,10 +1,11 @@
 import {NEW_CLASSES} from './demo-absent.js';
-import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-polish-124';
-import {sigilStrength} from './market.js?build=portfolio-demo-polish-124';
-import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-polish-124';
-import {availableCard} from './card-unlocks.js?build=portfolio-demo-polish-124';
+import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-title-126';
+import {sigilStrength} from './market.js?build=portfolio-demo-title-126';
+import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-title-126';
+import {availableCard} from './card-unlocks.js?build=portfolio-demo-title-126';
 // Run-only roguelike card library. Progression, simulation and UI share these values.
 export const MAX_CARD_RANK=10,MAX_CARD_TYPES_PER_CATEGORY=5,MAX_CARD_TYPES=MAX_CARD_TYPES_PER_CATEGORY*2,FIRST_CARD_LEVEL=2;
+export const cardMaxRank=id=>(typeof id==='string'?id:id?.id)==='multishot'?5:MAX_CARD_RANK;
 export const CARD_CATEGORIES=Object.freeze(['ability','support']);
 const def=(id,name,color,kind,step,unit,description,classId=null)=>Object.freeze({id,name,color,kind,step,unit,description,classId});
 // Each class card's rank scales the named effect, not a shared damage multiplier.
@@ -64,13 +65,13 @@ const list=Object.values(CARDS),exclusiveByClass=Object.fromEntries(list.filter(
 const discrete=new Set(['multishot','ricochet','thorn-quiver','overclock',...supportCards.map(c=>c.id),...skillCards.map(c=>c.id)]);
 export function rankBonus(id,rank){
  const card=CARDS[id];if(!card||!rank)return 0;
- rank=Math.max(0,Math.min(MAX_CARD_RANK,Math.floor(rank)));
+ rank=Math.max(0,Math.min(cardMaxRank(id),Math.floor(rank)));
  if(discrete.has(id))return rank*card.step;
  // Lifesteal uses half-percentage steps throughout the same curved progression.
  const scale=id==='lifesteal'?2:1;
  return Math.ceil(card.step*scale*rank*(1+.015*(rank-1))-1e-9)/scale;
 }
-export const cardRank=(p,id)=>Math.max(0,Math.min(MAX_CARD_RANK,p?.upgradeRanks?.[id]??0));
+export const cardRank=(p,id)=>Math.max(0,Math.min(cardMaxRank(id),p?.upgradeRanks?.[id]??0));
 // Most possible cards are absent on any given hit. Skip table lookup and
 // rank arithmetic for those, especially on large area attacks.
 export const cardBonus=(p,id)=>p?.upgradeRanks?.[id]?rankBonus(id,p.upgradeRanks[id]):0;
@@ -89,13 +90,13 @@ export function cardCategory(card){
 export function ownedCardsByCategory(ranks={}){
  const result={ability:[],support:[]};
  for(const [id,rank] of Object.entries(ranks??{})){
-   const category=cardCategory(id);if(category&&Number.isFinite(rank)&&rank>0)result[category].push([id,Math.min(MAX_CARD_RANK,Math.floor(rank))]);
+   const category=cardCategory(id);if(category&&Number.isFinite(rank)&&rank>0)result[category].push([id,Math.min(cardMaxRank(id),Math.floor(rank))]);
  }
  return result;
 }
 export function eligibleCards(p){
  const owned=ownedCardsByCategory(p.upgradeRanks);
- return list.filter(c=>!(p.upgradeBanished??[]).includes(c.id)&&(!c.classId||c.classId===p.classId)&&availableCard(c.id,p.unlockedAbilityCards)&&cardRank(p,c.id)<MAX_CARD_RANK&&
+ return list.filter(c=>!(p.upgradeBanished??[]).includes(c.id)&&(!c.classId||c.classId===p.classId)&&availableCard(c.id,p.unlockedAbilityCards)&&cardRank(p,c.id)<cardMaxRank(c.id)&&
    (cardRank(p,c.id)>0||owned[cardCategory(c)].length<MAX_CARD_TYPES_PER_CATEGORY));
 }
 export function skillCardBonus(classId,rank){

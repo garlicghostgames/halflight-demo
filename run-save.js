@@ -1,4 +1,5 @@
-import {seeded,CLASSES} from './world.js?build=portfolio-demo-polish-124';
+import {seeded,CLASSES} from './world.js?build=portfolio-demo-title-126';
+import {migrateProjectileCaps} from './simulation.js?build=portfolio-demo-title-126';
 const VERSION=1,RULESET='halflight-demo-run-121',MAX=8*1024*1024;
 const fail=message=>{throw new Error(message)};
 const assert=(condition,message='Invalid expedition save.')=>{if(!condition)fail(message)};
@@ -75,7 +76,7 @@ export function decodeRunSave(serialized,{kind='demo'}={}){
  const {ownerId,metadata,graph}=JSON.parse(payload);assert(typeof ownerId==='string'&&ownerId.length<=100);
  const run=validate(unpack(graph),ownerId);
  // Never replay a previous device input or held attack after loading.
- const p=run.players.get(ownerId);p.connected=true;p.input={x:0,y:0,aimX:p.x,aimY:p.y,attack:false,charge:false,until:0};p.presses=[];p.attackHeld=false;p.attackUntil=0;p.attackAngle=null;p.chargeStartedAt=null;p.chargeBlocked=false;p.releaseAngle=null;
+ const p=run.players.get(ownerId);migrateProjectileCaps(run,p);p.connected=true;p.input={x:0,y:0,aimX:p.x,aimY:p.y,attack:false,charge:false,until:0};p.presses=[];p.attackHeld=false;p.attackUntil=0;p.attackAngle=null;p.chargeStartedAt=null;p.chargeBlocked=false;p.releaseAngle=null;
  return {run,ownerId,metadata};
 }
 const slotKey=kind=>'halflight-demo-expedition-slot-v1:'+kind;

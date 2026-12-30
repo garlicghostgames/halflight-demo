@@ -1,0 +1,81 @@
+/* Review draft: Halflight's open, engraved controls. Art cards, combat circles and
+   semantic gear slots remain distinct. No additional button-group panel. */
+:root{--hf-ivory:#e9deca;--hf-light:#ffe8ae;--hf-etched:#b39760;--hf-faint:#74644a}
+html #front #draft-main-menu, html #front #draft-upgrade-menu{
+ background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 auto!important;
+ gap:5px!important;width:min(380px,94vw)!important;
+}
+html #front :is(#draft-main-menu,#draft-upgrade-menu)::before,
+html #front :is(#draft-main-menu,#draft-upgrade-menu)::after{display:none!important}
+html #front[data-draft-page] .draft-menu-button{
+ min-height:47px;position:relative;isolation:isolate;background:none!important;border:1px solid transparent!important;
+ box-shadow:none!important;border-radius:0!important;color:var(--hf-ivory)!important;
+ font:400 25px/1.1 Georgia,'Times New Roman',serif!important;letter-spacing:.045em!important;
+ text-shadow:0 2px 6px #030607,0 0 12px #000c!important;
+ transition:color .16s ease,text-shadow .16s ease!important;
+}
+html #front .draft-menu-button span{position:relative;display:inline-block;white-space:nowrap}
+html #front .draft-menu-button::before{content:"";position:absolute;z-index:-1;inset:4px 0;background:radial-gradient(ellipse,#d1a55c28 0%,#0a100f45 45%,transparent 72%);opacity:0;pointer-events:none;transition:opacity .2s}
+html #front .draft-menu-button span::before,html #front .draft-menu-button span::after{
+ content:"";position:absolute;top:50%;width:45px;height:9px;transform:translateY(-50%);
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='45' height='9' viewBox='0 0 45 9'%3E%3Cpath d='M0 4.5H33 M33 4.5L39 1 45 4.5 39 8Z' fill='none' stroke='%23dfbf7f' stroke-width='.9'/%3E%3Cpath d='M37 4.5L39 2.5 41 4.5 39 6.5Z' fill='%23ffe2a0'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+ opacity:0;pointer-events:none;transition:opacity .18s;
+}
+html #front .draft-menu-button span::before{right:calc(100% + 13px)}
+html #front .draft-menu-button span::after{left:calc(100% + 13px);transform:translateY(-50%) scaleX(-1)}
+html #front .draft-menu-button:is(:hover,:focus-visible,:focus[data-focused=true],:active){color:var(--hf-light)!important;outline:none!important;text-shadow:0 0 15px #dbba7e70,0 2px 4px #000!important}
+html #front .draft-menu-button:is(:hover,:focus-visible,:active)::before,
+html #front .draft-menu-button:is(:hover,:focus-visible,:active) span::before,
+html #front .draft-menu-button:is(:hover,:focus-visible,:active) span::after,
+html[data-input-device=pad] #front .draft-menu-button:focus span::before,
+html[data-input-device=pad] #front .draft-menu-button:focus span::after{opacity:1}
+html #front .draft-menu-button:disabled{color:#9a9687!important;opacity:.58}
+html #front:is([data-draft-page=home],[data-draft-page=upgrades]){gap:20px!important;background:none!important;border:none!important;box-shadow:none!important}
+html body #front #music-player,html body #front .front-tools{background:none!important;border-color:transparent!important;box-shadow:none!important}
+html body #front #music-player button{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#ead3a5!important}
+@media(pointer:coarse){
+ html #front[data-draft-page]>.site-bar{display:none!important}
+ html #front[data-draft-page]>.hf-mobile-logo{display:flex!important;justify-content:center!important;flex:none!important;margin:0 auto!important;padding:3px 0!important}
+ html #front:is([data-draft-page=home],[data-draft-page=upgrades])>.hf-mobile-logo .game-wordmark{width:min(78vw,410px)!important}
+ html #front[data-draft-page=home]{justify-content:center!important;gap:24px!important}
+ html #front[data-draft-page=home] .draft-menu-button{font-size:23px!important;height:48px!important}
+ html #front #front-play[data-selection=true] .selection-heading{background:transparent!important;border:0!important;box-shadow:none!important}
+ html #front #selection-heading .selection-actions{gap:4px!important}
+ html #front #selection-heading .selection-catalog-actions{border:0!important;padding:0!important;gap:2px!important}
+ html #front #selection-heading .selection-catalog-actions button{min-width:48px!important;padding-inline:4px!important;min-height:40px!important}
+ html #front #front-play[data-selection=true] .hf-carousel .hf-hero-confirm:disabled{color:#abe9bf!important;opacity:1!important;border-color:transparent!important}
+ html #front #front-play[data-selection=true] .roster{background:transparent!important;box-shadow:none!important;border:0!important}
+ html #front #front-play[data-selection=true] .hf-carousel-arrow{background:none!important;box-shadow:none!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front[data-draft-page=home]{gap:8px!important;padding-block:8px!important}
+ html #front:is([data-draft-page=home],[data-draft-page=upgrades])>.hf-mobile-logo .game-wordmark{width:280px!important}
+ html #front #draft-main-menu{grid-template-columns:repeat(2,minmax(0,1fr));width:min(620px,95vw)!important;gap:3px 36px!important}
+ html #front #draft-main-menu .draft-menu-button{height:44px!important;min-height:44px!important;font-size:20px!important}
+ html #front #front-play[data-selection=true] .selection-heading{min-height:34px!important;padding-block:0!important}
+ html #front #front-play[data-selection=true] .class-preview-ability p{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){html #front .draft-menu-button,html #front .draft-menu-button::before,html #front .draft-menu-button span::before,html #front .draft-menu-button span::after{transition:none!important}}
+
+/* Keep the logo itself completely unboxed, with the same wordmark on all screens. */
+html #front[data-draft-page]>.hf-mobile-logo{background:none!important;border:0!important;box-shadow:none!important}
+html #front[data-draft-page]>.hf-mobile-logo::before,html #front[data-draft-page]>.hf-mobile-logo::after{display:none!important}
+html #front[data-draft-page] #front-play #chapter-actions button.gold,
+html #front[data-draft-page] #front-play #solo-selection-panel #solo-start,
+html #front[data-draft-page] #front-play .hf-carousel .hf-hero-confirm{
+ color:#ffe5aa!important;background:linear-gradient(90deg,transparent,#d1ae70 29%,#ffdb91 50%,#d1ae70 71%,transparent) top center/100% 1px no-repeat,linear-gradient(90deg,transparent,#d1ae70 29%,#ffdb91 50%,#d1ae70 71%,transparent) bottom center/100% 1px no-repeat,radial-gradient(ellipse,#d3a34c34,transparent 70%)!important;
+}
+html #front[data-draft-page] #front-play #solo-selection-panel #solo-start:disabled{color:#98998d!important;background:none!important}
+html #front[data-draft-page] #front-play .hf-carousel .hf-hero-confirm:disabled{background:none!important;color:#abe9bf!important}
+html #front[data-draft-page] #front-play #class-unlock-hint{color:#e8e0ca;text-shadow:0 1px 4px #000}
+@media(pointer:coarse){
+ html #front[data-draft-page=characters] .selection-heading,html #front[data-draft-page=characters] .class-progression{background:radial-gradient(ellipse at center,#070f15a0,transparent 80%)!important}
+ html #front[data-draft-page=characters] #solo-selection-panel{background:linear-gradient(90deg,transparent,#0d1b20dc 15%,#0d1b20dc 85%,transparent)!important;border:0!important;box-shadow:none!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #draft-main-menu{grid-template-columns:1fr!important;gap:0!important;width:min(350px,95vw)!important}
+ html #front #draft-main-menu .draft-menu-button{min-height:44px!important;height:44px!important}
+ html #front[data-draft-page=home]{gap:4px!important;padding-block:5px!important}
+ html #front[data-draft-page=home]>.hf-mobile-logo .game-wordmark{width:245px!important}
+ html #front[data-draft-page=chapters]{padding-bottom:0!important}
+}

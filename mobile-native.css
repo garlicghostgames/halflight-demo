@@ -58,7 +58,7 @@ html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] 
 html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-temple{font:500 12px/1.2 system-ui!important}
 html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-number{font:650 10px/1 system-ui!important;letter-spacing:.08em}
 html[data-mobile-native=true] #front #front-play .mn-page[data-mn-page=journey] .campaign-available{grid-row:2!important;grid-column:2!important;display:block!important;position:static!important;transform:none!important;padding:1px 8px 7px!important;font:700 11px/1.2 system-ui!important}
-html[data-mobile-native=true] #front #front-play .mn-page .difficulty-section{order:2;display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:0!important;padding:8px 0 0!important}
+html[data-mobile-native=true] #front #front-play .mn-page .difficulty-section{order:-1!important;display:grid!important;grid-template-columns:1fr!important;gap:5px!important;margin:0!important;padding:0 0 8px!important}
 html[data-mobile-native=true] #front #front-play .mn-page #difficulty-summary{font-size:12px!important;line-height:1.35!important}
 html[data-mobile-native=true] #front #front-play .mn-page #difficulty-picks{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px}
 html[data-mobile-native=true] #front #front-play .mn-page #difficulty-picks button{min-height:64px!important;font-size:13px!important;padding:5px 3px!important}
@@ -257,3 +257,5 @@ html[data-mobile-native=true] #front .card-library-heading h3{font-size:18px!imp
 html[data-mobile-native=true] #front .card-library-heading{margin-block:5px!important}
 html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .stat-list div{column-gap:6px!important;grid-template-columns:minmax(68px,1fr) minmax(40px,auto) minmax(40px,auto) minmax(47px,auto)!important}
 html[data-mobile-native=true] #pack .mn-pack-pages #item-detail .item-actions [data-inline-cancel]:not(:disabled){background:#253745!important;color:#f1debc!important;border-color:#776b54!important}
+/* Keep card row dimensions stable across unlocks. */
+html[data-mobile-native=true] #front #card-library .card-library-tile{content-visibility:visible;contain-intrinsic-size:none}

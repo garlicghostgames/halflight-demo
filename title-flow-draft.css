@@ -1,0 +1,44 @@
+html #front[data-draft-page] .front-tabs,html #front[data-draft-page] .meta-front-actions{display:none!important}
+html #front[data-draft-page] .site-bar{height:auto!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0 auto 18px!important;padding:0!important;width:100%!important;background:none!important;border:0!important;box-shadow:none!important;flex:none}
+html #front[data-draft-page] #title{margin:0 auto!important;padding:0!important;width:auto!important}
+html #front[data-draft-page] #title a{width:min(42vw,350px)!important;display:block!important}
+html #front[data-draft-page=home],html #front[data-draft-page=upgrades]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:100dvh!important;padding:28px 16px!important;gap:28px!important}
+html #front[data-draft-page=home] #title a,html #front[data-draft-page=upgrades] #title a{width:min(78vw,530px)!important}
+html #front[data-draft-page=home] .site-bar,html #front[data-draft-page=upgrades] .site-bar{margin:0!important}
+html #front[data-draft-page=home] #front-play,html #front[data-draft-page=upgrades] #front-play{display:none!important}
+html #front #draft-main-menu,html #front #draft-upgrade-menu{display:grid;gap:11px;width:min(340px,90vw);margin:0 auto;text-align:center;z-index:1}
+html #front #draft-main-menu[hidden],html #front #draft-upgrade-menu[hidden],html #front #draft-subnav[hidden],html #front #draft-back[hidden]{display:none!important}
+html #front .draft-menu-button{background:linear-gradient(180deg,rgba(30,34,30,.96),rgba(9,15,14,.96));border:1px solid #8c805d!important;color:#eee3c5!important;border-radius:2px!important;height:50px!important;font:600 21px Georgia,serif!important;text-transform:none!important;letter-spacing:.025em!important;box-shadow:inset 0 0 0 3px rgba(0,0,0,.2),0 4px 18px #0007!important;transition:background .15s,border-color .15s}
+html #front .draft-menu-button:hover,html #front .draft-menu-button:focus-visible{border-color:#e9ce8a!important;background:linear-gradient(180deg,#5c5234,#252a22);color:#fff8e1!important;outline:2px solid #d4bc79!important;outline-offset:2px}
+html #front #draft-upgrade-menu h2{font:600 23px Georgia,serif;color:#e8d8ac;margin:0 0 5px}
+html #front[data-draft-page] .front-tools{position:fixed!important;left:20px!important;bottom:20px!important;top:auto!important;right:auto!important;margin:0!important;z-index:12;width:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
+html #front[data-draft-page=home] #front-help,html #front[data-draft-page=upgrades] #front-help{display:none!important}
+html #front[data-draft-page=multiplayer] #front-play,html #front[data-draft-page=lobby] #front-play{display:block!important;max-width:1060px!important;width:100%!important;margin:0 auto!important;min-height:0!important;height:auto!important}
+html #front[data-draft-page=multiplayer] .hero,html #front[data-draft-page=multiplayer] .campaign-selector,html #front[data-draft-page=multiplayer] .roster,html #front[data-draft-page=lobby] .hero,html #front[data-draft-page=lobby] .campaign-selector,html #front[data-draft-page=lobby] .roster{display:none!important}
+html #front[data-draft-page=multiplayer] .entry-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto!important;gap:20px!important;align-items:start!important}
+html #front[data-draft-page=multiplayer] #start-panel{grid-column:1!important;grid-row:1!important}
+html #front[data-draft-page=multiplayer] #public-lobbies-panel{grid-column:2!important;grid-row:1!important}
+html #front[data-draft-page=lobby] .entry-layout{display:block!important}
+html #front[data-draft-page=lobby] #start-panel{display:block!important;width:min(620px,100%)!important;margin:auto!important}
+html #front #solo-tab,html #front #host-chapter,html #front #chapter-host-hint{display:none!important}
+html #front .party-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html #front #draft-subnav{display:flex;align-items:center;gap:16px;max-width:1060px;width:100%;margin:0 auto 18px;padding:0 2px;color:#e7d8b1;font:600 17px Georgia,serif}
+html #front #draft-subnav #draft-back{min-height:36px}
+@media(max-width:700px){html #front[data-draft-page=multiplayer] .entry-layout{grid-template-columns:1fr!important}html #front[data-draft-page=multiplayer] #public-lobbies-panel{grid-column:1!important;grid-row:2!important}}
+@media(pointer:coarse){html #front[data-draft-page] .front-tools{display:none!important}html #front[data-draft-page=home],html #front[data-draft-page=upgrades]{gap:10px!important}html #front[data-draft-page=home] .draft-menu-button{height:43px!important;font-size:17px!important}}
+html #front[data-draft-page=lobby] #start-panel{display:none!important}
+html #front[data-draft-page=lobby] #lobby-panel{width:min(780px,100%)!important;margin:24px auto 0!important}
+@media(pointer:fine){html #front[data-draft-page]:not([data-draft-page=home]):not([data-draft-page=upgrades]) .front-tools{bottom:auto!important;top:12px!important;left:18px!important}}
+
+/* Ash: difficulty belongs above the chapter heading/cards in both paths. */
+html #front[data-draft-page] #front-play:is([data-chapters=solo],[data-chapters=party]) .difficulty-section{order:-1!important;border:0!important;border-bottom:1px solid #cba45d52!important;margin:0 0 10px!important;padding:0 0 10px!important}
+html #front #selection-heading .selection-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-left:auto;justify-content:flex-end}
+html #front #selection-heading .selection-catalog-actions{display:flex;gap:7px;padding-right:11px;border-right:1px solid #87775b}
+html #front #selection-heading .selection-catalog-actions button{min-width:74px;color:#e7d6a9;border-color:#776949}
+html #front #draft-subnav #selection-catalog-switch{display:flex;gap:8px;margin-left:auto}
+html #front #draft-subnav #selection-catalog-switch[hidden]{display:none!important}
+html #front #selection-catalog-switch button[aria-pressed=true]{background:#655330;color:#fff3d2;border-color:#d8b674}
+html #front #selection-catalog-status{color:#ead3a4;font:13px system-ui}
+@media(max-width:700px){html #front #selection-heading .selection-actions{margin-left:0;gap:6px}html #front #draft-subnav{flex-wrap:wrap}html #front #draft-subnav #selection-catalog-switch{margin-left:0}}
+@media(pointer:fine){html #front[data-draft-page]:not([data-draft-page=home]):not([data-draft-page=upgrades]) .front-tools{flex-direction:row!important;align-items:center!important;gap:8px!important}}
+html #front:is([data-draft-page=selection-boons],[data-draft-page=selection-cards]) #draft-subnav{position:sticky;top:6px;z-index:10;background:rgba(13,22,23,.94);border:1px solid #847252;padding:6px 8px;box-shadow:0 5px 15px #0008}

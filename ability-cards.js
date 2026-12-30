@@ -1,10 +1,10 @@
-import {permanentValue} from './meta-ranks.js?build=portfolio-demo-polish-124';
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-polish-124';
+import {permanentValue} from './meta-ranks.js?build=portfolio-demo-title-126';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-title-126';
 import {ashMelee} from './demo-absent.js';
 // Universal triggered abilities. This module has no connection to transport or UI;
 // authoritative simulation injects its normal combat primitives below.
-import {distance,angle,clamp,passable,projectilePassable} from './world.js?build=portfolio-demo-polish-124';
-import {coastMelee} from './coast-combat.js?build=portfolio-demo-polish-124';
+import {distance,angle,clamp,passable,projectilePassable} from './world.js?build=portfolio-demo-title-126';
+import {coastMelee} from './coast-combat.js?build=portfolio-demo-title-126';
 
 const card=(id,name,color,trigger,baseCooldown,description)=>Object.freeze({id,name,color,kind:id,step:12,unit:'% power',classId:null,ability:true,trigger,baseCooldown,description});
 export const ABILITY_CARDS=Object.freeze([
@@ -31,7 +31,7 @@ export const ABILITY_CARDS=Object.freeze([
  card('avalanche','Avalanche','#a4d9ff','periodic',4.8,'When three or more enemies surround you, fling ice shards at them.'),
  card('spectral-turret','Spectral Turret','#ddab69','periodic',10,'Summon an automatic turret that fires at nearby enemies.'),
  card('thunder-trap','Storm Rod','#f0e367','dodge',6,'Dodge to plant a rod. Lightning strikes it after 1.2s.'),
- card('chainstorm','Chainstorm','#a8acff','periodic',7,'Unleash lightning jumping between multiple nearby enemies.'),
+ card('chainstorm','Chainstorm','#a8acff','periodic',7,'Unleash lightning that chains between nearby enemies.'),
  card('soul-wisp','Soul Wisp','#b98cff','kill',2.5,'Defeated enemies can release a wisp that returns to you with bonus XP.'),
  card('grave-bloom','Grave Bloom','#e195cb','periodic',6,'Reap a nearby foe below the health threshold. Bosses and guardians resist execution.'),
  card('soul-rend','Reaping Moon','#d565b9','attack',4.8,'Every fourth basic attack sends a returning crescent. Each extra shot adds 5% damage and each bounce adds 3%.'),
@@ -311,7 +311,7 @@ function periodic(run,p,id,E){
  case 'winters-grasp':actor(E,run,p,id,p.x,p.y,1.35,{type:'wave',r:5.5+rBonus,factor:1,edge:frostEdge(rank),hits:new Set()});break;
  case 'spectral-turret':summonActors(E,run,p,id,'turret',summonCount(rank),turretDuration(rank),{r:.7});break;
  case 'chainstorm':{
-   const chain=[target],max=chainCount(rank)+E.upgradeStats(p,run.time).bounces;let cur=target;
+   const chain=[target],max=chainCount(rank);let cur=target;
    for(let i=1;i<max;i++){const next=foes(run,cur,chainRange(rank)*support(run,p,E,'reach'),E).find(q=>!chain.includes(q));if(!next)break;chain.push(next);cur=next;}
    let from=p;
    for(const [i,e] of chain.entries()){

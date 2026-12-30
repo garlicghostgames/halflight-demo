@@ -1,8 +1,8 @@
 // The cursor can read a different slot without moving the bag's action target.
 // A single tooltip outside the transformed panel stays in viewport coordinates.
-import {CARDS,cardStatLines,MAX_CARD_RANK} from './upgrades.js?build=portfolio-demo-polish-124';
-import {abilityCooldown} from './ability-cards.js?build=portfolio-demo-polish-124';
-import {cardPicture} from './card-icons.js?build=portfolio-demo-polish-124';
+import {CARDS,cardStatLines,cardMaxRank} from './upgrades.js?build=portfolio-demo-title-126';
+import {abilityCooldown} from './ability-cards.js?build=portfolio-demo-title-126';
+import {cardPicture} from './card-icons.js?build=portfolio-demo-title-126';
 const ui=(tag,cls,text)=>{
  const n=document.createElement(tag);n.className=cls;
  if(text!=null)n.textContent=text;
@@ -11,14 +11,15 @@ const ui=(tag,cls,text)=>{
 const selector='[data-inspect-card]';
 export function inspectCard(id,level,reduction=0){
  const c=CARDS[id];if(!c)return null;
- const rank=Math.max(1,Math.min(MAX_CARD_RANK,Number(level)||1));
- const ranks=[rank]; if(rank<MAX_CARD_RANK)ranks.push(rank+1);
- if(rank+1<MAX_CARD_RANK)ranks.push(MAX_CARD_RANK);
+ const rankMax=cardMaxRank(id);
+ const rank=Math.max(1,Math.min(rankMax,Number(level)||1));
+ const ranks=[rank]; if(rank<rankMax)ranks.push(rank+1);
+ if(rank+1<rankMax)ranks.push(rankMax);
  const stats=ranks.map(n=>cardStatLines(id,n));
  const rows=stats[0].map((line,i)=>[line.label,...stats.map(st=>st[i]?.value??'—')]);
  if(c.ability)rows.push(['Cooldown',...ranks.map(n=>Number(abilityCooldown(id,n,1-reduction).toFixed(2))+' s')]);
  return {name:c.name,art:cardPicture(id),kind:c.ability?'Ability card':c.classId?'Class support':'Support card',
-  description:c.description,tint:c.color,rank,ranks,rows};
+  description:c.description,tint:c.color,rank,rankMax,ranks,rows};
 }
 export function placeInspection(rect,w,h,vw,vh,group=rect){
  // Float above both rows so a player can read the next card and the right
@@ -79,15 +80,15 @@ export function installInspection(root,getState){
   header.append(copy);tip.replaceChildren(header);
   {
    const pips=ui('div','hfi-track');
-   for(let i=0;i<MAX_CARD_RANK;i++)pips.append(ui('i',i<info.rank?'lit':''));
+   for(let i=0;i<info.rankMax;i++)pips.append(ui('i',i<info.rank?'lit':''));
    const progress=ui('div','hfi-rank');
-   progress.append(pips,ui('span','',info.rank===MAX_CARD_RANK?'Max rank':'Rank '+info.rank+' / '+MAX_CARD_RANK));
+   progress.append(pips,ui('span','',info.rank===info.rankMax?'Max rank':'Rank '+info.rank+' / '+info.rankMax));
    tip.append(progress);
   }
   if(info.description)tip.append(ui('p','hfi-desc',info.description));
   if(info.rows?.length){
    const table=ui('div','hfi-table');
-   const headings=['Stat',...info.ranks.map((v,i)=>i===0?'Current':v===MAX_CARD_RANK?'Max · '+v:'Rank '+v)];
+   const headings=['Stat',...info.ranks.map((v,i)=>i===0?'Current':v===info.rankMax?'Max · '+v:'Rank '+v)];
    table.style.gridTemplateColumns='minmax(0,1fr) repeat('+(headings.length-1)+',auto)';
    for(const s of headings)table.append(ui('span','hfi-th',s));
    for(const row of info.rows)row.forEach((v,i)=>{

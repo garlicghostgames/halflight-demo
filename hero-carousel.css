@@ -1,0 +1,130 @@
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front:has(#front-play[data-selection=true]:not([hidden])) :is(.site-bar,.front-tools,.mn-topbar,.mn-utility,.mn-bottom-nav){display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true]{gap:3px!important;min-height:0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .selection-heading{padding:4px 6px!important;min-height:38px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .selection-heading h1{font:700 17px/1.1 Georgia,serif!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .selection-heading .eyebrow{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .selection-heading #selection-context{font-size:10px!important;margin:2px 0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #selection-back{min-height:44px!important;padding:4px 10px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster{display:flex!important;flex-direction:column!important;padding:3px!important;margin:0!important;gap:4px!important;height:auto!important;max-height:none!important;overflow:visible!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster>.panel-heading{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .class-progression{display:flex!important;align-items:center;justify-content:space-between;font-size:10px!important;line-height:1.15!important;margin:0!important;gap:4px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .class-progression p{font-size:10px!important;line-height:1.15!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-unlock-tokens{white-space:nowrap;padding:3px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-progression-status:empty{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;position:relative;touch-action:pan-y}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-arrow{min-width:44px;min-height:44px;background:#172c35;color:#efce91;border:1px solid #9a7851;border-radius:4px;font-size:24px;padding:0}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks{display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,.85fr)!important;grid-template-rows:74px!important;grid-auto-rows:74px!important;gap:3px!important;overflow:visible!important;height:74px!important;min-height:74px!important;max-height:74px!important;contain:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card:not([data-carousel-slot]){display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot]{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;grid-row:1!important;width:100%!important;min-width:0!important;max-width:none!important;height:62px!important;min-height:62px!important;max-height:none!important;padding:2px!important;gap:0!important;align-self:center;opacity:.78}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="0"]{grid-column:1!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"]{grid-column:2!important;min-height:74px!important;height:74px!important;opacity:1;border:2px solid #f3c677!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"]{grid-column:3!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card canvas{height:38px!important;width:44px!important;max-width:100%!important;max-height:38px!important;object-fit:contain}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"] canvas{height:46px!important;width:56px!important;max-height:46px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card span{font-size:10px!important;line-height:1.05!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-lock{font-size:8px!important;position:static!important;line-height:1!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .roster-crest{height:12px!important;width:11px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-caption{font:600 10px/1.1 system-ui;color:#d9c6a5;text-align:center;grid-column:1/-1;margin:0}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:3px!important;width:100%!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-heading{display:flex!important;gap:4px!important;align-items:center;flex-wrap:wrap;margin:0 0 3px!important;padding:2px 0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-heading strong{font-size:19px!important;line-height:1.1!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .move-role{font-size:10px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-info{font-size:10px!important;margin-left:auto}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-abilities{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:4px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;grid-template-rows:auto!important;gap:3px!important;align-items:start!important;justify-content:start!important;padding:3px!important;min-width:0!important;min-height:0!important;height:auto!important;overflow:visible!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability> :not(.move-copy){width:24px!important;height:27px!important;max-width:24px!important;max-height:27px!important;align-self:start!important;object-fit:contain}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-copy{padding:0!important;min-width:0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .class-preview-type{font-size:8.5px!important;line-height:1.05!important;letter-spacing:0!important;gap:2px!important;white-space:normal!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-level{font-size:8.5px!important;white-space:nowrap}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability h3{font:700 12px/1.12 system-ui!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:2px 0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability p{font:400 10.5px/1.24 system-ui!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;-webkit-line-clamp:unset!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-input{display:flex!important;flex-wrap:wrap;gap:2px!important;margin:3px 0 0!important;font:500 9px/1.15 system-ui!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-input kbd{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #solo-selection-panel:not([hidden]){position:static!important;order:10!important;margin:0!important;padding:4px!important;gap:2px 5px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #solo-selection-panel #solo-start{min-height:44px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #solo-selection-panel #solo-hint{display:none!important}
+ html[data-mobile-native=true] #front #front-play[data-selection=true] .mn-page[data-mn-page=hero]>.mn-page-heading{display:none!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-abilities{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability{grid-template-columns:20px minmax(0,1fr)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel{max-width:560px;width:100%;margin:auto}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .class-progression{max-width:560px;width:100%;margin:auto!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #solo-selection-panel:not([hidden]){display:flex!important;justify-content:space-between;align-items:center;min-height:44px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #solo-selection-panel #solo-start{width:40%!important}
+}
+
+@media(pointer:coarse) and (orientation:portrait) and (max-width:1100px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability{padding:5px!important;grid-template-columns:29px minmax(0,1fr)!important;gap:4px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability> :not(.move-copy){width:29px!important;height:32px!important;max-width:29px!important;max-height:32px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability p{font-size:12px!important;line-height:1.25!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability h3{font-size:13px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-input{font-size:10px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .class-preview-type,
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-level{font-size:9px!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster{display:grid!important;grid-template-columns: minmax(200px,27%) minmax(0,1fr)!important;grid-template-rows:auto auto 1fr!important;gap:4px 7px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster .class-progression{grid-column:1!important;grid-row:1!important;display:flex!important;flex-wrap:wrap;align-content:start;justify-content:center;text-align:center}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster .hf-carousel{grid-column:1!important;grid-row:2!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-self:start;gap:2px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks{grid-template-columns:1fr!important;grid-template-rows:100px!important;height:100px!important;min-height:100px!important;max-height:100px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="0"],
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"]{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"]{grid-column:1!important;height:100px!important;min-height:100px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"] canvas{height:66px!important;width:70px!important;max-height:66px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster #class-details{grid-column:2!important;grid-row:1/4!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster #class-unlock-confirm:not([hidden]){grid-column:1!important;grid-row:3!important;align-self:start}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability{display:flex!important;flex-direction:column!important;gap:1px!important;padding:3px!important;position:relative}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability> :not(.move-copy){position:absolute!important;top:4px!important;left:3px!important;width:18px!important;height:20px!important;max-width:18px!important;max-height:20px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability h3{margin-left:18px!important;font-size:11px!important;min-height:14px}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .class-preview-type{padding-left:18px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability p{font-size:10.5px!important;line-height:1.24!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] #class-details .class-preview-ability .move-input{font-size:9px!important;margin-top:2px!important}
+}
+
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel .hf-hero-confirm{grid-column:1/-1;min-height:44px;width:100%;background:#dab27b;color:#151711;border:1px solid #e7c991;font:700 13px/1.15 system-ui;border-radius:3px}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel .hf-hero-confirm:disabled{background:#1b3731;color:#b8e8c2;border-color:#648c72;opacity:1}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[aria-pressed=true]{border-color:#8bd79a!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card .hf-selected-mark{position:absolute;top:4px;right:4px;display:none;width:18px;height:18px;border:1px solid #bbf1bf;background:#1c5a36;color:#d8ffdc;font:800 13px/15px system-ui;text-align:center;border-radius:50%;z-index:3}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[aria-pressed=true] .hf-selected-mark{display:block}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-caption{min-height:12px}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-status{grid-column:1/-1;margin:0!important;min-height:13px;color:#ffd79a;font:600 10px/1.2 system-ui;text-align:center}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-status[data-error=true]{color:#ffd0bc}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .roster .hf-carousel{gap:2px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks{grid-template-rows:83px!important;height:83px!important;min-height:83px!important;max-height:83px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"]{height:83px!important;min-height:83px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"] canvas{height:52px!important;max-height:52px!important}
+}
+@media(pointer:coarse) and (max-width:1100px),(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks{grid-template-columns:repeat(2,minmax(0,.75fr)) minmax(0,1.2fr) repeat(2,minmax(0,.75fr))!important;gap:0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot]{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:none!important;padding:0!important;opacity:.78;position:relative;min-width:0!important;pointer-events:auto;overflow:visible!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot]::before,
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot]::after{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="0"]{grid-column:1!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"]{grid-column:2!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"]{grid-column:3!important;opacity:1!important;min-height:74px!important;height:74px!important;background:radial-gradient(ellipse at 50% 85%,#edb66f38,transparent 68%)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="3"]{grid-column:4!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="4"]{grid-column:5!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot] canvas{height:44px!important;width:48px!important;max-height:44px!important;max-width:100%!important;filter:drop-shadow(0 2px 2px #020609)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"] canvas{height:70px!important;width:76px!important;max-height:70px!important;filter:drop-shadow(0 0 5px #f2c47690)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot]>span,
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card .roster-crest{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-locked=true] canvas{filter:grayscale(1) brightness(.6)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-locked=true] .class-lock{display:block!important;position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%)!important;font-size:8px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card .hf-selected-mark{top:0!important;right:0!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel-arrow{border:0!important;background:transparent!important;color:#f0cc91!important;font-size:34px!important;text-shadow:0 2px 3px #000!important}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:620px){
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.8fr)!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="0"],
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="4"]{display:none!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="1"]{display:flex!important;grid-column:1!important;height:66px!important;min-height:66px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"]{display:flex!important;grid-column:2!important;min-height:83px!important;height:83px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="3"]{display:flex!important;grid-column:3!important;height:66px!important;min-height:66px!important}
+ html #front #front-play[data-selection=true][data-selection=true][data-selection=true] .hf-carousel #class-picks .class-card[data-carousel-slot="2"] canvas{height:74px!important;width:75px!important;max-height:74px!important}
+}

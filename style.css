@@ -1012,9 +1012,9 @@ html[data-input-device=pad][data-menu-nav=cursor] :focus-visible{outline:none!im
 #title::before,#title::after{content:"";height:1px;flex:1;max-width:clamp(140px,22vw,480px);background:linear-gradient(90deg,transparent,#c8aa615c 85%,#f5d89990)}
 #title::after{transform:rotate(180deg)}
 #title a{display:block;flex:none;width:min(76vw,clamp(468px,59dvh,740px));text-decoration:none}
-#title .game-wordmark{display:block;position:relative;isolation:isolate;filter:drop-shadow(0 4px 8px #03090794)}
-#title .title-letters{position:relative;display:block;width:100%;height:auto}
-#title .title-eclipse{position:absolute;width:22.34%;height:auto;left:46.28%;top:50%;transform:translate(-49%,-50%);pointer-events:none;opacity:.96}
+#title .game-wordmark,.hf-mobile-logo .game-wordmark{display:block;position:relative;isolation:isolate;filter:drop-shadow(0 4px 8px #03090794)}
+#title .title-letters,.hf-mobile-logo .title-letters{position:relative;display:block;width:100%;height:auto}
+#title .title-eclipse,.hf-mobile-logo .title-eclipse{position:absolute;width:22.34%;height:auto;left:46.28%;top:50%;transform:translate(-49%,-50%);pointer-events:none;opacity:.96}
 #hero-chapter{letter-spacing:.21em;font-size:clamp(10px,.72vw,13px);line-height:1.3;color:#f2c782;text-transform:uppercase}
 #hero-land{font:500 clamp(30px,2.55vw,54px)/1.09 var(--serif);letter-spacing:-.025em;text-shadow:0 2px 10px #030808;color:#fff0cc;margin:5px 0 10px}
 #front #front-play .hero{align-items:center}
@@ -1059,7 +1059,7 @@ html[data-input-device=pad][data-menu-nav=cursor] :focus-visible{outline:none!im
 }
 
 /* One fixed-size pointer, including text fields, controls, dialogs and gameplay. */
-:root{--menu-ring:url('./art/menu-ring.png')}
+:root{--menu-ring:url('./art/menu-ring.png?v=target-cursor-2')}
 html:not([data-input-device=pad]),html:not([data-input-device=pad]) *,html:not([data-input-device=pad]) dialog::backdrop{cursor:var(--menu-ring) 24 24,auto!important}
 
 /* Ownership remains visible on the compact roster and the full selection grid. */
