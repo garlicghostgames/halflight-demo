@@ -1,6 +1,6 @@
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-title-126';
-import { MAPS, seeded } from './world.js?build=portfolio-demo-title-126';
-import { mountainTier } from './roaming.js?build=portfolio-demo-title-126';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-shoreline-127';
+import { MAPS, seeded } from './world.js?build=portfolio-demo-shoreline-127';
+import { mountainTier } from './roaming.js?build=portfolio-demo-shoreline-127';
 
 const names={
   forest:['Thornlight Shrine','Shrine of the Pale Hart','Hallowed Yew','Shrine of the Lost Lantern','Blackroot Shrine'],

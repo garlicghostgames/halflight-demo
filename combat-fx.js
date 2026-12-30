@@ -1,11 +1,11 @@
-import {weaponHeight} from './combat-view.js?build=portfolio-demo-title-126';
-import {bakedLight,focusMark,castMark,shotTail,landingMark,shatter} from './ue-skill.js?build=portfolio-demo-title-126';
-import {contactTime} from './contact.js?build=portfolio-demo-title-126';
+import {weaponHeight} from './combat-view.js?build=portfolio-demo-shoreline-127';
+import {bakedLight,focusMark,castMark,shotTail,landingMark,shatter} from './ue-skill.js?build=portfolio-demo-shoreline-127';
+import {contactTime} from './contact.js?build=portfolio-demo-shoreline-127';
 /* Analytic particle paths, keyed by the simulation event id. Every client sees
    the same bursts, even when a snapshot first arrives halfway through one. */
-import {ultimateEffects} from './ultimate-fx.js?build=portfolio-demo-title-126';
-import {densityFor,reducedEffects,scatterLight,fluidNoise} from './particle-light.js?build=portfolio-demo-title-126';
-import { WEAPONS } from './weapons.js?build=portfolio-demo-title-126';
+import {ultimateEffects} from './ultimate-fx.js?build=portfolio-demo-shoreline-127';
+import {densityFor,reducedEffects,scatterLight,fluidNoise} from './particle-light.js?build=portfolio-demo-shoreline-127';
+import { WEAPONS } from './weapons.js?build=portfolio-demo-shoreline-127';
 import { newPalettes, newChargeTips, newClassEffects } from './demo-absent.js';
 
 const TAU=Math.PI*2;

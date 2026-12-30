@@ -1,4 +1,4 @@
-import {drawShrine,drawShrineGround} from './shrine-art.js?build=portfolio-demo-title-126';
+import {drawShrine,drawShrineGround} from './shrine-art.js?build=portfolio-demo-shoreline-127';
 
 export function createShrinePanel({command,stopInput}){
   const dialog=document.createElement('dialog');

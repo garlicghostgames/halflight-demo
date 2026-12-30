@@ -1,4 +1,4 @@
-import {regionalResidents} from './regional-packs.js?build=portfolio-demo-title-126';
+import {regionalResidents} from './regional-packs.js?build=portfolio-demo-shoreline-127';
 // Perspective chart shared by the offline painter, actors and the camera.
 // Coordinates stay in the campaign's original tile space up to this boundary.
 export const width=1920,height=1080;

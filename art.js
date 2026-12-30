@@ -1,60 +1,60 @@
-import {enemyTierDefinition} from './enemy-tiers.js?build=portfolio-demo-title-126';
-import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-title-126';
-import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-title-126';
-import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-title-126';
-import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-title-126';
-import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-title-126';
-import {civilian,townReady} from './civilians.js?build=portfolio-demo-title-126';
-import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-title-126';
-import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-title-126';
-import {drawShrineGround,drawShrine,prepareShrine} from './shrine-art.js?build=portfolio-demo-title-126';
-import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-title-126';
-import {armorGlow} from './particle-light.js?build=portfolio-demo-title-126';
-import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-title-126';
-import {cameraScale} from './camera.js?build=portfolio-demo-title-126';
-import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-title-126';
-import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-title-126';
-import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-title-126';
-import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-title-126';
-import {GuestMotion} from './guest-motion.js?build=portfolio-demo-title-126';
-import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-title-126';
-import {combatTime} from './combat-timeline.js?build=portfolio-demo-title-126';
-import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-title-126';
-import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-title-126';
-import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-title-126';
+import {enemyTierDefinition} from './enemy-tiers.js?build=portfolio-demo-shoreline-127';
+import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-shoreline-127';
+import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-shoreline-127';
+import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-shoreline-127';
+import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-shoreline-127';
+import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-shoreline-127';
+import {civilian,townReady} from './civilians.js?build=portfolio-demo-shoreline-127';
+import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-shoreline-127';
+import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-shoreline-127';
+import {drawShrineGround,drawShrine,prepareShrine} from './shrine-art.js?build=portfolio-demo-shoreline-127';
+import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-shoreline-127';
+import {armorGlow} from './particle-light.js?build=portfolio-demo-shoreline-127';
+import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-shoreline-127';
+import {cameraScale} from './camera.js?build=portfolio-demo-shoreline-127';
+import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-shoreline-127';
+import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-shoreline-127';
+import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-shoreline-127';
+import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-shoreline-127';
+import {GuestMotion} from './guest-motion.js?build=portfolio-demo-shoreline-127';
+import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-shoreline-127';
+import {combatTime} from './combat-timeline.js?build=portfolio-demo-shoreline-127';
+import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-shoreline-127';
+import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-shoreline-127';
+import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-shoreline-127';
 import {ashKeyForged} from './demo-absent.js';
 import {ashGround,ashTile,ashMotion,ashProp,ashWeather,ashColors} from './demo-absent.js';
 import {ASH_HEIGHTS,ashCreature,ashArtReady} from './demo-absent.js';
 import {drawAshCast,ashMissile,ashImpact,ashHazard} from './demo-absent.js';
-import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark} from './coast-art.js?build=portfolio-demo-title-126';
-import {COAST_HEIGHTS,coastCreature,coastArtReady} from './coast-creatures.js?build=portfolio-demo-title-126';
-import {impactCircle} from './warning-ink.js?build=portfolio-demo-title-126';
-import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './coast-warnings.js?build=portfolio-demo-title-126';
-import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-title-126';
-import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-title-126';
-import {drawTemple,templeSurround,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-title-126';
-import {caveVortex} from './portal-fx.js?build=portfolio-demo-title-126';
-import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-title-126';
-import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-title-126';
-import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-title-126';
-import {drawFloorWarning} from './arena.js?build=portfolio-demo-title-126';
-import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-title-126';
+import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark} from './coast-art.js?build=portfolio-demo-shoreline-127';
+import {COAST_HEIGHTS,coastCreature,coastArtReady} from './coast-creatures.js?build=portfolio-demo-shoreline-127';
+import {impactCircle} from './warning-ink.js?build=portfolio-demo-shoreline-127';
+import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './coast-warnings.js?build=portfolio-demo-shoreline-127';
+import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-shoreline-127';
+import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-shoreline-127';
+import {drawTemple,templeSurround,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-shoreline-127';
+import {caveVortex} from './portal-fx.js?build=portfolio-demo-shoreline-127';
+import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-shoreline-127';
+import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-shoreline-127';
+import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-shoreline-127';
+import {drawFloorWarning} from './arena.js?build=portfolio-demo-shoreline-127';
+import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-shoreline-127';
 
-import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-title-126';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-title-126';
-import { isRuin, ruinSprite, ruinShadow, groundedStone } from './ruin-art.js?build=portfolio-demo-title-126';
-import { renderHeroFrame } from './hero-frames.js?build=portfolio-demo-title-126';
-import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-title-126';
-import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-title-126';
-import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-title-126';
-import { drawDrop } from './item-art.js?build=portfolio-demo-title-126';
-import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-title-126';
+import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-shoreline-127';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-shoreline-127';
+import { isRuin, ruinSprite, ruinShadow, groundedStone } from './ruin-art.js?build=portfolio-demo-shoreline-127';
+import { renderHeroFrame } from './hero-frames.js?build=portfolio-demo-shoreline-127';
+import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-shoreline-127';
+import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-shoreline-127';
+import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-shoreline-127';
+import { drawDrop } from './item-art.js?build=portfolio-demo-shoreline-127';
+import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-shoreline-127';
 const style=validStyle(new URL(location.href).searchParams.get('art')||'moonlit');
 const palette=ART_STYLES[style];
 const mobileBudget=useMobileBudget();
 const fastMobileArt=()=>mobileBudget&&mobileGraphics()!=='balanced';
 // Tile dimensions are shared with authoritative screen-space movement.
-export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-title-126';
+export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-shoreline-127';
 const CHUNK=8;
 const heroIndex=Object.keys(CLASSES);
 const tileSprites=new Map();
@@ -128,7 +128,7 @@ const heroAtlas=loadArt('heroes');
 const propAtlas=loadArt('forest-props',image=>cleanAtlas(image,'prop'));
 const enemyAtlas=loadArt('monsters',image=>cleanAtlas(image,'enemy'));
 const enemyKinds=['wolf','husk','wisp','bat','spider','knight','brute','boss'];
-import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-title-126';
+import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-shoreline-127';
 const enemyHeights={...regionHeights,...ASH_HEIGHTS,...COAST_HEIGHTS,wolf:35,husk:48,wisp:28,bat:30,spider:37,knight:52,brute:66,boss:108};
 
 const moonAtlas=loadArt('moonlit-props'),rootWall=loadArt('morcant-roots');
@@ -142,7 +142,7 @@ const moonMaterials=loadArt('moonlit-materials.webp',image=>{
   moonTextureW=source.width;moonTextureH=source.height;moonPixels=c.getImageData(0,0,source.width,source.height).data;
   groundTiles.clear();
 });
-import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-title-126';
+import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-shoreline-127';
 export const artReady=Promise.all([statusReady,graveReady,regionHazardArtReady,relicReady,elevations,ashArtReady,coastArtReady,rootWall.ready,market.ready,townReady,gearReady,...Object.values(lootSheets).map(s=>s.ready),spoils.ready,...strikes.map(s=>s.ready),...Object.values(heroFrameAtlases).map(a=>a.ready),heroAtlas.ready,propAtlas.ready,enemyAtlas.ready,moonAtlas.ready,moonMaterials.ready,nature.ready,creatures.ready]);
 const floorColors={
   grass:['#23342d','#293b32','#394c38','#45583b'],
@@ -171,22 +171,218 @@ const fastPalettes={
  basalt:['#332631','#483541','#65515a','#87737c'],ash:['#402b36','#543746','#714951','#8a5b5c']
 };
 const fastTiles=new Map();
+// Mobile terrain is baked once, so recognizable material silhouettes are
+// inexpensive even on the lowest resolution. Water uses long horizontal
+// reflections; vegetation uses upright blades, rather than shared noise.
+const mobileTerrainColors={
+ grass:['#284032','#354d34','#496444','#678454','#829d66'],
+ moss:['#314436','#40593b','#566e46','#738b57','#8ca268']
+};
+const readableMobileMaterial=name=>name==='grass'||name==='moss'||name==='water';
+function mobileShoreMask(map,x,y){
+ let mask=0;
+ for(const [i,[dx,dy]] of [[-1,0],[1,0],[0,-1],[0,1]].entries()){
+  const a=x+dx,b=y+dy;
+  if(a<0||b<0||a>=map.width||b>=map.height)continue;
+  const next=map.tiles[b*map.width+a];
+  if(next&&next!=='water'&&next!=='void'&&next!=='wall'&&next!=='bridge'&&next!=='boardwalk')mask|=1<<i;
+ }
+ return mask;
+}
+// Wet banks follow real adjacent water, not the tile grid. Bridge and
+// boardwalk cells are deliberately excluded so safe crossings stay clear.
+const bankLandTypes=new Set(['grass','moss','road','sand','shale','saltstone','slate']);
+function mobileLandWaterMask(map,x,y,name){
+ if(!bankLandTypes.has(name))return 0;
+ let mask=0;
+ for(const [i,[dx,dy]] of [[-1,0],[1,0],[0,-1],[0,1]].entries()){
+  const a=x+dx,b=y+dy;
+  if(a>=0&&b>=0&&a<map.width&&b<map.height&&map.tiles[b*map.width+a]==='water')mask|=1<<i;
+ }
+ return mask;
+}
+function waterEdgeDistance(mask,u,v){
+ return Math.min(mask&1?u:2,mask&2?1-u:2,mask&4?v:2,mask&8?1-v:2);
+}
+const bankSmooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+function mixBankColor(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
+function mobileWetBank(color,name,mask,u,v,q){
+ const edge=waterEdgeDistance(mask,u,v);
+ if(edge>=.32)return color;
+ const damp=1-bankSmooth(edge/.32);
+ const stain=name==='sand'?[83,76,62]:name==='shale'||name==='saltstone'||name==='slate'?[35,54,57]:[62,48,34];
+ const shadow=name==='sand'?[53,61,57]:[32,41,33];
+ const wet=mixBankColor(color,stain,damp*.82);
+ return mixBankColor(wet,shadow,(1-bankSmooth(edge/.09))*.65);
+}
+// A broad, world-space field of irregular depth and reflection patches.
+// Its period (4096 x 2048 world pixels) exceeds the phone/tablet viewport;
+// no per-tile wave stamp, no per-frame generation, and no sharp stripes.
+// Lazily fill only the visible field cells, then cache the final terrain chunks.
+let mobileWaterField,mobileWaterScratch,mobileWaterPixels;
+function waterNoise(x,y,sx,sy,salt){
+ const a=x/sx,b=y/sy,i=Math.floor(a),j=Math.floor(b);
+ const u=a-i,v=b-j,ux=u*u*(3-2*u),vy=v*v*(3-2*v);
+ const mx=512/sx-1,my=512/sy-1;
+ const n00=hash(i&mx,j&my,salt),n10=hash((i+1)&mx,j&my,salt);
+ const n01=hash(i&mx,(j+1)&my,salt),n11=hash((i+1)&mx,(j+1)&my,salt);
+ return (n00+(n10-n00)*ux)*(1-vy)+(n01+(n11-n01)*ux)*vy;
+}
+function waterFieldCell(x,y){
+ x&=511;y&=511; const k=y*512+x;
+ let stored=mobileWaterField[k];
+ if(!stored){
+  const depth=waterNoise(x,y,32,32,117);
+  const drift=waterNoise(x,y,32,16,219);
+  const flow=waterNoise(x,y+(drift-.5)*6,16,4,327);
+  const fleck=waterNoise(x,y+(drift-.5)*3,8,2,409);
+  const value=.43*depth+.44*flow+.13*fleck;
+  stored=1+Math.round(value*253);mobileWaterField[k]=stored;
+ }
+ return (stored-1)/253;
+}
+function sampleMobileWater(x,y){
+ const fx=x/8,fy=y/4,ix=Math.floor(fx),iy=Math.floor(fy),u=fx-ix,v=fy-iy;
+ const a=waterFieldCell(ix,iy),b=waterFieldCell(ix+1,iy);
+ const c=waterFieldCell(ix,iy+1),d=waterFieldCell(ix+1,iy+1);
+ return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;
+}
+function mobileWaterTile(map,col,row){
+ if(!mobileWaterField){
+  mobileWaterField=new Uint8Array(512*512);
+  mobileWaterScratch=document.createElement('canvas');mobileWaterScratch.width=36;mobileWaterScratch.height=20;
+  mobileWaterPixels=mobileWaterScratch.getContext('2d').createImageData(36,20);
+ }
+ const sea=map.zone==='coast'||map.zone==='salt',shore=mobileShoreMask(map,col,row);
+ const base=sea?[36,72,89]:[32,61,80],light=sea?[59,104,121]:[55,93,110];
+ const x0=(col-row)*TX-18+(sea?1379:0),y0=(col+row+1)*TY-9+(sea?719:0);
+ const buf=mobileWaterPixels.data;
+ for(const {u,v,q,texels} of coarseSamples){
+  const X=(q/4)%36,Y=Math.floor(q/4/36);
+  let f=clamp((sampleMobileWater(x0+X,y0+Y)-.5)*1.55+.5,0,1);
+  // Underwater bank shadow and a broad, muted shallows transition only
+  // where actual terrain borders the water; no artificial tile borders.
+  const edge=waterEdgeDistance(shore,u,v);
+  let rgb=[Math.round(base[0]+(light[0]-base[0])*f),Math.round(base[1]+(light[1]-base[1])*f),Math.round(base[2]+(light[2]-base[2])*f)];
+  if(edge<.58){
+   // A dark contact shadow, shallow submerged bank and irregular, muted
+   // surf line. Woodland has green/silt shallows; coast has sea-foam.
+   const waviness=(sampleMobileWater(x0+X+31,y0+Y-17)-.5)*.09;
+   const e=clamp((edge+waviness)/.58,0,1);
+   const contact=1-bankSmooth(e/.24);
+   const shallow=(1-bankSmooth(e))*(1-contact);
+   rgb=mixBankColor(rgb,sea?[77,114,119]:[62,99,89],shallow*.95);
+   rgb=mixBankColor(rgb,sea?[23,42,48]:[21,40,39],contact*.9);
+   const rim=Math.max(0,1-Math.abs(e-.42)/.26);
+   const breaking=sampleMobileWater(x0+X-61,y0+Y+33);
+   if(sea)rgb=mixBankColor(rgb,[111,145,145],rim*clamp((breaking-.20)*1.75,.28,.76));
+   else rgb=mixBankColor(rgb,[79,117,106],rim*clamp((breaking-.26)*.9,.17,.42));
+  }
+  const [r,g,b]=rgb;
+  for(const i of texels){buf[i]=r;buf[i+1]=g;buf[i+2]=b;buf[i+3]=255;}
+ }
+ mobileWaterScratch.getContext('2d').putImageData(mobileWaterPixels,0,0);
+ return mobileWaterScratch;
+}
+
+let mobileRippleStamp;
+function mobileWaterRipple(c,p,seed,t){
+ if(!mobileRippleStamp){
+  mobileRippleStamp=document.createElement('canvas');mobileRippleStamp.width=20;mobileRippleStamp.height=5;
+  const g=mobileRippleStamp.getContext('2d');
+  g.fillStyle='#89a9b1';g.fillRect(2,2,12,1);g.fillRect(14,1,4,1);
+  g.fillStyle='#527d91';g.fillRect(4,3,10,1);g.fillRect(13,2,4,1);
+ }
+ // Independent slow phases and tiny movements. No flashing or synchronized
+ // pulse; a limited number of water tiles carry a quiet, short wavelet.
+ const q=(t*(.27+(seed-.73)*.28)+seed*37)%1,fade=Math.sin(q*Math.PI);
+ const width=14+Math.floor(((seed*97)%1)*4),drift=(seed>.865?1:-1)*(q-.5)*8;
+ c.save();c.globalAlpha=.38*fade*fade;
+ c.drawImage(mobileRippleStamp,Math.round(p.x-width/2+drift),Math.round(p.y-2+Math.sin(q*Math.PI*2)*1.3),width,5);
+ c.restore();
+}
+function mobileMaterialIndex(name,variant,mask,u,v,q){
+ const X=(q/4)%36,Y=Math.floor(q/4/36);
+ const grain=hash(Math.floor(X/8)+variant*7,Math.floor(Y/6),137);
+ let color=grain>.85?2:grain<.18?0:1;
+ // Several overlapping tufts per tile, with larger blades surviving the
+ // .48 render scale. A shadowed root and lighter tips remain distinct.
+ for(let n=0;n<(variant%3===0?1:2);n++){
+  const a=11+n*12+Math.floor(hash(variant,n,33)*6)-2;
+  const b=9+Math.floor(hash(variant,n,65)*5);
+  const d=b-Y,dx=X-a;
+  if(d>=-1&&d<=1&&Math.abs(dx)<3)color=0;
+  else if(d>0&&d<=7&&(Math.abs(dx+Math.floor(d*.44))<1.2||Math.abs(dx-Math.floor(d*.4))<1.2||Math.abs(dx)<1.1&&d<=5))color=d>=3?3:2;
+  if(d>=5&&d<=7&&Math.abs(dx+Math.floor(d*.44))<1.2&&variant%3===0)color=4;
+ }
+ return color;
+}
 function fastTile(map,x,y,type,progress){
  const name=type==='ashbridge'&&!ashKeyForged(progress)?'lava':type;
- const variant=Math.floor(hash(x,y,19)*6),key=map.zone+':'+name+':'+variant;
+ if(name==='water')return mobileWaterTile(map,x,y);
+ const variant=Math.floor(hash(x,y,19)*6),readable=readableMobileMaterial(name);
+ const bank=mobileLandWaterMask(map,x,y,name);
+ const key=map.zone+':'+name+':'+variant+':'+bank;
  if(fastTiles.has(key))return fastTiles.get(key);
  const image=document.createElement('canvas');image.width=36;image.height=20;
- const ctx=image.getContext('2d'),colors=fastPalettes[name]??floorColors[name]??(volcanic(map.zone)?fastPalettes.ash:floorColors.slate);
- const data=ctx.createImageData(36,20),buf=data.data;
+ const colors=readable?mobileTerrainColors[name]:fastPalettes[name]??floorColors[name]??(volcanic(map.zone)?fastPalettes.ash:floorColors.slate);
+ const ctx=image.getContext('2d'),data=ctx.createImageData(36,20),buf=data.data;
  const rgb=colors.map(t=>[parseInt(t.slice(1,3),16),parseInt(t.slice(3,5),16),parseInt(t.slice(5,7),16)]);
- for(const {u,v,q,texels} of coarseSamples){
-  const n=hash(Math.floor(u*11)+variant*13,Math.floor(v*10),37);
-  const joint=/brick|stone|gate|boardwalk|ironfloor|ashbridge/.test(name)&&((u*3+variant*.12)%1<.08||(v*3)%1<.08);
-  const band=name==='lava'&&Math.sin(u*14+v*10+variant)>.82;
-  const color=rgb[joint?0:band?3:n>.88?2:n>.38?1:0];
-  for(const i of texels){buf[i]=color[0];buf[i+1]=color[1];buf[i+2]=color[2];buf[i+3]=255;}
+ for(const {u,v,q,texels} of readable?samples:coarseSamples){
+  let shade;
+  if(readable)shade=mobileMaterialIndex(name,variant,0,u,v,q);
+  else{
+   const n=hash(Math.floor(u*11)+variant*13,Math.floor(v*10),37);
+   const joint=/brick|stone|gate|boardwalk|ironfloor|ashbridge/.test(name)&&((u*3+variant*.12)%1<.08||(v*3)%1<.08);
+   const band=name==='lava'&&Math.sin(u*14+v*10+variant)>.82;
+   shade=joint?0:band?3:n>.88?2:n>.38?1:0;
+  }
+  const color=bank?mobileWetBank(rgb[shade],name,bank,u,v,q):rgb[shade];
+  for(const i of texels??[q]){buf[i]=color[0];buf[i+1]=color[1];buf[i+2]=color[2];buf[i+3]=255;}
  }
  ctx.putImageData(data,0,0);fastTiles.set(key,image);return image;
+}
+// Balanced still displays the original authored materials. Blend a small
+// amount of the readable texture into those cached tiles on phones only.
+// Desktop keeps the authored materials, adding only a narrow natural
+// bank/shallows blend. Cache the 15 edge masks to avoid reading pixels
+// from the canvas for every shoreline tile during chunk composition.
+let desktopShoreScratch,desktopShoreContext;
+const desktopShoreMasks=new Map();
+function desktopShoreMask(mask,water){
+ const key=mask+':'+water;
+ let result=desktopShoreMasks.get(key);
+ if(result)return result;
+ result=document.createElement('canvas');result.width=36;result.height=20;
+ const ctx=result.getContext('2d'),data=ctx.createImageData(36,20);
+ for(const {u,v,q} of samples){
+  const edge=waterEdgeDistance(mask,u,v),weight=1-bankSmooth(edge/(water?.55:.29));
+  data.data[q+3]=Math.round(255*weight*(water?.82:.77));
+ }
+ ctx.putImageData(data,0,0);desktopShoreMasks.set(key,result);return result;
+}
+function desktopNaturalShoreline(surface,map,col,row,type,progress){
+ const water=type==='water',mask=water?mobileShoreMask(map,col,row):mobileLandWaterMask(map,col,row,type);
+ if(!mask)return surface;
+ if(!desktopShoreScratch){
+  desktopShoreScratch=document.createElement('canvas');desktopShoreScratch.width=36;desktopShoreScratch.height=20;
+  desktopShoreContext=desktopShoreScratch.getContext('2d');
+ }
+ const ctx=desktopShoreContext;
+ ctx.clearRect(0,0,36,20);ctx.save();
+ ctx.drawImage(fastTile(map,col,row,type,progress),0,0);
+ ctx.globalCompositeOperation='destination-in';
+ ctx.drawImage(desktopShoreMask(mask,water),0,0);ctx.restore();
+ surface.getContext('2d').drawImage(desktopShoreScratch,0,0);
+ return surface;
+}
+function mobileTerrainClarity(surface,map,col,row,type,progress){
+ if(!mobileBudget)return desktopNaturalShoreline(surface,map,col,row,type,progress);
+ const bank=mobileLandWaterMask(map,col,row,type);
+ if(!readableMobileMaterial(type)&&!bank)return surface;
+ const c=surface.getContext('2d');
+ c.save();c.globalAlpha=type==='water'?.62:bank?.34:.25;c.drawImage(fastTile(map,col,row,type,progress),0,0);c.restore();
+ return surface;
 }
 const volcanic=zone=>zone==='cinder'||zone==='ash';
 const ashMovingTiles=new Set(['lava','ashbridge','ashgate','escarpment']);
@@ -250,7 +446,7 @@ function glow(c,color,x,y,r,alpha=.16){
 // with several piles visible. The full currency amount stays on the drop.
 const crystalPoints=[[0,0,14,1],[-3,0,11,-4],[3,1,10,4],[-6,2,7,-4],[6,2,7,4],[-2,3,7,-2],[2,3,6,2],[-9,1,11,-4],[9,1,12,4]];
 const clusters=new Map();
-import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-title-126';
+import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-shoreline-127';
 cacheLoot(RARITIES);
 function drawLightshards(c,p,shard,t){
   const n=Math.min(crystalPoints.length,Math.max(1,shard.amount||1));
@@ -418,7 +614,7 @@ function moonGround(type,x,y,borders,u,v,edges){
 function texturedTile(map,col,row,type,progress){
   if(fastMobileArt())return fastTile(map,col,row,type,progress);
   if(volcanic(map.zone))return ashTile(map,col,row,type,progress,mobileBudget);
-  if(map.zone==='coast'||map.zone==='salt')return coastTile(map,col,row,type,mobileBudget);
+  if(map.zone==='coast'||map.zone==='salt')return mobileTerrainClarity(coastTile(map,col,row,type,mobileBudget),map,col,row,type,progress);
   const borders=directions.map(([dx,dy])=>{
     const x=col+dx,y=row+dy;return x<0||y<0||x>=map.width||y>=map.height?'':map.tiles[y*map.width+x];
   });
@@ -494,6 +690,7 @@ function texturedTile(map,col,row,type,progress){
     px(cc,color(stone),x,y,3,1);px(cc,color(stone),x+1,y-1,2,1);if(detail>.96)px(cc,color(stone),x+5,y+2,2,1);
   }
   cc.restore();
+  mobileTerrainClarity(surface,map,col,row,type,progress);
   if(key){
     const top=document.createElement('canvas');top.width=36;top.height=20;
     top.getContext('2d').drawImage(surface,0,0);groundTiles.set(key,top);
@@ -503,10 +700,10 @@ function texturedTile(map,col,row,type,progress){
 }
 const rgbCss=values=>'rgb('+values.map(v=>Math.max(0,Math.round(v))).join(',')+')';
 
-import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-title-126';
-import {lift} from './ue-steps.js?build=portfolio-demo-title-126';
-import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-title-126';
-import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-title-126';
+import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-shoreline-127';
+import {lift} from './ue-steps.js?build=portfolio-demo-shoreline-127';
+import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-shoreline-127';
+import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-shoreline-127';
 export function drawHero(c,x,y,classId,state={}){
   const {side=1,ward,weaponId,charging,charge=0}=state;
   c.save();c.translate(Math.round(x),Math.round(y));c.scale(side,1);
@@ -1365,7 +1562,7 @@ function terrainChunk(map,bx,by,progress){
     const quay=(type==='saltstone'||type==='saltinlay'||type==='boardwalk')&&
       (map.tiles[y*map.width+x+1]==='water'||map.tiles[(y+1)*map.width+x]==='water');
     if(ashZone?ashMovingTiles.has(floor):quay||floor==='wall'||floor==='gate'||floor==='saltgate'||floor==='water'){
-      dynamic.push({x,y,type:floor,u:(x-y)*TX,v:(x+y+1)*TY});
+      dynamic.push({x,y,type:floor,u:(x-y)*TX,v:(x+y+1)*TY,waterRipple:mobileBudget&&floor==='water'?hash(x,y,74):0});
     }
   }
   const chunk={surface,u:u-2,v:v-2,dynamic,bedrock:bedrock?.canvas};
@@ -1798,7 +1995,7 @@ export function createView(canvas) {
     const {dynamic,props}=globalThis.hfNativeWorld?hdView(map,me,state.progress,w,h,shiftX,shiftY,frozen):drawGround(map,me,state.progress,w,h,shiftX,shiftY);
     const visibleProps=state.progress.sealSites.filter(s=>s.zone===zone).concat((state.progress.campfireSites??[]).filter(s=>s.zone===zone),(state.progress.shopSites??[]).filter(s=>s.zone===zone),props);
     for(const site of state.progress.shrines??[])if(site.zone===zone)visibleProps.push(site);
-    for(const {x,y,type,u,v} of dynamic){
+    for(const {x,y,type,u,v,waterRipple} of dynamic){
       const p={x:u+shiftX,y:v+shiftY};
       if(ashZone){
         if(fast&&type==='lava')continue;
@@ -1807,6 +2004,7 @@ export function createView(canvas) {
       }
       const roots=zone==='temple'&&type==='gate'&&morcantArenaGate(x,y);
       if(!onScreen(p,roots?100:23,roots?100:type==='water'?14:48,roots?44:25))continue;
+      if(mobileBudget&&type==='water'){if(waterRipple>.73)mobileWaterRipple(c,p,waterRipple,t);continue;}
       if(marine){if(!fast||type!=='water')coastMotion(c,map,x,y,p,type,state,t);continue;}
       if(type==='water'){
         if(fast)continue;

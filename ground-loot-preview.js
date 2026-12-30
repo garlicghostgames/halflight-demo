@@ -1,10 +1,10 @@
-import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-title-126';
-import {RARITIES,distance} from './world.js?build=portfolio-demo-title-126';
-import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-title-126';
-import {itemIcon} from './item-art.js?build=portfolio-demo-title-126';
-import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-title-126';
-import {groundGearAssessment,inSalvageRange,stepCloser,GROUND_GEAR_REACH} from './gear-comparison.js?build=portfolio-demo-title-126';
-import {salvageValue} from './market.js?build=portfolio-demo-title-126';
+import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-shoreline-127';
+import {RARITIES,distance} from './world.js?build=portfolio-demo-shoreline-127';
+import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-shoreline-127';
+import {itemIcon} from './item-art.js?build=portfolio-demo-shoreline-127';
+import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-shoreline-127';
+import {groundGearAssessment,inSalvageRange,stepCloser,GROUND_GEAR_REACH} from './gear-comparison.js?build=portfolio-demo-shoreline-127';
+import {salvageValue} from './market.js?build=portfolio-demo-shoreline-127';
 
 const PICKUP_REACH=GROUND_GEAR_REACH;
 const eligible=(d,hero)=>!!d?.item&&d.zone===hero.zone&&(!d.item.classId||d.item.classId===hero.classId)&&distance(hero,d)<PICKUP_REACH;

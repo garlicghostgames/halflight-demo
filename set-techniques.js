@@ -1,6 +1,6 @@
-import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-title-126';
-import {activeArmorSet,matchingWeapon,setForItem} from './armor-sets.js?build=portfolio-demo-title-126';
-import {WEAPONS} from './weapons.js?build=portfolio-demo-title-126';
+import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-shoreline-127';
+import {activeArmorSet,matchingWeapon,setForItem} from './armor-sets.js?build=portfolio-demo-shoreline-127';
+import {WEAPONS} from './weapons.js?build=portfolio-demo-shoreline-127';
 
 // The armour determines the attack pattern. The weapon adds a second property
 // to that attack. A weapon's ordinary signature/relic remains independent.

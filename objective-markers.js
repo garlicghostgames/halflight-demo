@@ -1,7 +1,7 @@
-import {pinnedObjective} from './poi-markers.js?build=portfolio-demo-title-126';
-import {mountainTier} from './roaming.js?build=portfolio-demo-title-126';
+import {pinnedObjective} from './poi-markers.js?build=portfolio-demo-shoreline-127';
+import {mountainTier} from './roaming.js?build=portfolio-demo-shoreline-127';
 import {ashKeyForged,nextKiln} from './demo-absent.js';
-import {REGIONS} from './world.js?build=portfolio-demo-title-126';
+import {REGIONS} from './world.js?build=portfolio-demo-shoreline-127';
 
 function nextPortal(from,to,regions){
  if(from===to)return null;

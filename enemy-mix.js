@@ -1,6 +1,6 @@
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-title-126';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-shoreline-127';
 import {ashMelee} from './demo-absent.js';
-import {coastMelee} from './coast-combat.js?build=portfolio-demo-title-126';
+import {coastMelee} from './coast-combat.js?build=portfolio-demo-shoreline-127';
 // Classify ordinary attacks, not the custom moves of named seal guardians or bosses.
 const woodlandMelee=new Set(['wolf','husk','bat','knight','brute']);
 export const meleeEnemy=kind=>REGION_ENEMIES[kind]?!REGION_ENEMIES[kind].ranged:woodlandMelee.has(kind)||coastMelee(kind)||ashMelee(kind);

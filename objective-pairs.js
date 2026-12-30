@@ -1,5 +1,5 @@
-import {MAPS,REGIONS,distance,passable} from './world.js?build=portfolio-demo-title-126';
-import {mountainTier,roamLineClear} from './roaming.js?build=portfolio-demo-title-126';
+import {MAPS,REGIONS,distance,passable} from './world.js?build=portfolio-demo-shoreline-127';
+import {mountainTier,roamLineClear} from './roaming.js?build=portfolio-demo-shoreline-127';
 
 // Pair letters remain readable on a crowded map and without color perception.
 const colors=['#68eddb','#ffad69','#da9aff','#b4ed72','#ff869e','#77b7ff','#ffe275','#80e9ff','#ffa3dd','#c3b8ff'];

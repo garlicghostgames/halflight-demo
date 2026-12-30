@@ -272,7 +272,7 @@ function ceremony(c,b,zone,u,burst){
   c.restore();
 }
 
-import {seal as vaultCrest} from './ue-gear.js?build=portfolio-demo-title-126';
+import {seal as vaultCrest} from './ue-gear.js?build=portfolio-demo-shoreline-127';
 export function drawBossChest(c,x,y,zone,age,t){
   if(age<=0||!themes[zone])return;
   if(!caches.has(zone))caches.set(zone,makeChest(zone));

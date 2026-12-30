@@ -1,10 +1,10 @@
-import {contactTime} from './contact.js?build=portfolio-demo-title-126';
-import {soundImpact} from './impact-sound.js?build=portfolio-demo-title-126';
-import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-title-126';
-import {playRestoration} from './restoration-sound.js?build=portfolio-demo-title-126';
-import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-title-126';
-import { audioSource } from './game-assets.js?build=portfolio-demo-title-126';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-title-126';
+import {contactTime} from './contact.js?build=portfolio-demo-shoreline-127';
+import {soundImpact} from './impact-sound.js?build=portfolio-demo-shoreline-127';
+import {REGION_VOICES,regionWindup,regionStrike,regionHazard,playRegionalCard} from './region-sound.js?build=portfolio-demo-shoreline-127';
+import {playRestoration} from './restoration-sound.js?build=portfolio-demo-shoreline-127';
+import {playSpell, chargedAccent, newRoll} from './ability-sound.js?build=portfolio-demo-shoreline-127';
+import { audioSource } from './game-assets.js?build=portfolio-demo-shoreline-127';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-shoreline-127';
 
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 const volcanic={coalhound:119,salamander:288,firemoth:1290,slag:67,censor:463,pyre:208};

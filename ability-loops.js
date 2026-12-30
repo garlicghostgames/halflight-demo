@@ -1,9 +1,9 @@
 // Short sprite cycles for the roster. These render authored hero poses and
 // weapon flourishes directly. No world, combat simulation or audio is created.
-import {heroFX,motionFX,rollFX,projectileFX,impactFX} from './combat-fx.js?build=portfolio-demo-title-126';
-import {weaponFor} from './weapons.js?build=portfolio-demo-title-126';
-import {CLASSES} from './world.js?build=portfolio-demo-title-126';
-import {cardPicture} from './card-icons.js?build=portfolio-demo-title-126';
+import {heroFX,motionFX,rollFX,projectileFX,impactFX} from './combat-fx.js?build=portfolio-demo-shoreline-127';
+import {weaponFor} from './weapons.js?build=portfolio-demo-shoreline-127';
+import {CLASSES} from './world.js?build=portfolio-demo-shoreline-127';
+import {cardPicture} from './card-icons.js?build=portfolio-demo-shoreline-127';
 
 export const cycles={attack:1.68,charge:2.75,roll:1.95,skill:2.2,dodgeAbility:2.4,ultimate:2.68};
 const poses={attack:'attack',charge:'chargedRelease',roll:'dodge',dodgeAbility:'dodge',skill:'skill',ultimate:'ultimate'};

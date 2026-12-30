@@ -1,8 +1,8 @@
-import {BAG_LIMIT, RARITIES, SLOTS, distance, seeded} from './world.js?build=portfolio-demo-title-126';
-import {CARDS, cardMaxRank, cardRank, cardText, eligibleCards} from './upgrades.js?build=portfolio-demo-title-126';
-import {bagSlotsUsed} from './market.js?build=portfolio-demo-title-126';
-import {GEAR_SLOTS, applyUniqueBonus, rollGearBase} from './gear-bases.js?build=portfolio-demo-title-126';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-title-126';
+import {BAG_LIMIT, RARITIES, SLOTS, distance, seeded} from './world.js?build=portfolio-demo-shoreline-127';
+import {CARDS, cardMaxRank, cardRank, cardText, eligibleCards} from './upgrades.js?build=portfolio-demo-shoreline-127';
+import {bagSlotsUsed} from './market.js?build=portfolio-demo-shoreline-127';
+import {GEAR_SLOTS, applyUniqueBonus, rollGearBase} from './gear-bases.js?build=portfolio-demo-shoreline-127';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-shoreline-127';
 
 const blessings={power:[5,14],guard:[4,10],vital:[18,48]};
 const names={power:'Power',guard:'Guard',vital:'Vitality'};

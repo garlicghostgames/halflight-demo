@@ -1,7 +1,7 @@
-import {forgeIcon,forgeDrop} from './ue-gear.js?build=portfolio-demo-title-126';
-import {gearArt} from './gear-bases.js?build=portfolio-demo-title-126';
-import {illustratedShopIcon,detailedShopArt} from './shop-item-art.js?build=portfolio-demo-title-126';
-import {WEAPONS,DEFAULT_WEAPONS,LOOT_WEAPONS} from './weapons.js?build=portfolio-demo-title-126';
+import {forgeIcon,forgeDrop} from './ue-gear.js?build=portfolio-demo-shoreline-127';
+import {gearArt} from './gear-bases.js?build=portfolio-demo-shoreline-127';
+import {illustratedShopIcon,detailedShopArt} from './shop-item-art.js?build=portfolio-demo-shoreline-127';
+import {WEAPONS,DEFAULT_WEAPONS,LOOT_WEAPONS} from './weapons.js?build=portfolio-demo-shoreline-127';
 export const ARMORY=[];
 // Atlas order is independent of the display prefix and rarity of each roll.
 const gear=['Hood','Visor','Crown','Vestments','Brigandine','Mantle','Grips','Gauntlets','Handwraps','Greaves','Treads','Sabaton','Band','Signet','Loop','Talisman','Pendant','Reliquary'];

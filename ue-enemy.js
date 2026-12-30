@@ -1,8 +1,8 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-title-126';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-shoreline-127';
 // One cached sprite draw per enemy, regardless of phase, armor or material.
 // Source data is rebuilt from Tools/EnemyHD.mjs. The simulation owns all
 // action boundaries, including volleys and changing direction during a cast.
-import {atlas} from './ue-enemy-data.js?build=portfolio-demo-title-126';
+import {atlas} from './ue-enemy-data.js?build=portfolio-demo-shoreline-127';
 // Keep only the active chapter's decoded images in memory, without duplicate bitmaps.
 export const enemyHDReady=Promise.resolve(true);
 const compact=useMobileBudget();
@@ -23,9 +23,9 @@ async function originalImage(i){
 }
 // Only the active chapter's regional page is resident. Load it in parallel
 // with the original bestiary and terrain during the expedition load screen.
-import {page as forest} from './ue-region-0.js?build=portfolio-demo-title-126';
-import {page as coast} from './ue-region-1.js?build=portfolio-demo-title-126';
-import {poseFrame} from './ue-region-sequence.js?build=portfolio-demo-title-126';
+import {page as forest} from './ue-region-0.js?build=portfolio-demo-shoreline-127';
+import {page as coast} from './ue-region-1.js?build=portfolio-demo-shoreline-127';
+import {poseFrame} from './ue-region-sequence.js?build=portfolio-demo-shoreline-127';
 const pages=[forest,coast];
 const forms={...forest.models,...coast.models};
 export const regionHeights=Object.freeze(Object.fromEntries(Object.entries(forms).map(([name,entry])=>[name,entry[1]])));
