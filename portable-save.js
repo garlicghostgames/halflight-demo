@@ -1,8 +1,8 @@
-import {META_PROFILE_KEY,normalizeMetaProfile,readMetaProfile} from './meta-progression.js?build=portfolio-demo-mobile-122';
-import {CLASS_PROGRESS_KEY,normalizeProgress,readClassProgress,STARTER_CLASSES,LOCKED_CLASSES,CLASS_ROSTER,tokenBalance,firstClearCount,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-mobile-122';
-import {DIFFICULTY_PROGRESS_KEY,normalizeDifficultyProgress,readDifficultyProgress} from './difficulty.js?build=portfolio-demo-mobile-122';
-import {PERMANENT_UPGRADES,sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-mobile-122';
-import {UNLOCKABLE_CARD_IDS,DEFAULT_ABILITY_UNLOCKS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-mobile-122';
+import {META_PROFILE_KEY,normalizeMetaProfile,readMetaProfile} from './meta-progression.js?build=portfolio-demo-native-123';
+import {CLASS_PROGRESS_KEY,normalizeProgress,readClassProgress,STARTER_CLASSES,LOCKED_CLASSES,CLASS_ROSTER,tokenBalance,firstClearCount,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-native-123';
+import {DIFFICULTY_PROGRESS_KEY,normalizeDifficultyProgress,readDifficultyProgress} from './difficulty.js?build=portfolio-demo-native-123';
+import {PERMANENT_UPGRADES,sanitizeMetaRanks} from './meta-ranks.js?build=portfolio-demo-native-123';
+import {UNLOCKABLE_CARD_IDS,DEFAULT_ABILITY_UNLOCKS,sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-native-123';
 
 // This is a portable, browser-local save, not an account or proof of authenticity.
 export const SAVE_KIND='halflight-demo-save',SAVE_VERSION=1,SAVE_MAX_BYTES=64*1024;

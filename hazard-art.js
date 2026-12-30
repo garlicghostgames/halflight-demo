@@ -1,9 +1,9 @@
-import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-mobile-122';
+import {useMobileBudget} from './mobile-performance.js?build=portfolio-demo-native-123';
 // Campaign ground hazards. The baked artwork (Tools/RegionHazardHD.mjs)
 // is independent of hit testing. Never derive the danger boundary from the
 // sprite bounds or quantize the countdown to the sprite's frame rate.
-import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-mobile-122';
-import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-mobile-122';
+import {densityFor,reducedEffects} from './particle-light.js?build=portfolio-demo-native-123';
+import {ISO_TILE_X,ISO_TILE_Y} from './isometric-movement.js?build=portfolio-demo-native-123';
 const W=156,H=132,X=78,Y=90,COLS=22;
 const TAU=2*Math.PI,HALF=Math.PI/2;
 const styles={'foxglove-spores':[0,'#abef65'],

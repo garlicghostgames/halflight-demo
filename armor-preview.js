@@ -1,8 +1,8 @@
-import {setStatus,setForItem,matchingWeapon,ARMOR_SLOTS} from './armor-sets.js?build=portfolio-demo-mobile-122';
-import {setTechnique} from './set-techniques.js?build=portfolio-demo-mobile-122';
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-mobile-122';
-import {itemIcon} from './item-art.js?build=portfolio-demo-mobile-122';
-import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-mobile-122';
+import {setStatus,setForItem,matchingWeapon,ARMOR_SLOTS} from './armor-sets.js?build=portfolio-demo-native-123';
+import {setTechnique} from './set-techniques.js?build=portfolio-demo-native-123';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-native-123';
+import {itemIcon} from './item-art.js?build=portfolio-demo-native-123';
+import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-native-123';
 
 const stats=[['power','Power'],['guard','Guard'],['vital','Vitality']];
 export const describeSetBonus=bonus=>stats.filter(([key])=>bonus[key]).map(([key,name])=>'+'+bonus[key]+' '+name).join(' · ');

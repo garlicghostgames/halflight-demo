@@ -1,18 +1,18 @@
-import {installInspection} from './inventory-inspect.js?build=portfolio-demo-mobile-122';
-import {ELEMENTS} from './afflictions.js?build=portfolio-demo-mobile-122';
-import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-mobile-122';
-import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-mobile-122';
-import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-mobile-122';
-import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-mobile-122';
-export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-mobile-122';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-mobile-122';
-import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-mobile-122';
-import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-mobile-122';
-import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-mobile-122';
-import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-mobile-122';
-import { itemIcon } from './item-art.js?build=portfolio-demo-mobile-122';
-import {skillCardDetail} from './upgrades.js?build=portfolio-demo-mobile-122';
-import { weaponPerformance } from './character-stats.js?build=portfolio-demo-mobile-122';
+import {installInspection} from './inventory-inspect.js?build=portfolio-demo-native-123';
+import {ELEMENTS} from './afflictions.js?build=portfolio-demo-native-123';
+import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-native-123';
+import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-native-123';
+import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-native-123';
+import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-native-123';
+export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-native-123';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-native-123';
+import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-native-123';
+import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-native-123';
+import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-native-123';
+import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-native-123';
+import { itemIcon } from './item-art.js?build=portfolio-demo-native-123';
+import {skillCardDetail} from './upgrades.js?build=portfolio-demo-native-123';
+import { weaponPerformance } from './character-stats.js?build=portfolio-demo-native-123';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,label)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;
@@ -190,6 +190,7 @@ export function createInventory({command,drawHero}){
 
   const cards=installInspection(root,()=>gift.hidden&&!confirm&&!busy?pack:null);
   function revealInPack(target){
+    if(globalThis.hfMobilePackRoute?.(target))return;
     // Scroll only this dialog and leave the sticky header clear of the target.
     const header=root.querySelector('header');
     const top=root.getBoundingClientRect().top+(getComputedStyle(header).position==='sticky'?header.offsetHeight:0);
@@ -208,7 +209,7 @@ export function createInventory({command,drawHero}){
   }
   const status=msg=>{$('item-error').textContent=msg;};
   const selectedButton=()=>root.querySelector('[data-select][aria-pressed=true]');
-  const focus=n=>{if(n){if(n.dataset.select)select(n);n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',inline:'nearest'});}};
+  const focus=n=>{if(n){if(!n.getClientRects().length)globalThis.hfMobilePackRoute?.(n);if(n.dataset.select)select(n);n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',inline:'nearest'});}};
   const first=()=>$('bag-items').querySelector('button')||gear.querySelector('button');
   const equipped=slot=>pack.equipment[slot]??null;
   function select(button,force=false){

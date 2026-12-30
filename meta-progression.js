@@ -1,7 +1,7 @@
-import {cycleMultipliers} from './cycle.js?build=portfolio-demo-mobile-122';
-import {difficultyFor} from './difficulty.js?build=portfolio-demo-mobile-122';
-import {PERMANENT_UPGRADES,sanitizeMetaRanks,permanentRank,permanentCost} from './meta-ranks.js?build=portfolio-demo-mobile-122';
-import {sanitizeAbilityUnlocks,abilityUnlockCost,abilityUnlocked} from './card-unlocks.js?build=portfolio-demo-mobile-122';
+import {cycleMultipliers} from './cycle.js?build=portfolio-demo-native-123';
+import {difficultyFor} from './difficulty.js?build=portfolio-demo-native-123';
+import {PERMANENT_UPGRADES,sanitizeMetaRanks,permanentRank,permanentCost} from './meta-ranks.js?build=portfolio-demo-native-123';
+import {sanitizeAbilityUnlocks,abilityUnlockCost,abilityUnlocked} from './card-unlocks.js?build=portfolio-demo-native-123';
 export const META_PROFILE_KEY='halflight-demo-permanent-progress-v1',GOLD_PER_LIGHTSHARD=25;
 const validRun=id=>typeof id==='string'&&/^[a-z0-9:.-]{8,180}$/i.test(id);
 const natural=v=>Number.isSafeInteger(v)&&v>=0?v:0;

@@ -1,7 +1,7 @@
-import {permanentValue} from './meta-ranks.js?build=portfolio-demo-mobile-122';
+import {permanentValue} from './meta-ranks.js?build=portfolio-demo-native-123';
 // Authoritative combat effects use simulation time. Clients receive absolute expiry
 // times only. No visual actor or particle advances the combat simulation.
-import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-mobile-122';
+import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-native-123';
 
 export const DURATION=Object.freeze({
   bleeding:4,fractured:4,staggered:.45,burning:3,chilled:3,frozen:1,

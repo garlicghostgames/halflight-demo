@@ -1,6 +1,6 @@
-import {restorationGate} from './temple-gates.js?build=portfolio-demo-mobile-122';
-import {drawGreatBrazier} from './great-brazier.js?build=portfolio-demo-mobile-122';
-import {createRestorationLandscape} from './restoration-landscape.js?build=portfolio-demo-mobile-122';
+import {restorationGate} from './temple-gates.js?build=portfolio-demo-native-123';
+import {drawGreatBrazier} from './great-brazier.js?build=portfolio-demo-native-123';
+import {createRestorationLandscape} from './restoration-landscape.js?build=portfolio-demo-native-123';
 
 const chapters=[
   ['temple','Temple of Thorns','Hollowwood','hollowwood-banner.webp','#ffe18b','#88f6af'],
@@ -26,7 +26,7 @@ function caption(c,w,h,label,y,alpha,size){
 }
 
 // A close shot of the same brazier used in the room, framed by the party.
-import {kindle as kindleHD} from './ue-kindle.js?build=portfolio-demo-mobile-122';
+import {kindle as kindleHD} from './ue-kindle.js?build=portfolio-demo-native-123';
 function kindle(c,w,h,t,theme,image,heroes,drawHero){
   if(kindleHD(c,w,h,t,theme,image,heroes,drawHero))return;
   const [zone,title,, ,gold,accent]=theme;

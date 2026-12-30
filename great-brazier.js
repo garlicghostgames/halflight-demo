@@ -265,7 +265,7 @@ export function prepareGreatBrazier(zone){
   return cache.get(zone);
 }
 
-import {vesselHD} from './ue-kindle.js?build=portfolio-demo-mobile-122';
+import {vesselHD} from './ue-kindle.js?build=portfolio-demo-native-123';
 export function drawGreatBrazier(ctx,x,y,zone,time,ignite=0){
   if(vesselHD(ctx,x,y,zone,time,ignite))return;
   if(zone!=='salt'&&zone!=='ash')zone='temple';

@@ -1,5 +1,5 @@
-import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-mobile-122';
-import {PERMANENT_UPGRADES,permanentRank,permanentCost,permanentText} from './meta-ranks.js?build=portfolio-demo-mobile-122';
+import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-native-123';
+import {PERMANENT_UPGRADES,permanentRank,permanentCost,permanentText} from './meta-ranks.js?build=portfolio-demo-native-123';
 const el=(tag,cl,text)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(text!=null)e.textContent=text;return e;};
 // Stable order in the 4 × 4 illuminated boon sheet, independent of shop order.
 const icons='cards shuffle dispel forfeit heart sword flask boot arrows shield coin star coins crystals gear luck'.split(' ');

@@ -1,4 +1,4 @@
-import {seeded,CLASSES} from './world.js?build=portfolio-demo-mobile-122';
+import {seeded,CLASSES} from './world.js?build=portfolio-demo-native-123';
 const VERSION=1,RULESET='halflight-demo-run-121',MAX=8*1024*1024;
 const fail=message=>{throw new Error(message)};
 const assert=(condition,message='Invalid expedition save.')=>{if(!condition)fail(message)};

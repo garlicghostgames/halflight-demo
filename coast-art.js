@@ -1,7 +1,7 @@
-import {groupTerrainSamples} from './mobile-performance.js?build=portfolio-demo-mobile-122';
-import {hash} from './terrain.js?build=portfolio-demo-mobile-122';
+import {groupTerrainSamples} from './mobile-performance.js?build=portfolio-demo-native-123';
+import {hash} from './terrain.js?build=portfolio-demo-native-123';
 
-import {watch as lighthouseHD} from './ue-relic.js?build=portfolio-demo-mobile-122';
+import {watch as lighthouseHD} from './ue-relic.js?build=portfolio-demo-native-123';
 export const coastColors={sand:'#927f73',shale:'#556577',boardwalk:'#b48762',saltstone:'#54768c',saltinlay:'#65a0ac',saltgate:'#edbc6c'};
 const tau=2*Math.PI,{sin,cos,round,floor,abs,min,max,sqrt}=Math;
 const clip=n=>max(0,min(1,n)),mod=(n,m)=>(n%m+m)%m;

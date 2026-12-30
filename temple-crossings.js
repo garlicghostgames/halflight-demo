@@ -1,6 +1,6 @@
-import {approaches} from './temple-paths.js?build=portfolio-demo-mobile-122';
-import {ISO_TILE_X as X,ISO_TILE_Y as Y} from './isometric-movement.js?build=portfolio-demo-mobile-122';
-import {templeOpen} from './temple-gates.js?build=portfolio-demo-mobile-122';
+import {approaches} from './temple-paths.js?build=portfolio-demo-native-123';
+import {ISO_TILE_X as X,ISO_TILE_Y as Y} from './isometric-movement.js?build=portfolio-demo-native-123';
+import {templeOpen} from './temple-gates.js?build=portfolio-demo-native-123';
 
 const layouts={...approaches,cinder:{cx:168,start:27,end:58,door:23}};
 const colors={

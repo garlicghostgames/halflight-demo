@@ -1,6 +1,6 @@
-import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-mobile-122';
-import {meleeEnemy} from './enemy-mix.js?build=portfolio-demo-mobile-122';
-import {REST} from './grave-layout.js?build=portfolio-demo-mobile-122';
+import {REGION_ENEMIES} from './region-enemies.js?build=portfolio-demo-native-123';
+import {meleeEnemy} from './enemy-mix.js?build=portfolio-demo-native-123';
+import {REST} from './grave-layout.js?build=portfolio-demo-native-123';
 
 // Habitat anchors shared by the encounter director and the
 // environmental hazards. Each zone supplies [map X, map Y, theme index].
