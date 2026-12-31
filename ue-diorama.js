@@ -1,4 +1,5 @@
-import {regionalResidents} from './regional-packs.js?build=portfolio-demo-ornate-129';
+import {elevations,templeGate,templeApertureGeometry,restorationGate,restorationMonumentScale,restorationPortalAnchor} from './temple-gates.js?build=portfolio-demo-moonlit-133';
+import {regionalResidents} from './regional-packs.js?build=portfolio-demo-moonlit-133';
 // Perspective chart shared by the offline painter, actors and the camera.
 // Coordinates stay in the campaign's original tile space up to this boundary.
 export const width=1920,height=1080;
@@ -31,16 +32,160 @@ export function chart(m,ch){
 // Start the selected chapter's image decodes during the brazier sequence.
 // Fast passes never read pixels, rebuild terrain or resize a backing canvas.
 export function diorama(ch,packet,m,foes,enemySprite){
- const {o,point}=chart(m,ch),hot=ch===3,zone=m.zone;
+ const {o:origin,point}=chart(m,ch),hot=ch===3,zone=m.zone;
+ // Reframe on the actual forest fork, tidal island and upper terrace.
+ // Track a fixed world-space sill throughout the original camera pull.
+ const o={x:origin.x+[0,20,7,21][ch],y:origin.y+[0,24,34,102][ch]};
  const light=['','#fcf6ad','#b9faff','#ffe27e'][ch],aura=['','#9fff94','#67eaff','#ff9534'][ch];
- let ready=false,failed=false;
- const exposures=new Image(),rim=new Image(),temple=new Image();
+ let ready=false,failed=false,localGround=null;
+ const exposures=new Image(),rim=new Image(),gate=templeGate([null,'templedoor','saltdoor','ashdoor'][ch]),monumentScale=restorationMonumentScale(ch);
  const decode=(image,file)=>new Promise((yes,no)=>{
    image.decoding='async'; image.onload=yes; image.onerror=no;
    image.src=new URL(file,import.meta.url).href;
  }).then(()=>image.decode?.());
- Promise.all([decode(exposures,'ue-diorama'+ch+'.webp'),decode(rim,'ue-diorama'+ch+'-rim.webp'),decode(temple,'ue-monument'+ch+'.png')])
-  .then(()=>{ready=exposures.naturalWidth===W&&temple.naturalWidth>0;failed=!ready},()=>{failed=true});
+ Promise.all([decode(exposures,'ue-diorama'+ch+'.webp'),decode(rim,'ue-diorama'+ch+'-rim.webp'),elevations])
+  .then(()=>{ready=exposures.naturalWidth===W&&!!(gate&&templeApertureGeometry(gate)?.image);failed=!ready},()=>{failed=true});
+ // Cinematic inlets. The two cached crops use the same chart coordinates
+ // in both exposures, including the early local brazier illumination.
+ // Hollowwood. Frame the clearing with groups from the lateral woods.
+ // Source and destination use the same light exposure, depth and palette.
+ const glades=new Map(),gladeX=824,gladeY=170;
+ function glade(base){
+   if(glades.has(base))return glades.get(base);
+   const el=document.createElement('canvas');el.width=364;el.height=234;
+   const a=el.getContext('2d');a.translate(-gladeX,-gladeY);a.imageSmoothingEnabled=false;
+   function grove(u,v,w,h,x,y,flip=false){
+     const patch=document.createElement('canvas');patch.width=w;patch.height=h;
+     const b=patch.getContext('2d');b.drawImage(exposures,u,v+base,w,h,0,0,w,h);
+     const pixels=b.getImageData(0,0,w,h),p=pixels.data;
+     for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+       const r=hypot((i-w*.5)/(w*.5),(j-h*.54)/(h*.46));
+       const d=(j*w+i)*4,grain=sin(j*.6+i*.71)*.03+sin(j*.21-i*.23)*.045;
+       p[d+3]=255*clamp((1-r+grain)*4.1)*clamp(j/12)*clamp((h-j)/11);
+     }
+     b.putImageData(pixels,0,0);
+     a.save();a.translate(x,y);if(flip)a.scale(-1,1);
+     a.drawImage(patch,-w*.5,-h*.5);a.restore();
+   }
+   grove(1108,184,157,142,930,263,true);
+   grove(1128,220,133,122,1096,263,true);
+   grove(800,225,100,125,914,300);
+
+   grove(1062,278,94,80,927,323,true);
+   grove(1156,261,89,92,1119,302);
+   // Patchy mounds, trailing grass and small stones on either side of
+   // the trail. Leave both of the existing waystones visible at the fork.
+   const day=!base;
+   let seed=467;const r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+   for(const [cx,cy,rx,ry] of [[932,341,28,13],[953,351,11,13],[1034,350,30,11],[1061,352,19,9],[1080,345,32,10]]){
+     for(let j=0;j<rx*ry*.63;j++){
+       const q=r()*tau,v=sqrt(r()),x=round(cx+rx*cos(q)*v),y=round(cy+ry*sin(q)*v);
+       a.globalAlpha=(1-v*.65)*.8;
+       a.fillStyle=day?['#77844a','#828d4a','#a1a64d','#728349'][floor(4*r())]:'#243248';
+       a.fillRect(x-2,y,2+floor(5*r()),2);
+       if(r()<.4){
+         a.globalAlpha*=.85;a.fillStyle=day?'#c1bf60':'#344365';
+         a.fillRect(x,y-1,2,1);a.fillRect(x+1,y-2,1,1);
+       }
+     }
+   }
+   glades.set(base,el);return el;
+ }
+
+ const basinLayers=new Map();
+ const basinX=hot?892:868,basinY=hot?371:292;
+ function inlet(base){
+   if(basinLayers.has(base))return basinLayers.get(base);
+   const el=document.createElement('canvas'),w=el.width=hot?208:248,h=el.height=hot?96:158;
+   const a=el.getContext('2d');a.imageSmoothingEnabled=false;
+   const day=!base;
+   const hash=(x,y)=>{let n=Math.imul(x+100,1283117)+Math.imul(y+93,374761393);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};
+   // Shoreline profiles run left to right on the original terrain plane.
+   // Each toe sits on a dry spur that joins the road below it.
+   const shore=hot?
+     [[892,404],[908,415],[918,425],[927,430],[935,434],[949,431],[955,430],[969,434],[982,445],[989,445],[1004,449],[1016,451],[1026,447],[1038,444],[1046,441],[1058,437],[1067,434],[1076,421],[1088,406],[1100,387]]:
+     [[868,399],[896,405],[908,409],[918,411],[925,414],[934,421],[942,425],[950,426],[955,428],[962,429],[970,430],[976,426],[986,423],[1002,428],[1040,403],[1083,380],[1092,372],[1097,367],[1105,365],[1116,358]];
+   const interp=(x,points)=>{
+     let i=1;while(i<points.length-1&&points[i][0]<x)i++;
+     const [u,v]=points[i-1],[j,k]=points[i];return v+(k-v)*(x-u)/(j-u);
+   };
+   const buf=document.createElement('canvas');buf.width=304;buf.height=h;
+   const b=buf.getContext('2d'),sx=hot?795:824;
+   b.drawImage(exposures,sx,basinY+base,304,h,0,0,304,h);
+   const source=b.getImageData(0,0,304,h).data;
+   const frame=a.createImageData(w,h),out=frame.data;
+   const palette=hot?(day?[[81,38,46],[142,47,32],[200,60,19],[241,80,15],[255,126,22],[255,186,45],[255,233,114]]:
+     [[39,20,39],[77,30,38],[118,38,29],[157,48,28],[201,75,23],[238,120,32],[255,191,69]]):null;
+   const edge=[];
+   for(let i=0;i<w;i++){
+     const x=i+basinX;
+     const toe=round(interp(x,shore)+sin(x*.35)*1.25+(hash(x>>2,3)-.5)*3+hash(x,7)*1.8);
+     edge[i]=toe;
+     for(let j=0;j<h;j++){
+       const y=j+basinY,index=(j*w+i)*4;
+       let alpha=1;
+       if(hot){
+         if(y>toe)continue;
+         const v=sin(.107*x+.14*y)+sin(.21*y-.06*x)+.64*sin(x*.17+.36*y);
+         const z=.14*sin(x*.55+y*.74)+.18*(hash(x>>1,y>>1)-.5)+.08*hash(x,y);
+         const heat=clamp(.565+v*.114+z*.38-.37*clamp((y-toe+9)/8));
+         const n=heat*5.999,l=floor(n);
+         for(let k=0;k<3;k++)out[index+k]=palette[l][k]+(palette[l+1][k]-palette[l][k])*(n-l);
+         alpha=clamp((y-380)/19)*clamp(i/28)*clamp((w-i)/19);
+       }else{
+         // Replace the baked pad and the east road with open water.
+         // Reuse wave rows from the channel, preserving the reflected sun.
+         if(y>toe||y<296)continue;
+         const west=x<974||y>=398,bank=x<994&&x>894;
+         let u,v;
+         if(west){
+           u=865+abs((x-868)%54-27);v=min(401,y);
+           if(y>=398){u=994+abs((x-868)%56-28);v=y;}
+         }else{
+           u=min(1088,x);v=y<347?y:y<363?344-(y-347):395+round((y-363)*.4);
+           if(u>1060&&v>384)u=1056-(u-1060);
+         }
+         if(y>400&&x>=994)continue;
+         const start=west?297:337;
+         alpha=clamp((y-start)/16)*clamp((x-872)/14);
+         if(x>1092)alpha*=clamp((1110-x)/12);
+         if(y>376&&x>=975&&y<398)alpha*=clamp((396-y)/16);
+         if(!bank&&y>=391)alpha*=clamp((408-y)/14);
+         if(y>=398&&x>978)alpha*=clamp((994-x)/16);
+         const ii=((v-basinY)*304+u-sx)*4;
+         for(let k=0;k<3;k++)out[index+k]=source[ii+k];
+         if(y===toe&&bank){out[index]=day?154:58;out[index+1]=day?214:94;out[index+2]=day?199:111;}
+       }
+       out[index+3]=255*alpha;
+     }
+   }
+   a.putImageData(frame,0,0);
+   a.translate(-basinX,-basinY);
+   for(let i=0;i<w;i++){
+     const x=i+basinX,y=edge[i];
+     if(hot){
+       if(x<916||x>1072)continue;
+       const n=floor(hash(x>>1,1)*3)+1;
+       a.fillStyle=day?'#4a2631':'#2a1929';a.fillRect(x,y-1,1,n+2);
+       a.fillStyle=day?'#804337':'#573032';a.fillRect(x,y-1,1,n);
+       if(hash(x,2)>.45){a.fillStyle=day?'#ff8e33':'#da5821';a.fillRect(x,y-2,1,1);}
+     }else if(x>901&&x<975){
+       a.fillStyle=day?'#d7b477':'#726260';a.fillRect(x,y+1,1,3+floor(hash(i,2)*3));
+       if(hash(i,8)>.48){a.fillStyle=day?'#c2e4d1':'#789699';a.fillRect(x,y-1,2,1);}
+     }
+   }
+   // The summit gate stands on the near bank. Retain its original
+   // crown above the recut inlet, using the matching exposure pixels.
+   if(hot){
+     a.save();a.beginPath();
+     for(const [i,p] of [[1052,429],[1056,425],[1068,425],[1072,429],[1070,433],[1069,434],[1070,448],[1075,451],[1075,461],[1049,461],[1049,450],[1054,447],[1055,434],[1052,432]].entries()){
+       if(i)a.lineTo(...p);else a.moveTo(...p);
+     }
+     a.closePath();a.clip();a.drawImage(exposures,1046,423+base,33,40,1046,423,33,40);a.restore();
+   }
+   basinLayers.set(base,el);return el;
+ }
+
  const stretch=1.29,distance=(x,y)=>hypot(x-o.x,(y-o.y)*stretch);
  const far=max(distance(0,H),distance(W,H))+8;
  let state=ch*893;
@@ -122,7 +267,8 @@ export function diorama(ch,packet,m,foes,enemySprite){
    const crop=.156+.844*pull;
    const aspect=w/h;
    const srcW=min(W,H*aspect)*crop,srcH=srcW/aspect;
-   const x=clamp((o.x-srcW*.5)/max(1,W-srcW))*(W-srcW);
+   const frameBias=[0,17,45,34][ch]*(1-pull);
+   const x=clamp((o.x+frameBias-srcW*.5)/max(1,W-srcW))*(W-srcW);
    const y=max(0,(o.y-136)*(1-pull));
    const s=w/srcW;
    const progress=clamp((t-.64)/3.54),r=far*progress*(.72+.28*progress);
@@ -132,17 +278,39 @@ export function diorama(ch,packet,m,foes,enemySprite){
    c.scale(s,s);c.translate(-x,-y);
    c.imageSmoothingEnabled=true;
    const Y=max(0,y),sampleH=min(srcH,H-Y);
-   const plane=(base)=>c.drawImage(exposures,x,Y+base,srcW,sampleH,x,Y,srcW,sampleH);
+   const plane=(base)=>{
+     c.drawImage(exposures,x,Y+base,srcW,sampleH,x,Y,srcW,sampleH);
+     if(ch===1)c.drawImage(glade(base),gladeX,gladeY);else c.drawImage(inlet(base),basinX,basinY);
+   };
    if(r<far)plane(H);
    if(r>=far)plane(0);
    else if(r>1){
       c.save();c.beginPath();c.ellipse(o.x,o.y,r,r/stretch,0,0,tau);c.clip();plane(0);c.restore();
    }
-   // The gameplay monument is always drawn at source resolution. Its portal
-   // stays pinned to the exact point used by the camera and expanding wave.
-   const tw=ch===3?370:ch===2?398:385;
-   const th=tw*temple.naturalHeight/temple.naturalWidth;
-   c.drawImage(temple,o.x-tw*.5,o.y-th*1456/1664,tw,th);
+   // The sacred flame warms the real surrounding ground before the global
+   // light front reaches it. Sample the same daylight exposure with a soft
+   // regional mask, avoiding an isolated bright temple atop a dark cutout.
+   if(!localGround){
+     const el=document.createElement('canvas');el.width=500;el.height=238;
+     const a=el.getContext('2d');a.drawImage(exposures,o.x-230,o.y-72,500,238,0,0,500,238);
+     if(ch===1)a.drawImage(glade(0),gladeX-o.x+230,gladeY-o.y+72);else a.drawImage(inlet(0),basinX-o.x+230,basinY-o.y+72);
+     a.globalCompositeOperation='destination-in';a.save();a.translate(250,119);a.scale(1,.476);
+     const soft=a.createRadialGradient(0,0,58,0,0,250);
+     soft.addColorStop(0,'#ffffffff');soft.addColorStop(.45,'#ffffffdd');soft.addColorStop(1,'#ffffff00');
+     a.fillStyle=soft;a.fillRect(-250,-250,500,500);a.restore();localGround=el;
+   }
+   c.save();c.globalAlpha=(.32+.44*ease(t/.9))*(1-ease((progress-.21)/.22));
+   if(c.globalAlpha>0)c.drawImage(localGround,o.x-230,o.y-72);c.restore();
+   // Move from the close entrance to the chart's landmark scale.
+   // The route endpoint and original camera / wave clock remain fixed.
+   const distanceMix=ease((pull-.13)/.66);
+   const detailMix=ease((pull-.20)/.60);
+   const size=1+([0,.60,.55,.57][ch]-1)*distanceMix;
+   const scale=monumentScale*size;
+
+   c.save();c.translate(o.x,o.y);
+   restorationGate(c,ch,m,t,scale,progress,null,detailMix,true);
+   c.restore();
    c.save();c.globalCompositeOperation='lighter';
    for(const v of mist){
      const top=v.y+sin(t*.8+v.x)*14;
@@ -150,39 +318,34 @@ export function diorama(ch,packet,m,foes,enemySprite){
    }
    // The threshold opens into a sunlit nave. The rotating inner halo
    // shrinks with the portal and is culled once it falls below a few pixels.
-   const py=o.y-43;
-   flare(c,o.x,py,22,.73,35);
-   flare(c,o.x,py,9,.84+flash*.15,25);
-   flare(c,o.x,py+20,27,.61,5);
+   const opening=restorationPortalAnchor(ch,scale);
+   const py=o.y+opening.y,pxGate=o.x;
+   flare(c,pxGate,py,opening.w*.81,.18+flash*.12,opening.h*.85);
    if(pull<.82){
-    c.save();c.translate(o.x,py);
-    c.lineWidth=.37;c.strokeStyle=light;c.globalAlpha=.81;
-    for(let i=0;i<3;i++){
-     const v=t*(i%2?2.1:-1.4)+i*2.09;
-     c.beginPath();c.ellipse(0,0,8+i*.94,13+i*1.13,0,v,v+3.99);c.stroke();
-    }
+    c.save();c.translate(pxGate,py);
     for(let i=0;i<47;i++){
       const v=i*2.39+t*(.75+(i%4)*.41),k=(t*.64+i*.137)%1;
       const q=sin(k*PI);
-      c.fillStyle=i%2?aura:light;c.globalAlpha=q;
-      c.fillRect(cos(v)*(12+i%5)*q,18-51*k+sin(v)*3,.43+.18*(i%3),.57+.75*q);
+      c.fillStyle=i%2?aura:light;c.globalAlpha=q*.74;
+      const px=cos(v)*opening.w*.65*q,yy=opening.h*(.49-1.34*k)+sin(v)*3;
+      c.fillRect(px,yy+px*.527,.43+.18*(i%3),.57+.75*q);
     }
     c.restore();
    }
-   const ay=o.y-60;
+   const ay=py-opening.h*.42;
    const pulse=1.5+6*flash+1.22*(1-pull);
-   const strength=(.87-progress*.68);
-   c.globalAlpha=strength;c.fillStyle=light;c.fillRect(o.x-pulse,0,pulse*2,ay);
-   c.fillStyle='#fffef8';c.fillRect(o.x-.88,0,1.76,ay+1);
-   flare(c,o.x,ay,96+flash*112,.63+.32*flash);
-   flare(c,o.x,ay,164+flash*153,.94-.23*pull,6+flash*18);
+   const strength=(.87-progress*.68)*(1-.38*detailMix);
+   c.globalAlpha=strength;c.fillStyle=light;c.fillRect(pxGate-pulse,0,pulse*2,ay);
+   c.fillStyle='#fffef8';c.fillRect(pxGate-.88,0,1.76,ay+1);
+   flare(c,pxGate,ay,(96+flash*112)*size,(.63+.32*flash)*(1-.54*detailMix));
+   flare(c,pxGate,ay,(164+flash*153)*size,(.94-.23*pull)*(1-.55*detailMix),(6+flash*18)*size);
    if(t>.7&&t<4.5){
      // Narrow golden shafts through the thinning clouds.
      c.fillStyle=light;
      for(let j=0;j<9;j++){
        const drift=sin(j*2.1+t*.8)*.102,end=((j-4)*.22+drift)*W;
        c.globalAlpha=.058*ease(t-.7)*ease(4.5-t);
-       c.beginPath();c.moveTo(o.x,o.y-71);c.lineTo(o.x+end,H);c.lineTo(o.x+end+46+j%3*43,H);c.closePath();c.fill();
+       c.beginPath();c.moveTo(pxGate,ay);c.lineTo(pxGate+end,H);c.lineTo(pxGate+end+46+j%3*43,H);c.closePath();c.fill();
      }
    }
    if(r>1&&r<far){

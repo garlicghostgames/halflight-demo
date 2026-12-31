@@ -1,50 +1,51 @@
-import {enemyTierFor,enemyTierDefinition,enemyPursuitScale,enemyPatrolScale} from './enemy-tiers.js?build=portfolio-demo-ornate-129';
-import {enemyDensityState,canAdmitEnemy,rememberEnemyAdmission} from './enemy-density.js?build=portfolio-demo-ornate-129';
-import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-ornate-129';
-import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-ornate-129';
-import * as afflict from './afflictions.js?build=portfolio-demo-ornate-129';
-import {contactTime} from './contact.js?build=portfolio-demo-ornate-129';
+import {playerDamageProfile,hostileDamageProfile,typedFactor} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {enemyTierFor,enemyTierDefinition,enemyPursuitScale,enemyPatrolScale} from './enemy-tiers.js?build=portfolio-demo-moonlit-133';
+import {enemyDensityState,canAdmitEnemy,rememberEnemyAdmission} from './enemy-density.js?build=portfolio-demo-moonlit-133';
+import {placeRegionHazards,updateRegionHazards} from './region-hazards.js?build=portfolio-demo-moonlit-133';
+import {prepareRegion,attackRegion,stepRegionDash} from './region-enemies.js?build=portfolio-demo-moonlit-133';
+import * as afflict from './afflictions.js?build=portfolio-demo-moonlit-133';
+import {contactTime} from './contact.js?build=portfolio-demo-moonlit-133';
 import {ashKeyForged,selectKilns,nextKiln} from './demo-absent.js';
-import {selectLighthouses} from './coast-world.js?build=portfolio-demo-ornate-129';
+import {selectLighthouses} from './coast-world.js?build=portfolio-demo-moonlit-133';
 import {prepareAsh,attackAsh} from './demo-absent.js';
-import {mountainTier} from './roaming.js?build=portfolio-demo-ornate-129';
-import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-ornate-129';
-import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-ornate-129';
-import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-ornate-129';
-import {projectilePassable} from './world.js?build=portfolio-demo-ornate-129';
-import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-ornate-129';
-import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-ornate-129';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-ornate-129';
-import {inSalvageRange,groundGearAssessment,stepCloser} from './gear-comparison.js?build=portfolio-demo-ornate-129';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-ornate-129';
-import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-ornate-129';
-import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-ornate-129';
-import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-ornate-129';
-import {prepareCoast,attackCoast} from './coast-combat.js?build=portfolio-demo-ornate-129';
-import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-ornate-129';
-import {cycleMultipliers} from './cycle.js?build=portfolio-demo-ornate-129';
-import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-ornate-129';
-import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay} from './chapter-clock.js?build=portfolio-demo-ornate-129';
-import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-ornate-129';
-import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-ornate-129';
-import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-ornate-129';
-import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-ornate-129';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-ornate-129';
-import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-ornate-129';
-import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-ornate-129';
-import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-ornate-129';
-import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-ornate-129';
-import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-ornate-129';
-import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-ornate-129';
+import {mountainTier} from './roaming.js?build=portfolio-demo-moonlit-133';
+import {setBonus,armorAppearance} from './armor-sets.js?build=portfolio-demo-moonlit-133';
+import {GEAR_SLOTS as LOOT_GEAR_SLOTS,rollGearBase,applyUniqueBonus} from './gear-bases.js?build=portfolio-demo-moonlit-133';
+import {equalScreenMovement,collisionSteps} from './isometric-movement.js?build=portfolio-demo-moonlit-133';
+import {projectilePassable} from './world.js?build=portfolio-demo-moonlit-133';
+import {landPursuit,followingRoute} from './land-routes.js?build=portfolio-demo-moonlit-133';
+import {healingTarget,healingVisible,healingRadius} from './healing-target.js?build=portfolio-demo-moonlit-133';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-moonlit-133';
+import {inSalvageRange,groundGearAssessment,quickSalvageAssessment,equippedGearId,stepCloser} from './gear-comparison.js?build=portfolio-demo-moonlit-133';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-moonlit-133';
+import {newExpeditionStats,recordExpedition,captureExpeditionResults} from './expedition-results.js?build=portfolio-demo-moonlit-133';
+import {mixRegionalPack,mixPatrolSites} from './regional-packs.js?build=portfolio-demo-moonlit-133';
+import {hordeEnemy,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-moonlit-133';
+import {prepareCoast,attackCoast} from './coast-combat.js?build=portfolio-demo-moonlit-133';
+import { placeRoamSites,roamSafe,ROAM_ACTIVATE_RADIUS,roamSameRoom,roamLineClear } from './roaming.js?build=portfolio-demo-moonlit-133';
+import {cycleMultipliers} from './cycle.js?build=portfolio-demo-moonlit-133';
+import {difficultyFor,normalizeDifficulty} from './difficulty.js?build=portfolio-demo-moonlit-133';
+import {createChapterClock,checkEclipse,eclipseMultiplier,reachChapterBoss,chapterClockSnapshot,patrolRespawnDelay,TEMPLE_RESTORATION_SECONDS,restorationRemaining} from './chapter-clock.js?build=portfolio-demo-moonlit-133';
+import { xpNeeded, available, hasPassive, berserkerPower, arrowDamage } from './progression.js?build=portfolio-demo-moonlit-133';
+import { CARDS,FIRST_CARD_LEVEL,MAX_CARD_RANK,MAX_CARD_TYPES,eligibleCards,cardRank,cardBonus,combinedBonus,upgradeStats,rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-moonlit-133';
+import { interceptAbilityShot,abilityAttackScale,abilityDecoyTarget,abilityEvent,abilityEnemyKilled,abilityProjectileHit,updateAbilityCards,updateAbilityActors,abilityActorsSnapshot,abilityRating } from './ability-cards.js?build=portfolio-demo-moonlit-133';
+import { stockFor, salvageValue, SIGIL_LIMIT, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, bagSlotsUsed, sigilId } from './market.js?build=portfolio-demo-moonlit-133';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-moonlit-133';
+import {permanentStats,sanitizeMetaRanks,permanentValue} from './meta-ranks.js?build=portfolio-demo-moonlit-133';
+import {weaponPerformance,defendedHit,movementDistance,combatTotals} from './character-stats.js?build=portfolio-demo-moonlit-133';
+import {sanitizeAbilityUnlocks} from './card-unlocks.js?build=portfolio-demo-moonlit-133';
+import { planCast, directionsFor, morcantReadDuration } from './morcant.js?build=portfolio-demo-moonlit-133';
+import {arenaRadius,entranceSeconds,insideArena,floorPattern,floorSafe} from './arena.js?build=portfolio-demo-moonlit-133';
+import { PACK_PER_HERO, TEMPLE_PACK_LIMIT, templeZone, BAG_LIMIT, MAP_SCALE, MAPS, CLASSES, ENEMIES, ENEMY_RECOVERY, REGIONS, MORCANT_GATE_Y, SLOTS, RARITIES, RUNE_ORDER, ROUTE_WARDS, SEAL_GUARDIANS, angle, clamp, deltaAngle, distance, passable, seeded } from './world.js?build=portfolio-demo-moonlit-133';
 
 import {NEW_CLASSES} from './demo-absent.js';
-import {useSignature} from './weapon-signatures.js?build=portfolio-demo-ornate-129';
-import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-ornate-129';
-import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-ornate-129';
+import {useSignature} from './weapon-signatures.js?build=portfolio-demo-moonlit-133';
+import {useSetTechnique} from './set-techniques.js?build=portfolio-demo-moonlit-133';
+import { WEAPONS, DEFAULT_WEAPONS, LOOT_WEAPONS, RELIC_WEAPONS, GEAR_SLOTS, weaponFor } from './weapons.js?build=portfolio-demo-moonlit-133';
 
-import {placeShrines} from './shrine-sites.js?build=portfolio-demo-ornate-129';
-import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-ornate-129';
-import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-ornate-129';
+import {placeShrines} from './shrine-sites.js?build=portfolio-demo-moonlit-133';
+import {pairObjectives} from './objective-pairs.js?build=portfolio-demo-moonlit-133';
+import {shrineOffer,applyShrineOffer} from './shrine-offers.js?build=portfolio-demo-moonlit-133';
 export {shrineOffer};
 
 const isCoast=zone=>zone==='coast'||zone==='salt';
@@ -245,6 +246,7 @@ export function createRun(players,seed,cycle=1,levels=null,difficulty='halflight
   }
   const site=run.chapter===2?'lighthouse':'ward-seal';
   run.regionHazards=placeRegionHazards(run);
+  clusterOrdinaryContainers(run);
   say(run,'Clear both matching areas for each '+site+'. Open the map to track a pair.',null);
   return run;
 }
@@ -269,6 +271,55 @@ export function placeTravelingShop(run){
  if(!candidates.length)throw new Error('No clear traveling shop location');
  const random=seeded(run.seed^0x7313a0d1),point=candidates[Math.floor(random()*candidates.length)];
  return {...point,zone:'forest',kind:'merchant',id:'travelingShop',name:"Orrin's traveling shop"};
+}
+// Group existing ordinary supplies without consuming randomness or moving objectives.
+// All independent placement choices (including hazards) have already been made.
+function clusterOrdinaryContainers(run){
+  const supplyStructure=new Set(['moonArch','moonTallArch','moonWall','moonStatue','moonFallen','saltArch','ashArch','shrine','fishHut','netRack','hoist','tideMill','smoker','waypost','ashHouse','chimney','furnace','house']);
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  for(const [zone,list] of Object.entries(run.containers)){
+    const props=MAPS[zone].props,region=REGIONS[zone],moved=new Set();
+    const anchors=props.filter(p=>!p.id&&supplyStructure.has(p.kind));
+    const reserved=[...(run.progress.sealSites??[]).filter(s=>s.zone===zone).map(s=>[s,10]),
+      ...(run.progress.campfireSites??[]).filter(s=>s.zone===zone).map(s=>[s,3.5]),
+      ...(run.progress.shopSites??[]).filter(s=>s.zone===zone).map(s=>[s,7]),
+      ...(run.progress.shrines??[]).filter(s=>s.zone===zone).map(s=>[s,3.5]),
+      ...(run.regionHazards??[]).filter(s=>s.zone===zone).map(s=>[s,s.r+1.35]),
+      ...(run.roamSites??[]).filter(s=>s.zone===zone).map(s=>[s,3.2])];
+    const ordinary=b=>!b.opened&&!b.owner&&!b.seal&&(b.kind==='barrel'||b.kind==='urn');
+    for(const box of list){
+      if(!ordinary(box))continue;
+      const old={x:box.x,y:box.y};
+      const candidates=[...anchors.map(p=>({p,rank:0})),...list.filter(p=>p!==box).map(p=>({p,rank:p.kind==='chest'?1:2}))].filter(({p})=>dist(old,p)<=13&&dist(old,p)>=5.9);
+      candidates.sort((a,b)=>a.rank-b.rank||dist(old,a.p)-dist(old,b.p));
+      // Preserve the original local route and its connected walkable room.
+      const clear=q=>{
+        if(dist(old,q)>9||dist(old,q)<1||!passable(zone,q.x,q.y,run.progress,1.15)||!roamSameRoom(zone,old,q))return false;
+        if(zone==='temple'&&q.y<20*MAP_SCALE||(zone==='salt'||zone==='ash')&&q.y<64||onTempleApproach(zone,q.x,q.y,2))return false;
+        if(reserved.some(([p,r])=>dist(p,q)<r)||props.some(p=>dist(p,q)<Math.sqrt(p.id?23:4)))return false;
+        if(list.some(b=>b!==box&&dist(b,q)<4))return false;
+        if(list.filter(b=>b!==box&&dist(b,q)<7).length>=3)return false;
+        const d=dist(old,q),steps=Math.ceil(d/.5);
+        for(let i=1;i<=steps;i++)if(!passable(zone,old.x+(q.x-old.x)*i/steps,old.y+(q.y-old.y)*i/steps,run.progress,.52))return false;
+        return true;
+      };
+      // If already beside a building or a supply pair, retain original site.
+      if(anchors.some(a=>dist(a,old)<5.5)||list.some(b=>b!==box&&dist(b,old)<5.6))continue;
+      for(const {p,rank} of candidates){
+        if(list.filter(b=>b!==box&&dist(b,p)<6).length>=3)continue;
+        const base=Math.atan2(old.y-p.y,old.x-p.x);
+        let selected=null;
+        for(const r of rank===0?[3,4.5,5.2]:[4.2,4.8,5.3]){
+          for(const step of [0,1,-1,2,-2,3,-3,4,-4]){
+            const a=base+step*Math.PI/5,q={x:Math.round((p.x+Math.cos(a)*r)*2)/2,y:Math.round((p.y+Math.sin(a)*r)*2)/2};
+            if(clear(q)){selected=q;break;}
+          }
+          if(selected)break;
+        }
+        if(selected){Object.assign(box,selected);moved.add(box.id);break;}
+      }
+    }
+  }
 }
 function placeContainers(run){
   const rand=seeded(run.seed^0x24aa53b9),placed={};
@@ -506,10 +557,14 @@ function syncHealth(player,swapping=false){
   }
   player.maxHp=max;
 }
+// Attach cosmetic metadata only while serializing a live, confirmed burst.
+ // Weak keys keep the transient presentation out of saves and simulation state.
+const acceptedObelisks=new WeakMap();
 export function claimShrine(run,p,site,key){
   if(!applyShrineOffer(run,p,site,key))return false;
   syncHealth(p);
   effect(run,p.zone,'burst',site.x,site.y,{r:2.1,color:site.cursed?'#e585ff':'#ffe397'});
+  acceptedObelisks.set(run.effects.at(-1),{obelisk:site.id,owner:p.id,actorX:p.x,actorY:p.y,cleanse:!!site.cursed});
   return true;
 }
 function partyLootClass(run){
@@ -603,9 +658,10 @@ export function giveGold(run,p,to,amount){
   return true;
 }
 export function salvage(run,player,id){
+  if(!player?.connected||run.players.get(player.id)!==player||!Number.isSafeInteger(id)||equippedGearId(player.equipment,id))return false;
   const index=player.bag.findIndex(item=>item.id===id);
   if(index<0)return false;
-  if(player.bag[index].potion)return false;
+  if(!groundGearAssessment(player.bag[index],player.equipment,player.classId).allowed||!canLoot(player,player.bag[index]))return false;
   const [item]=player.bag.splice(index,1);
   return awardSalvagedGear(run,player,item);
 }
@@ -893,6 +949,7 @@ function enemyDamage(run,enemy,n,player,status=0,sourceCard=null,options={}){
   if(status)enemy.slow=Math.max(enemy.slow,run.time+status*afflict.inflicted(player)*(enemy.kind==='boss'?.35:1));
   const u=upgradeStats(player,run.time),critical=!options.noCrit&&u.crit>0&&run.random()<u.crit;
   const element=options.transferred?null:afflict.attackType(player,sourceCard,options,run.time);
+  const damageType=playerDamageProfile(player,sourceCard,options,run.time);
   if(options.execute&&enemy.kind!=='boss'&&!enemy.guardian)n=enemy.hp;
   else if(!options.transferred){
     // Replay damage was already resolved against this target when the HP was lost.
@@ -901,7 +958,7 @@ function enemyDamage(run,enemy,n,player,status=0,sourceCard=null,options={}){
     {}
     if(player.classId==='shade'&&hasPassive(player)&&enemy.hp<enemy.maxHp*.5)n*=1.35;
     {}
-    n=n*u.damage*afflict.strike(player,enemy,element,run.time,critical)*(1+frost);
+    n=n*u.damage*afflict.strike(player,enemy,element,run.time,critical,damageType)*typedFactor(damageType,[{element,share:1}],player.damageTypeBonuses)*(1+frost);
     if(options.lingering)n*=1+cardBonus(player,'affliction')/100;
     n+=replay;
   }
@@ -910,7 +967,7 @@ function enemyDamage(run,enemy,n,player,status=0,sourceCard=null,options={}){
   enemy.hp=Math.max(0,enemy.hp-n);recordExpedition(player,'damageDealt',actual);if(actual>0)enemyContact(run,enemy,player,damageXPWeight(enemy,actual));
   if(actual>0){
     if(!options.dot)enemy.hurtUntil=run.time+.16;
-    afflict.onHit(run,enemy,player,element,actual,options);
+    afflict.onHit(run,enemy,player,element,actual,{...options,damageType});
   }
   const hpBefore=player.hp;
   if(u.lifesteal>0&&actual>0&&!player.down&&hpBefore<player.maxHp){
@@ -1003,6 +1060,7 @@ function playerDamage(run,p,n,sourceEnemy=null,options={}){
 
   const enemy=typeof sourceEnemy==='object'?sourceEnemy:run.enemies.find(e=>e.id===sourceEnemy);
   const element=afflict.hostileType(enemy,options);
+  const damageType=hostileDamageProfile(enemy,{...options,element});
   if(!options.dot)n*=afflict.outgoing(enemy,run.time)*afflict.incoming(p,element,run.time);
   if(enemy?.kind==='boss'){
     if(p.statuses.arenaWard>run.time)return 0;
@@ -1011,7 +1069,7 @@ function playerDamage(run,p,n,sourceEnemy=null,options={}){
     const armorFactor=defendedHit(1,{},run.time,stats(p),{resistance:1});
     n=Math.min(n,Math.floor(p.maxHp*bossStrike(enemy).hpLimit)/armorFactor);
   }
-  if(!options.dot)n*=abilityAttackScale(run,p,enemy,cardEngine,n);
+  if(!options.dot)n*=abilityAttackScale(run,p,enemy,cardEngine,n)*typedFactor(damageType,[{element,share:1}],p.damageTypeResistance,true);
   if(enemy?.hp>0)enemyContact(run,enemy,p);
   const gear=afflict.guard(p,run.time,stats(p,run.time));
   let hit=options.dot?n:Math.max(3,Math.round(defendedHit(n,p,run.time,gear)));
@@ -1027,7 +1085,7 @@ function playerDamage(run,p,n,sourceEnemy=null,options={}){
   }
   if(p.hp===p.maxHp||hit>=p.hp)p.lifestealRemainder=0;
   recordExpedition(p,'damageTaken',Math.min(p.hp,hit));p.hp=Math.max(0,p.hp-hit);
-  if(p.hp>0&&hit>0)afflict.onHit(run,p,enemy,element,hit,options);
+  if(p.hp>0&&hit>0)afflict.onHit(run,p,enemy,element,hit,{...options,damageType});
   if(!options.dot&&p.hp>0&&hit>0)abilityEvent(run,p,{type:'hurt',amount:hit},cardEngine);
   if(!options.dot&&hit>0&&p.hp>0&&p.chargeStartedAt==null&&run.time-(p.poseAt??-10)>.25)animatePlayer(run,p,'hurt');
   effect(run,p.zone,'number',p.x,p.y,{value:hit,color:'#ff886f'});
@@ -1042,8 +1100,8 @@ function playerDamage(run,p,n,sourceEnemy=null,options={}){
   }
   return hit;
 }
-function attackEnemies(run,p,predicate,damage,slow=0,sourceCard=null,origin){
-  for(const enemy of run.enemies) if(enemy.zone===p.zone&&enemy.hp>0&&predicate(enemy)) enemyDamage(run,enemy,damage,p,slow,sourceCard,origin);
+function attackEnemies(run,p,predicate,damage,slow=0,sourceCard=null,origin,damageContext){
+  for(const enemy of run.enemies) if(enemy.zone===p.zone&&enemy.hp>0&&predicate(enemy)) enemyDamage(run,enemy,damage,p,slow,sourceCard,damageContext?{...origin,...damageContext}:origin);
   breakContainers(run,p,predicate,origin||sourceCard?0:undefined);
 }
 function near(x,y,r){
@@ -1059,6 +1117,7 @@ function projectile(run,entity,direction,range,speed,damage,extra={}){
   const u=upgradeStats(entity,run.time);
   if(extra.hostile&&entity.enemyScaling)damage=Math.round(damage*entity.enemyScaling.damageMultiplier);
   const shot={id:uid(run),owner:entity.id,zone:entity.zone,x:entity.x,y:entity.y,direction,left:range,speed,damage,launch:run.time+delay,enemyKind:entity.kind,...extra};
+  shot.damageType=extra.hostile?hostileDamageProfile(entity,{...extra,damageForm:"Projectile"}):playerDamageProfile(entity,extra.cardId,{...extra,damageForm:"Projectile"},run.time);
   if(!extra.hostile){
     shot.speed*=u.velocity;
     shot.left*=u.reach;
@@ -1156,7 +1215,7 @@ function triggerRelic(run,p,weapon,damage,range){
       r=(4.3)*u.area;
       targets=nearestIn(p,r);
       if(!targets.length)return;
-      for(const foe of targets)enemyDamage(run,foe,Math.round(damage*1.34),p,1.2);
+      for(const foe of targets)enemyDamage(run,foe,Math.round(damage*1.34),p,1.2,null,{damageAction:"relic",damageWeapon:weapon.id});
       breakContainers(run,p,near(x,y,r));
       break;
     }
@@ -1169,7 +1228,7 @@ function triggerRelic(run,p,weapon,damage,range){
       targets=nearestIn(anchor,r);
       for(const foe of targets){
         restrain(run,foe,frost?1.6:2,frost,p);
-        enemyDamage(run,foe,Math.round(damage*(frost?1.34:1.02)),p);
+        enemyDamage(run,foe,Math.round(damage*(frost?1.34:1.02)),p,0,null,{damageAction:"relic",damageWeapon:weapon.id});
       }
       if(!frost)for(const ally of living(run,p.zone)){
         if(distance(p,ally)<5*u.area&&visible(p,ally))restore(run,ally,18,weapon.accent,null,p);
@@ -1190,7 +1249,7 @@ function triggerRelic(run,p,weapon,damage,range){
       r=(4.5)*u.area;
       targets=nearestIn(p,r,1.93);
       if(!targets.length)return;
-      for(const foe of targets)enemyDamage(run,foe,Math.round(damage*1.12),p);
+      for(const foe of targets)enemyDamage(run,foe,Math.round(damage*1.12),p,0,null,{damageAction:"relic",damageWeapon:weapon.id});
       restore(run,p,Math.min(28,targets.length*7),weapon.accent);
       break;
     }
@@ -1203,7 +1262,7 @@ function triggerRelic(run,p,weapon,damage,range){
       };
       if(!enemies.some(inRift))return;
       targets=[{x:x+dx*r,y:y+dy*r}];
-      attackEnemies(run,p,inRift,Math.round(damage*1.6),2);
+      attackEnemies(run,p,inRift,Math.round(damage*1.6),2,null,undefined,{damageAction:"relic",damageWeapon:weapon.id});
       break;
     }
     case 'wildsong':{
@@ -1223,7 +1282,7 @@ function triggerRelic(run,p,weapon,damage,range){
       if(!e)return;
       while(e&&targets.length<5){
         targets.push(e);
-        enemyDamage(run,e,Math.round(damage*1.22*.9**(targets.length-1)),p,.6);
+        enemyDamage(run,e,Math.round(damage*1.22*.9**(targets.length-1)),p,.6,null,{damageAction:"relic",damageWeapon:weapon.id});
         e=nearestIn(e,5).find(next=>!targets.includes(next));
       }
       break;
@@ -1235,7 +1294,7 @@ function triggerRelic(run,p,weapon,damage,range){
       for(let i=0;i<3;i++){
         const e=prey[i%prey.length];
         targets.push(e);
-        run.echoes.push({at:run.time+.12+i*.14,owner:p,target:e,damage:Math.round(damage*.8)});
+        run.echoes.push({at:run.time+.12+i*.14,owner:p,target:e,damage:Math.round(damage*.8),damageAction:"relic",damageWeapon:weapon.id});
       }
       break;
     }
@@ -1248,7 +1307,7 @@ function triggerRelic(run,p,weapon,damage,range){
         restore(run,ally,16,CLASSES[p.classId].color,null,p);
         applyWard(run,ally,p,run.time+1.6);
       }
-      attackEnemies(run,p,area,Math.round(damage*.93));
+      attackEnemies(run,p,area,Math.round(damage*.93),0,null,undefined,{damageAction:"relic",damageWeapon:weapon.id});
       break;
     }
     default:return;
@@ -1336,7 +1395,7 @@ function techniqueLanding(run,p,d){
   return;
   for(const e of run.enemies){
     if(e.zone!==p.zone||e.hp<=0||e.summonUntil>run.time||distance(p,e)>d.radius||clearReach(run,p,angle(p,e),distance(p,e))<distance(p,e))continue;
-    enemyDamage(run,e,d.damage,p,1.35);
+    enemyDamage(run,e,d.damage,p,1.35,null,{damageAction:"roll"});
   }
 }
 // Check the endpoint as well as the intervening tiles. This bounds targeted
@@ -1410,7 +1469,7 @@ function resolveTechnique(run,p,pulse){
         if(first&&first.phase===e.phase){preMitigated=Math.min(damage,Math.max(0,first.hp-e.hp)*pulse.replay/100);impact+=preMitigated;}
       }
     }
-    if(impact)enemyDamage(run,e,impact,p,slow,null,{hitSource:attack,draw:art.draw,tint:art.color,preMitigated});
+    if(impact)enemyDamage(run,e,impact,p,slow,null,{hitSource:attack,weaponId,damageForm:p.classId==="alchemist"?"Damage over time":"Area",draw:art.draw,tint:art.color,preMitigated});
   }
   if(damage)breakContainers(run,p,inside,art.draw);
   if(heal)for(const ally of living(run,zone))if(inside(ally))restore(run,ally,heal,color,null,p);
@@ -1499,7 +1558,7 @@ function startRoll(run,p,direction){
     }
   }
   if(id==='reaper'){
-    for(const e of nearby)enemyDamage(run,e,damage,p);
+    for(const e of nearby)enemyDamage(run,e,damage,p,0,null,{damageAction:"roll"});
     restore(run,p,Math.min(15,nearby.length*5),role.color);
   }
   if(id==='frostweaver'||(id==='druid'&&!p.beast))for(const e of nearby)restrain(run,e,id==='druid'?1:.65,id==='frostweaver',p);
@@ -1522,7 +1581,7 @@ function stepRoll(run,p,dt){
       const k=clamp(((e.x-x)*dx+(e.y-y)*dy)/(dx*dx+dy*dy||1),0,1);
       if(Math.hypot(e.x-x-dx*k,e.y-y-dy*k)<d.radius){
         d.hit.add(e.id);
-        enemyDamage(run,e,d.damage+(p.beast?0:6),p,p.beast||p.classId==='tempest'?1:0);
+        enemyDamage(run,e,d.damage+(p.beast?0:6),p,p.beast||p.classId==='tempest'?1:0,null,{damageAction:'roll'});
       }
     }
   }
@@ -1532,7 +1591,7 @@ function stepRoll(run,p,dt){
     for(const e of run.enemies){
       if(e.zone!==p.zone||e.hp<=0||distance(e,p)>d.radius)continue;
       if(slam&&!e.guardian&&e.kind!=='boss')afflict.apply(run,e,'staggered',p,{duration:.48,guaranteed:true});
-      enemyDamage(run,e,d.damage+(slam?0:9),p);
+      enemyDamage(run,e,d.damage+(slam?0:9),p,0,null,{damageAction:"roll"});
     }
   }
   techniqueLanding(run,p,d);
@@ -1678,7 +1737,7 @@ function useSkill(run,p,ultimate){
           move(run,p,Math.cos(p.facing)*step,Math.sin(p.facing)*step);
           attackEnemies(run,p,e=>distance(p,e)<1.7*u.area&&!struck.has(e.id)&&struck.add(e.id),70+power);
         }
-        if(cardRank(p,'phantom-echo'))for(const target of run.enemies.filter(e=>struck.has(e.id)&&e.hp>0))run.echoes.push({at:run.time+.35,owner:p,target,damage:Math.ceil((70+power)*cardBonus(p,'phantom-echo')/100)});
+        if(cardRank(p,'phantom-echo'))for(const target of run.enemies.filter(e=>struck.has(e.id)&&e.hp>0))run.echoes.push({at:run.time+.35,owner:p,target,damage:Math.ceil((70+power)*cardBonus(p,'phantom-echo')/100),damageAction:"skill"});
         effect(run,p.zone,'blink',x,y,{tx:p.x,ty:p.y,color:role.color,attack,weaponId});
         return;
       }
@@ -1941,7 +2000,7 @@ function updateEncounters(run){
 }
 function nearest(origin,entities){return entities.reduce((best,entity)=>!best||distance(origin,entity)<distance(origin,best)?entity:best,null);}
 function addHazard(run,e,target,r,delay,damage,style){
-  run.hazards.push({id:uid(run),owner:e.id,zone:e.zone,x:target.x,y:target.y,r,hit:run.time+delay,damage:Math.round(damage*(e.enemyScaling?.damageMultiplier??1)),color:e.guardian?.color??'#f49569',style,enemyKind:e.kind});
+  run.hazards.push({id:uid(run),owner:e.id,zone:e.zone,x:target.x,y:target.y,r,hit:run.time+delay,damage:Math.round(damage*(e.enemyScaling?.damageMultiplier??1)),color:e.guardian?.color??'#f49569',style,enemyKind:e.kind,damageType:hostileDamageProfile(e,{style,damageForm:'Area',hazard:true})});
 }
 // Reserve materialization sites at windup, and never silently relocate them
 // onto a hero who dodged the warning. Minions join the boss's encounter.
@@ -2084,7 +2143,7 @@ function enemyAttack(run,e,p,def){
       const ranger=run.players.get(id);
       if(barbs.until<=run.time||!ranger?.connected||ranger.zone!==e.zone)continue;
       effect(run,e.zone,'burst',e.x,e.y,{r:1.15,color:'#a5ff65',attack:'ranger:barbs'});
-      enemyDamage(run,e,barbs.damage,ranger);
+      enemyDamage(run,e,barbs.damage,ranger,0,null,{damageAction:"barbs",damageSchool:"Physical",damageDelivery:"Ranged",damageForm:"Contact"});
       if(e.hp<=0||e.transitionUntil>run.time)return;
     }
   }
@@ -2099,7 +2158,7 @@ function enemyAttack(run,e,p,def){
     // interval prevents simultaneous hits from the floor and the first shot.
     for(const hero of enemyTargets(run,e.zone)){
       const safe=floorSafe(e.cast.field,run.progress.arena,hero);
-      if(!safe)playerDamage(run,hero,Math.round(hero.maxHp*(.35+.08*e.phase)),e);
+      if(!safe)playerDamage(run,hero,Math.round(hero.maxHp*(.35+.08*e.phase)),e,{floor:true,damageForm:"Area"});
       hero.statuses.arenaWard=run.time+(safe?.46:.25);
     }
   }
@@ -2190,7 +2249,7 @@ function stepMorcantRush(run,e,dt){
     for(const p of enemyTargets(run,e.zone))if(!rush.hits.includes(p.id)&&distance(e,p)<rush.width+.22){
       rush.hits.push(p.id);
       if(!(p.statuses.thorn>run.time)){
-        const evading=p.statuses.evade>run.time;playerDamage(run,p,rush.damage,e);if(!evading)p.statuses.thorn=run.time+.34;
+        const evading=p.statuses.evade>run.time;playerDamage(run,p,rush.damage,e,{rush:true,damageForm:"Contact"});if(!evading)p.statuses.thorn=run.time+.34;
       }
     }
   }
@@ -2511,7 +2570,7 @@ function pierceWithStarpiercer(run,owner,shot){
     if(e.zone!==shot.zone||e.hp<=0||e.summonUntil>run.time||e.transitionUntil>run.time||seen.has(e.id))continue;
     if((e.x-shot.x)**2+(e.y-shot.y)**2>=(shot.r+(e.kind==='boss'?.9:.45))**2||!unobstructedHit(run,shot,e))continue;
     seen.add(e.id);
-    enemyDamage(run,e,shot.damage,owner,0,null,{hitSource:shot.attack,tint:shot.color,element:shot.element,multiHit:shot.multiHit});
+    enemyDamage(run,e,shot.damage,owner,0,null,{hitSource:shot.attack,weaponId:shot.weaponId,damageType:shot.damageType,damageForm:"Projectile",tint:shot.color,element:shot.element,multiHit:shot.multiHit});
     if(shot.quiver)lodgeBarbs(run,e,owner,shot.quiver);
     if(shot.energy!=='core'||!shot.bounces)continue;
     const targets=run.enemies.filter(q=>q.zone===shot.zone&&q.hp>0&&!seen.has(q.id)&&!(q.summonUntil>run.time)&&
@@ -2529,10 +2588,10 @@ function pierceWithStarpiercer(run,owner,shot){
 }
 function updateShots(run,dt){
   updateTechniques(run);
-  if(run.echoes.length)run.echoes=run.echoes.filter(({at,owner,target,damage})=>{
+  if(run.echoes.length)run.echoes=run.echoes.filter(({at,owner,target,damage,damageAction,damageWeapon,damageSchool})=>{
     if(!owner.connected||owner.down||owner.zone!==target.zone||target.hp<=0)return false;
     if(run.time<at)return true;
-    enemyDamage(run,target,damage,owner);
+    enemyDamage(run,target,damage,owner,0,null,{damageAction:damageAction??"echo",damageWeapon,damageSchool,...(damageAction==="set"?{damageForm:"Area"}:{})});
     return false;
   });
   const targets=new Map();
@@ -2573,7 +2632,7 @@ function updateShots(run,dt){
         if(hit){
           // A spread covers more ground, but cannot triple-hit at point-blank range.
           if(shot.volley)for(const sibling of run.shots)if(sibling.volley===shot.volley)(sibling.hits??=[]).push(hit.id);
-          playerDamage(run,hit,shot.damage,shot.owner,{element:shot.element,multiHit:shot.multiHit,enemyKind:shot.enemyKind});if(shot.enemyKind==='boss')hit.statuses.thorn=run.time+.36;shot.left=0;break;}
+          playerDamage(run,hit,shot.damage,shot.owner,{element:shot.element,multiHit:shot.multiHit,enemyKind:shot.enemyKind,damageType:shot.damageType,damageForm:"Projectile"});if(shot.enemyKind==='boss')hit.statuses.thorn=run.time+.36;shot.left=0;break;}
       }else if(owner){
         breakContainers(run,owner,c=>(c.x-shot.x)**2+(c.y-shot.y)**2<(shot.r+.46)**2&&unobstructedHit(run,shot,c),0);
         if(shot.energy){pierceWithStarpiercer(run,owner,shot);continue;}
@@ -2585,10 +2644,10 @@ function updateShots(run,dt){
           }
           if(shot.root)restrain(run,hit,shot.root,false,owner);
           if(shot.blast){
-            attackEnemies(run,owner,e=>e.id===hit.id||distance(e,hit)<shot.blast&&unobstructedHit(run,hit,e),shot.damage,shot.slow,shot.cardId,{hitSource:shot.attack,tint:shot.color,element:shot.element,multiHit:shot.multiHit});
+            attackEnemies(run,owner,e=>e.id===hit.id||distance(e,hit)<shot.blast&&unobstructedHit(run,hit,e),shot.damage,shot.slow,shot.cardId,{hitSource:shot.attack,weaponId:shot.weaponId,damageType:shot.damageType,damageForm:"Projectile",tint:shot.color,element:shot.element,multiHit:shot.multiHit});
             effect(run,shot.zone,'burst',hit.x,hit.y,{color:shot.color,r:shot.blast,weaponId:shot.weaponId,charge:shot.charge,chargeKind:'magic'});
           }else{
-            enemyDamage(run,hit,shot.damage+chargedRuneBonus(run,owner,shot,hit),owner,shot.slow,shot.cardId,{hitSource:shot.attack,tint:shot.color,element:shot.element,multiHit:shot.multiHit});
+            enemyDamage(run,hit,shot.damage+chargedRuneBonus(run,owner,shot,hit),owner,shot.slow,shot.cardId,{hitSource:shot.attack,weaponId:shot.weaponId,damageType:shot.damageType,damageForm:"Projectile",tint:shot.color,element:shot.element,multiHit:shot.multiHit});
             // Hexer's normal staff shot has a modest secondary burst. It never
             // hits its primary twice, rolls a secondary crit, counts extra
             // on-hit procs, or repeats the splash on later ricochet impacts.
@@ -2599,7 +2658,7 @@ function updateShots(run,dt){
                 if(e===hit||e.id===hit.id||e.hp<=0||e.zone!==hit.zone||e.summonUntil>run.time)continue;
                 const d=distance(hit,e);
                 if(d>shot.basicSplash||clearReach(run,hit,angle(hit,e),d)<d)continue;
-                enemyDamage(run,e,secondary,owner,0,null,{noCrit:true,noHitProc:true,hitSource:shot.attack,tint:shot.color,element:shot.element,multiHit:shot.multiHit});
+                enemyDamage(run,e,secondary,owner,0,null,{noCrit:true,noHitProc:true,hitSource:shot.attack,weaponId:shot.weaponId,damageType:shot.damageType,damageForm:"Projectile",tint:shot.color,element:shot.element,multiHit:shot.multiHit});
               }
               effect(run,hit.zone,'hexerSplash',hit.x,hit.y,{color:shot.color,r:shot.basicSplash,weaponId:shot.weaponId});
             }
@@ -2647,14 +2706,14 @@ function updateHazards(run){
     if(hazard.ally){
       const owner=run.players.get(hazard.ally);
       if(owner){
-        attackEnemies(run,owner,e=>e.zone===hazard.zone&&check(e),hazard.damage,hazard.slow??1.4,null,{hitSource:hazard.attack??owner.classId+':hazard',element:hazard.element,multiHit:hazard.multiHit,lingering:hazard.style==='wildfire'});
+        attackEnemies(run,owner,e=>e.zone===hazard.zone&&check(e),hazard.damage,hazard.slow??1.4,null,{hitSource:hazard.attack??owner.classId+':hazard',damageAction:hazard.style==='aftershock'?'aftershock':hazard.style==='wildfire'?'skill':undefined,damageForm:hazard.style==='wildfire'?'Damage over time':'Area',element:hazard.element,multiHit:hazard.multiHit,lingering:hazard.style==='wildfire'});
         if(hazard.quiver&&owner.zone===hazard.zone)for(const e of run.enemies){
           if(e.zone===hazard.zone&&check(e))lodgeBarbs(run,e,owner,hazard.quiver);
         }
       }
     }else{
       for(const p of enemyTargets(run,hazard.zone))if(check(p)&&!(hazard.enemyKind==='boss'&&p.statuses.thorn>run.time)){
-        const evading=p.statuses.evade>run.time;playerDamage(run,p,hazard.damage,hazard.owner,{element:hazard.element,multiHit:hazard.multiHit,enemyKind:hazard.enemyKind});
+        const evading=p.statuses.evade>run.time;playerDamage(run,p,hazard.damage,hazard.owner,{element:hazard.element,multiHit:hazard.multiHit,enemyKind:hazard.enemyKind,damageType:hazard.damageType,style:hazard.style,damageForm:"Area",hazard:true});
         if(hazard.enemyKind==='boss'&&!evading)p.statuses.thorn=run.time+.34;
       }
     }
@@ -2756,10 +2815,10 @@ export function interactable(run,p,lootTargetId=null){
 // Both explicit ground actions are pinned to an exact eligible drop.
 function assessGroundGear(run,p,drop){
  if(!inSalvageRange(p,drop))return {allowed:false,reason:stepCloser};
- return groundGearAssessment(drop.item,p.equipment,p.classId);
+ return quickSalvageAssessment(drop.item,p.equipment,{classId:p.classId,targetId:drop.id});
 }
 function eligibleGroundAction(run,p,lootTargetId){
- if(!p?.connected||p.down||p.traverse||p.input?.menuOpen||run.wipe||run.completed||run.campfireVote||cardShield(run,p)||!Number.isSafeInteger(lootTargetId))return null;
+ if(!p?.connected||run.players.get(p.id)!==p||p.down||p.traverse||p.input?.menuOpen||run.wipe||run.completed||run.campfireVote||cardShield(run,p)||!Number.isSafeInteger(lootTargetId))return null;
  const drop=run.loot.find(d=>d.id===lootTargetId&&d.zone===p.zone&&visibleLoot(d,run,p));
  if(!inSalvageRange(p,drop))return null;
  const assessment=assessGroundGear(run,p,drop);
@@ -2806,7 +2865,7 @@ function interact(run,p,revival,lootTargetId=null){
   if(revival&&!run.players.has(revival.id))return;
   const prop=revival?reviveTarget(run,p,revival.id):interactable(run,p,lootTargetId);
   if(!prop)return;
-  animatePlayer(run,p,'interact');
+  if(prop.kind!=='offering')animatePlayer(run,p,'interact');
   const tell=text=>say(run,text,p.id);
   if(prop.kind==='offering'){p.shrineVisit={id:prop.id,serial:uid(run)};return;}
   if(prop.kind==='merchant'){p.shopVisit=uid(run);return;}
@@ -2952,6 +3011,7 @@ function interact(run,p,revival,lootTargetId=null){
     run.enemies=[];run.shots=[];run.hazards=[];
     run.progress.altar=true;
     run.completed=run.time;
+    run.restorationEndsAt=performance.now()+TEMPLE_RESTORATION_SECONDS*1000;
     for(const member of run.players.values()){member.metaSettlement={gold:convertibleGold(member)};member.gold-=member.metaSettlement.gold;}
     run.expeditionResults=captureExpeditionResults(run,member=>combatTotals(member,run.time,stats(member,run.time)));
     effect(run,p.zone,'burst',prop.x,prop.y,{r:6,color:'#ffcf78'});
@@ -2984,12 +3044,14 @@ function retry(run){
   say(run,'The party has regrouped at the last fire.');
 }
 export function voteCycle(run,player,runId,again){
+ if(restorationRemaining(run)>0)return false;
  if(runId!==run.runId||!run.completed||run.cycleQuit||!run.cycleVote||!player?.connected||!run.cycleVote.required.includes(player.id)||typeof again!=='boolean')return false;
  if(!again){run.cycleQuit=true;return true;}
  if(!run.cycleVote.yes.includes(player.id))run.cycleVote.yes.push(player.id);
  return true;
 }
 function advanceCycle(run){
+ if(restorationRemaining(run)>0)return;
  const vote=run.cycleVote;if(!vote||run.cycleQuit)return;
  if(vote.required.some(id=>!run.players.get(id)?.connected)){run.cycleQuit=true;return;}
  if(!vote.required.length||!vote.required.every(id=>vote.yes.includes(id)))return;
@@ -3244,11 +3306,11 @@ export function snapshot(run,p,shared=null){
   const inView=a=>local(a)&&(a.x-p.x)**2+(a.y-p.y)**2<42**2;
   const nearby=interactable(run,p),salvageAssessment=nearby?.kind==='loot'?assessGroundGear(run,p,nearby):null;
   return {
-    time:run.time,chapter:run.chapter,difficulty:run.difficulty,cycle:run.cycle,cycleMultipliers:cycleMultipliers(run.cycle),nextCycleMultipliers:cycleMultipliers(run.cycle+1),cycleVote:run.cycleVote?{required:[...run.cycleVote.required],yes:[...run.cycleVote.yes]}:null,cycleQuit:run.cycleQuit,chapterClock:chapterClockSnapshot(run.chapterClock,run.time),runId:run.runId,zone:p.zone,me:p.id,party:common.party,enemies:run.enemies.filter(e=>local(e)&&(e.kind==='boss'||inView(e))).map(e=>visualEnemy(e,run.time)),
+    time:run.time,chapter:run.chapter,difficulty:run.difficulty,cycle:run.cycle,cycleMultipliers:cycleMultipliers(run.cycle),nextCycleMultipliers:cycleMultipliers(run.cycle+1),cycleVote:run.cycleVote?{required:[...run.cycleVote.required],yes:[...run.cycleVote.yes]}:null,cycleQuit:run.cycleQuit,restorationRemaining:restorationRemaining(run),chapterClock:chapterClockSnapshot(run.chapterClock,run.time),runId:run.runId,zone:p.zone,me:p.id,party:common.party,enemies:run.enemies.filter(e=>local(e)&&(e.kind==='boss'||inView(e))).map(e=>visualEnemy(e,run.time)),
     gold:p.gold,containers:run.containers[p.zone].filter(box=>(box.seal?box.appears<=run.time:visibleReward(box,run,p))&&(!box.opened||box.breakAt>run.time||box.kind==='chest')&&(box.x-p.x)**2+(box.y-p.y)**2<42**2),
     shots:run.shots.filter(s=>inView(s)&&!(s.launch>run.time)).map(({id,x,y,direction,speed,left,attack,color,charge,enemyKind,weaponId,shape,energy,flight,cardId})=>({id,x,y,direction,speed,left,attack,color,charge,enemyKind,weaponId,shape,energy,flight,cardId})),
     bossChest:run.bossChest?.zone===p.zone?{...run.bossChest}:null,
-    abilityActors:abilityActorsSnapshot(run,p,cardEngine),hazards:run.hazards.filter(inView),regionHazards:(run.regionHazards??[]).filter(inView),loot:run.loot.filter(d=>inView(d)&&visibleLoot(d,run,p)),goldDrops:run.goldDrops.filter(d=>inView(d)&&goldAvailable(d,p)&&visibleReward(d,run,p)).map(({claimed,...pile})=>pile),shardDrops:run.shardDrops.filter(inView),effects:run.effects.filter(f=>inView(f)&&((f.kind!=='trade'&&f.containerKind!=='gold')||f.owner===p.id)).map(f=>f.gold&&f.owner!==p.id?{...f,gold:undefined}:f),
+    abilityActors:abilityActorsSnapshot(run,p,cardEngine),hazards:run.hazards.filter(inView).map(({damageType,...h})=>h),regionHazards:(run.regionHazards??[]).filter(inView),loot:run.loot.filter(d=>inView(d)&&visibleLoot(d,run,p)),goldDrops:run.goldDrops.filter(d=>inView(d)&&goldAvailable(d,p)&&visibleReward(d,run,p)).map(({claimed,...pile})=>pile),shardDrops:run.shardDrops.filter(inView),effects:run.effects.filter(f=>inView(f)&&((f.kind!=='trade'&&f.containerKind!=='gold')||f.owner===p.id)).map(f=>acceptedObelisks.has(f)?{...f,...acceptedObelisks.get(f)}:f.gold&&f.owner!==p.id?{...f,gold:undefined}:f),
     notes:run.notes.filter(n=>!n.player||n.player===p.id),objective:common.objective,completed:run.completed,expeditionResults:run.expeditionResults??null,wipe:run.wipe,
     progress:run.progress,runeCount:run.runes,wicks:run.wicks,
     ...(run.completed?{restorationEnemies:run.restorationEnemies}:{}),

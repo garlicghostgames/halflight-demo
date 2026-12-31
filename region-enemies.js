@@ -160,7 +160,7 @@ export function attackRegion(run,e,def,{projectile,playerDamage,enemyTargets,uno
   for(const p of enemyTargets(run,e.zone)){
     const x=p.x-e.x,y=p.y-e.y;
     if(contacts(c,p.x,p.y,dx*x+dy*y,dx*y-dy*x)&&unobstructedHit(run,e,p)){
-      playerDamage(run,p,Math.round(def.damage*(e.enemyScaling?.damageMultiplier??1)),e,{element:def.element});
+      playerDamage(run,p,Math.round(def.damage*(e.enemyScaling?.damageMultiplier??1)),e,{element:def.element,attackMode:c.mode,damageForm:c.marks?.some(m=>(m.x-p.x)**2+(m.y-p.y)**2<=m.r*m.r)?"Area":"Contact"});
     }
   }
   // Multiple sigils are a single attack, even where their rims overlap.

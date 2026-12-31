@@ -1,4 +1,4 @@
-import {controlLabel, CONTROL_ACTIONS, PACK_ACTIONS} from './input.js?build=portfolio-demo-ornate-129';
+import {controlLabel, CONTROL_ACTIONS, PACK_ACTIONS} from './input.js?build=portfolio-demo-moonlit-133';
 
 export function drawBindings(root,bindings,family){
   const ps=family==='ps',short=i=>controlLabel('button:'+i,true,family);
@@ -20,8 +20,8 @@ export function drawBindings(root,bindings,family){
     face(0,373,ps?154:137,ps?'#94c7ff':'#aee49f')+face(2,343,ps?125:108,ps?'#ffafd5':'#89c9ff')+'</svg>';
   const legend=document.createElement('div');
   legend.className='pad-legend';
-  const names={attack:'Attack',autoAttack:'Auto-attack',charge:'Charge',roll:'Dodge',gear:'Inventory',skill:'Class skill',ultimate:'Ultimate',map:'Map',menu:'Menu',flask:'Flask',interact:'Interact',salvageGround:'Salvage ground loot'};
-  for(const id of ['charge','attack','autoAttack','ultimate','skill','gear','flask','interact','salvageGround','roll','map','menu']){
+  const names={attack:'Attack',autoAttack:'Auto-attack',charge:'Charge',roll:'Dodge',gear:'Inventory',skill:'Class skill',ultimate:'Ultimate',map:'Map',zoomIn:'Camera zoom in',zoomOut:'Camera zoom out',menu:'Menu',flask:'Flask',interact:'Interact',salvageGround:'Salvage ground loot'};
+  for(const id of ['charge','attack','autoAttack','ultimate','skill','gear','flask','interact','salvageGround','roll','map','zoomOut','zoomIn','menu']){
     const token=bindings[id].find(Boolean);
     const line=document.createElement('div'),badge=document.createElement('b');
     line.dataset.code=token??'';

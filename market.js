@@ -1,7 +1,7 @@
-import { WEAPONS, LOOT_WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-ornate-129';
-import { ARMOR_SLOTS, matchingWeapon, setForItem, setStatus } from './armor-sets.js?build=portfolio-demo-ornate-129';
-import { GEAR_BASES, applyUniqueBonus } from './gear-bases.js?build=portfolio-demo-ornate-129';
-import {rollGearStats} from './gear-stats.js?build=portfolio-demo-ornate-129';
+import { WEAPONS, LOOT_WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-moonlit-133';
+import { ARMOR_SLOTS, matchingWeapon, setForItem, setStatus } from './armor-sets.js?build=portfolio-demo-moonlit-133';
+import { GEAR_BASES, applyUniqueBonus } from './gear-bases.js?build=portfolio-demo-moonlit-133';
+import {rollGearStats} from './gear-stats.js?build=portfolio-demo-moonlit-133';
 
 // Prices, attributes and the permitted stock are recomputed by the host.
 export const salvageValue=item=>[5,11,22,38,65][item.rarity===-1?0:item.rarity]??0;

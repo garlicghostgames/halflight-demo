@@ -1,9 +1,10 @@
-import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-ornate-129';
-import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-ornate-129';
-import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-ornate-129';
-import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-ornate-129';
-import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,cardMaxRank} from './upgrades.js?build=portfolio-demo-ornate-129';
-import {CLASSES} from './world.js?build=portfolio-demo-ornate-129';
+import {cardTypeLabels} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {compactCatalogTile} from './mobile-catalog.js?build=portfolio-demo-moonlit-133';
+import {abilityRankIncreaseText} from './ability-cards.js?build=portfolio-demo-moonlit-133';
+import {availableCard,abilityUnlockCost} from './card-unlocks.js?build=portfolio-demo-moonlit-133';
+import {ABILITY_ART} from './ability-card-art.js?build=portfolio-demo-moonlit-133';
+import {CARDS,cardText,cardStatLines,cardCategory,ownedCardsByCategory,CARD_CATEGORIES,MAX_CARD_TYPES_PER_CATEGORY,cardMaxRank} from './upgrades.js?build=portfolio-demo-moonlit-133';
+import {CLASSES} from './world.js?build=portfolio-demo-moonlit-133';
 // Drawn specifically for Halflight; vector rune engravings stay crisp at any scale.
 const art={
  sword:'<path d="M55 19l19-10-8 20-28 28-11-11z" fill="currentColor" fill-opacity=".22"/><path d="M65 20L30 55M25 39l16 16M20 52l12 13-6 7L13 59z"/><path d="M50 30l10-3-3 10M39 41l5-5M17 74l-5-5"/><path d="M15 18l5 10m-10-5l15 0M68 56l5 10m-10-5h15"/>',
@@ -30,7 +31,7 @@ const special={
  'thorn-quiver':'<path d="M12 77Q22 40 8 11m68 66Q66 40 80 11M11 33l8-5m50 0 8 5M14 49l8 4m44 0 8-4"/>',
  'phantom-echo':'<path d="M7 59Q3 12 36 8m45 51Q85 12 52 8" opacity=".6"/>'
 };
-import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-ornate-129';
+import {cardPicture,CARD_SCENES} from './card-icons.js?build=portfolio-demo-moonlit-133';
 function paintCard(node,card){
  node.style.setProperty('--card-color',card.color);
  node.dataset.cardId=card.id;
@@ -84,7 +85,7 @@ export function renderUpgradeCard(choice,choose){
  button.dataset.exclusive=String(!!c.classId);button.dataset.ability=String(!!c.ability);button.dataset.category=category;button.setAttribute('aria-label',c.name+', '+categoryLabel+', rank '+rank+' of '+rankMax+', '+cardText(c.id,rank)+'. '+c.description+' '+range.getAttribute('aria-label'));
  const type=el('span','upgrade-type',c.classId?categoryLabel+' · '+(CLASSES[c.classId]?.name??c.classId).toUpperCase():categoryLabel);
  const picture=el('span','upgrade-art');picture.innerHTML=icon(c);
- const title=el('strong','upgrade-title',c.name),desc=el('span','upgrade-description',c.description);
+ const title=el('strong','upgrade-title',c.name),desc=el('span','upgrade-description',[cardTypeLabels(c.id).join(' / '),c.description].filter(Boolean).join(' | '));
  const stat=el('span','upgrade-value');
  stat.append(range);
  const pips=el('span','upgrade-pips');pips.style.gridTemplateColumns='repeat('+rankMax+',minmax(0,1fr))';for(let i=1;i<=rankMax;i++){const pip=el('i');if(i<rank)pip.className='current';if(i===rank)pip.className='next';pips.append(pip)}
@@ -160,7 +161,7 @@ export function renderCardCatalog(container,profile,onBuy,busy=false){
      if(!unlocked){
        const lock=el('span','card-library-lock');lock.setAttribute('aria-label','Locked');lock.innerHTML='<svg viewBox="0 0 24 27" aria-hidden="true"><path d="M6 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="3" y="11" width="18" height="13" rx="2.5" fill="currentColor"/><path d="M12 15v5" stroke="#172021" stroke-width="2.5" stroke-linecap="round"/></svg>';picture.append(lock);
      }
-     const name=el('h4','card-library-name',card.name),description=el('p','card-library-desc',card.description),effect=el('div','card-library-effect');
+     const name=el('h4','card-library-name',card.name),description=el('p','card-library-desc',[cardTypeLabels(card.id).join(' / '),card.description].filter(Boolean).join(' | ')),effect=el('div','card-library-effect');
      effect.append(levelComparison(card.id));
      if(card.classId){const owner=el('span','card-library-class',(CLASSES[card.classId]?.name??card.classId));head.append(owner);}
      const attackTag=attackBadge(card.id);if(attackTag)description.prepend(attackTag);

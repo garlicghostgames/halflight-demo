@@ -1,18 +1,19 @@
-import {installInspection} from './inventory-inspect.js?build=portfolio-demo-ornate-129';
-import {ELEMENTS} from './afflictions.js?build=portfolio-demo-ornate-129';
-import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-ornate-129';
-import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-ornate-129';
-import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-ornate-129';
-import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-ornate-129';
-export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-ornate-129';
-import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-ornate-129';
-import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-ornate-129';
-import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-ornate-129';
-import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-ornate-129';
-import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-ornate-129';
-import { itemIcon } from './item-art.js?build=portfolio-demo-ornate-129';
-import {skillCardDetail} from './upgrades.js?build=portfolio-demo-ornate-129';
-import { weaponPerformance } from './character-stats.js?build=portfolio-demo-ornate-129';
+import {classTypeLabel} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {installInspection} from './inventory-inspect.js?build=portfolio-demo-moonlit-133';
+import {ELEMENTS} from './afflictions.js?build=portfolio-demo-moonlit-133';
+import {itemStatus,statusName,percentPoints,elementTitle,equippedProcs,statusComparisonRows,ELEMENT_GEAR_CAP} from './item-status.js?build=portfolio-demo-moonlit-133';
+import {armorPreview,armorPanel,setAttackRow,setSummary,setTone} from './armor-preview.js?build=portfolio-demo-moonlit-133';
+import {setForItem,setStatus} from './armor-sets.js?build=portfolio-demo-moonlit-133';
+import {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-moonlit-133';
+export {ringScore,quickSlot} from './gear-comparison.js?build=portfolio-demo-moonlit-133';
+import {GOLD_GIFTING_ENABLED} from './features.js?build=portfolio-demo-moonlit-133';
+import { unlockAt, passives, available, dodges, classPassives } from './progression.js?build=portfolio-demo-moonlit-133';
+import { stockFor, salvageValue, SIGIL_LIMIT, SIGILS, SIGIL_RARITIES, POTION_LIMIT, POTION_STACK_LIMIT, potionCount, stackedBag, bagSlotsUsed, sigilId, sigilStrength } from './market.js?build=portfolio-demo-moonlit-133';
+import { BAG_LIMIT,CLASSES,RARITIES } from './world.js?build=portfolio-demo-moonlit-133';
+import { WEAPONS,DEFAULT_WEAPONS,GEAR_SLOTS as slots } from './weapons.js?build=portfolio-demo-moonlit-133';
+import { itemIcon } from './item-art.js?build=portfolio-demo-moonlit-133';
+import {skillCardDetail} from './upgrades.js?build=portfolio-demo-moonlit-133';
+import { weaponPerformance } from './character-stats.js?build=portfolio-demo-moonlit-133';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,label)=>{
   const n=document.createElement(tag);if(cls)n.className=cls;
@@ -177,6 +178,15 @@ export function createInventory({command,drawHero}){
   confirmButtons.append(confirmNo,confirmYes);confirmBox.append(confirmTitle,confirmText,confirmButtons);confirmOverlay.append(confirmBox);root.after(confirmOverlay);
   new MutationObserver(()=>{if(root.hidden&&confirm){confirm=false;syncConfirm();}}).observe(root,{attributes:true,attributeFilter:['hidden']});
   let confirmKeys={scrap:'F',back:'Esc',primary:'E'},inlineConfirm=false;
+  function badge(button,key,label){
+    if(!button)return;
+    if(key)button.dataset.keyBadge=key;else delete button.dataset.keyBadge;
+    if(label!==undefined){
+      if(button.textContent!==label)button.textContent=label;
+      button.setAttribute('aria-label',key?key+': '+label:label);
+    }
+  }
+
   const mobileTouch=()=>document.documentElement.dataset.mobileNative==='true'&&document.documentElement.dataset.inputDevice!=='pad';
   function clearInline(){if(inlineConfirm){confirm=false;syncConfirm();}}
   // A different navigation or action cancels the pending touch confirmation;
@@ -202,7 +212,8 @@ export function createInventory({command,drawHero}){
    }
    if(open&&!inline){
     confirmText.textContent='Salvage '+current.name+' for '+salvageValue(current)+' gold?';
-    const touch=mobilePack()&&document.documentElement.dataset.inputDevice!=='pad'&&matchMedia('(pointer:coarse)').matches; confirmYes.textContent=(touch?'':confirmKeys.scrap+'  ')+'Confirm salvage';confirmNo.textContent=(touch?'':confirmKeys.back+'  ')+'Keep item';
+    const touch=mobilePack()&&document.documentElement.dataset.inputDevice!=='pad'&&matchMedia('(pointer:coarse)').matches;
+    badge(confirmYes,touch?'':confirmKeys.scrap,'Confirm salvage');badge(confirmNo,touch?'':confirmKeys.back,'Keep item');
     if(takeFocus)confirmNo.focus({preventScroll:true});
    }
   }
@@ -385,6 +396,8 @@ export function createInventory({command,drawHero}){
     if(affix)detail.append(el('p','weapon-read',affix));
     if(view)detail.append(armorPanel(view,pack.equipment,item));
     if(weapon){
+      const damageClass=classTypeLabel(weapon.classId??me.classId,"attack",weapon,!!me.beast&&!locked);
+      if(damageClass)detail.append(el("p","weapon-read",damageClass));
       const charge=me.beast&&!locked?'Claw Whirl':weapon.chargeName??'Rapid strikes';
       detail.append(el('p','weapon-read',charge+(weapon.chargeTime?' · '+fmt(weapon.chargeTime/(locked?1:pack.combatStats?.attackSpeed??1))+'s charge':'')));
       const technique=weapon.signature??weapon.relic;
@@ -416,7 +429,7 @@ export function createInventory({command,drawHero}){
     }
     if(!locked)detail.append(comparison);
     const salvageAction=action('Salvage • '+salvageValue(item)+' g',salvageFromButton,'discard');salvageAction.dataset.salvageLabel=salvageAction.textContent;footer.append(salvageAction);
-    detail.append(footer);
+    detail.append(footer);syncActionBadges();
   }
   const gift=$('gift'),amount=$('gift-amount'),give=$('give-gold'),layout=root.querySelector('.pack-layout');
   // Preserve the dormant gift form and its controls for an eventual re-enable.
@@ -462,7 +475,7 @@ export function createInventory({command,drawHero}){
       n.style.setProperty('--tint',key==='relic'||key==='setAttack'?'#ffc87e':role.color);
       n.tabIndex=0;n.dataset.inventoryRead='';n.dataset.abilityKey=key;n.setAttribute('aria-label',title+(locked?', locked until level '+unlockAt[key]:''));
       line.append(el('strong',null,title),el('kbd',null,locked?'Lv '+unlockAt[key]:labels[key]??'Auto'));
-      n.append(line,el('small',null,(locked?'Unlocks at level '+unlockAt[key]+' • ':'')+use),el('p',null,desc));
+      n.append(line,el('small',null,(locked?'Unlocks at level '+unlockAt[key]+' • ':'')+use),el('p',null,[classTypeLabel(me.classId,key==='setAttack'?'set':key,weapon,!!me.beast),desc].filter(Boolean).join(' | ')));
       return n;
     };
     const heading=el('h3','pack-label','Class abilities');

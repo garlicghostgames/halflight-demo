@@ -1,6 +1,6 @@
-import {WEAPONS,weaponFor,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-ornate-129';
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-ornate-129';
-import {setForItem,ARMOR_SETS} from './armor-sets.js?build=portfolio-demo-ornate-129';
+import {WEAPONS,weaponFor,GEAR_SLOTS} from './weapons.js?build=portfolio-demo-moonlit-133';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-moonlit-133';
+import {setForItem,ARMOR_SETS} from './armor-sets.js?build=portfolio-demo-moonlit-133';
 
 // Derive the same affix for old saves, shop stock, drops, and replicated items.
 // No additional random draws, saved fields or network traffic.

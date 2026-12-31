@@ -1,10 +1,10 @@
-import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-ornate-129';
-import {RARITIES,distance} from './world.js?build=portfolio-demo-ornate-129';
-import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-ornate-129';
-import {itemIcon} from './item-art.js?build=portfolio-demo-ornate-129';
-import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-ornate-129';
-import {groundGearAssessment,inSalvageRange,stepCloser,GROUND_GEAR_REACH} from './gear-comparison.js?build=portfolio-demo-ornate-129';
-import {salvageValue} from './market.js?build=portfolio-demo-ornate-129';
+import {armorPreview,trackedSlots,setTone,describeSetBonus,techniqueTitle,techniqueTrigger} from './armor-preview.js?build=portfolio-demo-moonlit-133';
+import {RARITIES,distance} from './world.js?build=portfolio-demo-moonlit-133';
+import {GEAR_SLOTS} from './weapons.js?build=portfolio-demo-moonlit-133';
+import {itemIcon} from './item-art.js?build=portfolio-demo-moonlit-133';
+import {gearComparisonRows,itemStatusLabel} from './inventory.js?build=portfolio-demo-moonlit-133';
+import {quickSalvageAssessment,inSalvageRange,stepCloser,GROUND_GEAR_REACH} from './gear-comparison.js?build=portfolio-demo-moonlit-133';
+import {salvageValue} from './market.js?build=portfolio-demo-moonlit-133';
 
 const PICKUP_REACH=GROUND_GEAR_REACH;
 const eligible=(d,hero)=>!!d?.item&&d.zone===hero.zone&&(!d.item.classId||d.item.classId===hero.classId)&&distance(hero,d)<PICKUP_REACH;
@@ -25,7 +25,7 @@ export function groundLootFocus(state,hero,project,mouse,controller=false){
 }
 export function groundLootComparison(state,hero,drop){
  const item=drop.item,stats=state.self?.stats??{},equip=state.self?.equipment??{};
- const assessment=groundGearAssessment(item,equip,hero.classId);
+ const assessment=quickSalvageAssessment(item,equip,{classId:hero.classId,targetId:drop.id});
  const previous=assessment.previous??null,slot=assessment.slot;
  const view=armorPreview(equip,hero.classId,item);
  const rows=gearComparisonRows(state.self??{},hero,item,previous,view);
@@ -59,7 +59,7 @@ export function createGroundLootTooltip(root){
    const worn=view?trackedSlots(view,state.self?.equipment??{}):null;
    const next=JSON.stringify([drop.id,item,slot,previous,rows,worn,view?.lost,allowed,reason,pickupKey,equipKey,salvageKey]);
    if(key!==next){
-    key=next;root.dataset.lootId=String(drop.id);root.dataset.protected='false';
+    key=next;root.dataset.lootId=String(drop.id);root.dataset.protected=String(reason==='Equipped gear');
     root.style.setProperty('--loot-color',RARITIES[item.rarity]?.color??'#e2c581');
     const icon=el('div','ground-loot-art');icon.append(itemIcon(item));
     const title=el('div','ground-loot-title'),tier=el('span','ground-loot-tier',(RARITIES[item.rarity]?.name??'Starting gear')+' · '+(GEAR_SLOTS[slot]??item.slot));

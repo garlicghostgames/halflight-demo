@@ -1,7 +1,9 @@
-import {groupTerrainSamples} from './mobile-performance.js?build=portfolio-demo-ornate-129';
-import {hash} from './terrain.js?build=portfolio-demo-ornate-129';
+import {groupTerrainSamples} from './mobile-performance.js?build=portfolio-demo-moonlit-133';
+import {hash} from './terrain.js?build=portfolio-demo-moonlit-133';
+import {COAST_MAPS} from './coast-world.js?build=portfolio-demo-moonlit-133';
+import {clearTempleScenery} from './temple-paths.js?build=portfolio-demo-moonlit-133';
 
-import {watch as lighthouseHD} from './ue-relic.js?build=portfolio-demo-ornate-129';
+import {watch as lighthouseHD} from './ue-relic.js?build=portfolio-demo-moonlit-133';
 export const coastColors={sand:'#927f73',shale:'#556577',boardwalk:'#b48762',saltstone:'#54768c',saltinlay:'#65a0ac',saltgate:'#edbc6c'};
 const tau=2*Math.PI,{sin,cos,round,floor,abs,min,max,sqrt}=Math;
 const clip=n=>max(0,min(1,n)),mod=(n,m)=>(n%m+m)%m;
@@ -26,6 +28,135 @@ function surface(w,h){
   const el=document.createElement('canvas');el.width=w;el.height=h;
   const ctx=el.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=false;return ctx;
 }
+// Illustrated coastal scenery uses the approved atlas and existing hand-painted
+// material sheet. Sample in world coordinates rather than repeating per tile.
+const coastSceneImage=typeof Image==='function'?new Image():null;
+const coastMaterialImage=typeof Image==='function'?new Image():null;
+const coastDetailImage=typeof Image==='function'?new Image():null;
+let coastSceneLoaded=false,coastDetailLoaded=false,coastMaterialPixels=null;
+const scenePromise=coastSceneImage?new Promise(done=>{
+  coastSceneImage.onload=()=>{coastSceneLoaded=coastSceneImage.naturalWidth===1774&&coastSceneImage.naturalHeight===887;done(coastSceneLoaded);};
+  coastSceneImage.onerror=()=>done(false);
+  coastSceneImage.src='./art/coast-moonlit-atlas.png?v=moonlit-1';
+}):Promise.resolve(false);
+const materialsPromise=coastMaterialImage?new Promise(done=>{
+  coastMaterialImage.onload=()=>{
+    const w=coastMaterialImage.naturalWidth,h=coastMaterialImage.naturalHeight;
+    if(w!==768||h!==512){done(false);return;}
+    const c=surface(384,256);
+    c.drawImage(coastMaterialImage,0,0,384,256);
+    coastMaterialPixels=c.getImageData(0,0,384,256).data;done(true);
+  };
+  coastMaterialImage.onerror=()=>done(false);
+  coastMaterialImage.src='./art/moonlit-materials.webp';
+}):Promise.resolve(false);
+const detailsPromise=coastDetailImage?new Promise(done=>{
+  coastDetailImage.onload=()=>{coastDetailLoaded=coastDetailImage.naturalWidth===1774&&coastDetailImage.naturalHeight===887;done(coastDetailLoaded);};
+  coastDetailImage.onerror=()=>done(false);
+  coastDetailImage.src='./art/coast-moonlit-details.png?v=moonlit-1';
+}):Promise.resolve(false);
+export const coastSceneArtReady=Promise.all([scenePromise,materialsPromise,detailsPromise]);
+const mirrorTexture=n=>{const i=mod(floor(n),256);return i<128?i:255-i;};
+function coastMaterialSample(x,y,type){
+  if(!coastMaterialPixels)return null;
+  const col=type==='sand'?1:0;
+  const i=mirrorTexture(x+col*19),j=mirrorTexture(y+col*37);
+  // Rounded slate-and-moss shale reads dry beside the original turquoise sea.
+  const q=(((type==='shale'?0:128)+j)*384+col*128+i)*4;
+  return q;
+}
+// Source rectangles are isolated, verified alpha bounds in the generated atlas.
+// Each is fit to the prior logical prop size with its original world footpoint.
+// Keep the more narrative-specific hulk, ghost wreck, and ruined lighthouse.
+const portraitCells=[
+  [21,61,416,376], [458,28,433,410], [952,0,313,452], [1323,43,449,390],
+  [18,475,411,398], [468,534,402,333], [910,458,394,417], [1335,459,439,417]
+];
+function coastArtwork(kind,s){
+  if(!coastSceneLoaded)return null;
+  switch(kind){
+    case 'fishHut':return [s%2,125,129,12,0];
+    case 'tideMill':return [s%2,129,129,10,-18];
+    case 'lighthouse':return [2,93,140,8,0];
+    case 'saltArch':return [3,149,140,5,0];
+    case 'wreck':return s===0?[4,149,119,8,0]:null;
+    case 'netRack':return [5,83,76,8,0];
+    case 'bell':return [6,64,83,6,0];
+    case 'saltSpire':return [7,69,100,5,0];
+    default:return null;
+  }
+}
+function engravedBellCount(c,name,y){
+  const count=name==='Low'?1:name==='Deep'?2:3;
+  for(let i=0;i<count;i++){
+    const x=(i-(count-1)/2)*5;
+    rect(c,'#132533',x-2,y-1,5,5);rect(c,'#7ee8d8',x-1,y,3,3);rect(c,'#ddffef',x,y,1,1);
+  }
+}
+
+// Detail atlas cells remain visual decorations attached to existing props;
+// the barrel cell is intentionally NOT used to avoid implying fake loot.
+const detailCells=[
+  [20,114,393,312],[458,48,412,391],[884,142,438,282],[1354,165,412,257],
+  [8,545,430,292],[448,508,430,323],[912,544,389,278],[1325,537,442,312]
+];
+function drawCoastDetail(c,index,x,y,maxW,maxH,flip=false){
+  if(!coastDetailLoaded)return false;
+  const [sx,sy,sw,sh]=detailCells[index],fit=Math.min(maxW/sw,maxH/sh),w=round(sw*fit),h=round(sh*fit);
+  c.save();c.translate(round(x),round(y));if(flip)c.scale(-1,1);
+  c.imageSmoothingEnabled=false;
+  c.drawImage(coastDetailImage,sx,sy,sw,sh,-floor(w/2),-h,w,h);
+  c.restore();return true;
+}
+function smallCoastArtwork(c,kind,s){
+  if(kind==='piling')return drawCoastDetail(c,1,0,7,36,32);
+  if(kind==='driftwood')return drawCoastDetail(c,5,0,7,47,31);
+  if(kind==='kelp')return drawCoastDetail(c,6,0,5,39,34);
+  return false;
+}
+function attachCoastDetails(c,kind,s){
+  if(!coastDetailLoaded)return;
+  // Never add a new entity, fake container, or block. Only enrich the
+  // weathered feet of the actual ruin or worksite within its old canvas.
+  switch(kind){
+    case 'hoist':
+      drawCoastDetail(c,7,-25,8,34,29,s%2===1);
+      drawCoastDetail(c,6,27,10,22,13);break;
+    case 'smoker':
+      drawCoastDetail(c,2,-27,8,32,15,s%2===1);
+      drawCoastDetail(c,6,26,10,23,16);break;
+    case 'shrine':case 'seaGraves':case 'organ':
+      drawCoastDetail(c,2,-25,8,34,19,s%2===1);
+      drawCoastDetail(c,3,24,10,29,17,s%2===0);break;
+    case 'leviathanBones':
+      drawCoastDetail(c,4,-37,9,24,15);
+      drawCoastDetail(c,6,36,9,24,16,s%2===1);break;
+    case 'waypost':
+      drawCoastDetail(c,6,-9,9,21,15,s%2===1);break;
+    case 'coral':
+      drawCoastDetail(c,4,-6,7,24,12,s%2===1);
+      drawCoastDetail(c,6,9,9,14,11);break;
+    default:break;
+  }
+}
+function drawCoastArtwork(c,kind,s,name){
+  if(smallCoastArtwork(c,kind,s))return true;
+  const setup=coastArtwork(kind,s);if(!setup)return false;
+  const [i,maxW,maxH,baseY,dx]=setup,[sx,sy,sw,sh]=portraitCells[i];
+  const fit=Math.min(maxW/sw,maxH/sh),dw=round(sw*fit),dh=round(sh*fit);
+  c.imageSmoothingEnabled=false;
+  c.drawImage(coastSceneImage,sx,sy,sw,sh,round(dx-dw/2),baseY-dh,dw,dh);
+  if(kind==='bell')engravedBellCount(c,name,baseY-dh+23);
+  if(kind==='tideMill'){
+    // Wheel, beam, smoke and original deck stay dynamic and in the same place.
+    post(c,14,6,45,10);post(c,54,-7,47,9);
+    path(c,ink,[11,-25,56,-45],10);path(c,timber[2],[11,-25,56,-45],7);
+    path(c,timber[4],[11,-29,56,-49],1);
+    strand(c,-6,-78,53,-59,16);lantern(c,48,-54);
+  }
+  return true;
+}
+
 // World-space texture samples cover exactly the compound diamonds used by the
 // chunk compositor. Terrain is baked once. Only the foam and glints animate.
 const samples=[],moonY=new Float64Array(19),ripples=new Float64Array(36);
@@ -70,6 +201,7 @@ export function coastTile(m,c,r,type,compact=false){
   const neighbors=[tileAt(m,c-1,r),tileAt(m,c+1,r),tileAt(m,c,r-1),tileAt(m,c,r+1)];
   const sea=type==='water',sand=type==='sand',wood=type==='boardwalk',rock=type==='shale';
   const bank=neighbors.map(t=>sea?(t==='sand'||t==='shale'||t==='saltstone'):t==='water');
+  const waterBank=!sea&&neighbors.includes('water');
   const beach=neighbors.map(t=>(sand&&t==='shale')||(rock&&t==='sand'));
   const site=!sand&&!rock&&!wood&&!sea&&choir.find(([x,y,d])=>abs(x-c)<=d+2&&abs(y-r)<=d+2);
   if(sea){
@@ -131,7 +263,21 @@ export function coastTile(m,c,r,type,compact=false){
       if(rock&&ripple>.75&&block>.62){R+=5;G+=17;B+=9}
       if(type==='saltinlay'){
         R-=14;G+=7;B+=7;
-        if(abs(u-v)<.045||abs(u+v-1)<.045){R+=26;G+=42;B+=36}
+        if(m.zone!=='salt'){
+          if(abs(u-v)<.045||abs(u+v-1)<.045){R+=26;G+=42;B+=36}
+        }else{
+          // Ancient teal marble aisle. Quiet brass edging follows the real
+          // saltinlay terrain; spaced shell medallions replace the tile X grid.
+          const rim=min(neighbors[0]!=='saltinlay'?u:2,neighbors[1]!=='saltinlay'?1-u:2,
+            neighbors[2]!=='saltinlay'?v:2,neighbors[3]!=='saltinlay'?1-v:2);
+          if(rim<.055){R=102+d;G=88+d;B=65+d}
+          else if(rim<.12){R-=13;G-=12;B-=12}
+          const mx=mod(X,4)-2,my=mod(Y,4)-2,ax=abs(mx),ay=abs(my),d1=ax+ay;
+          const shell=abs(d1-1.07)<.048||abs(d1-1.22)<.04;
+          const rib=ay<.56&&abs(ax-.55*ay)<.046||ax<.045&&ay<.69;
+          if(rim>.23&&shell){R=104+d*.55;G=104+d*.55;B=80+d*.55}
+          else if(rim>.23&&rib){R+=18;G+=26;B+=24}
+        }
       }
       if(site){
         const [sx,sy,radius]=site,dx=X-sx,dy=Y-sy;
@@ -168,6 +314,17 @@ export function coastTile(m,c,r,type,compact=false){
         const sheen=sin(y*2+x*.11+ripple*2)>.78?23:0;
         R+=(26+sheen-R)*weight;G+=(62+sheen-G)*weight;B+=(86+sheen*1.4-B)*weight;
       }
+    }
+    // Retain the sea, every narrow foam/wet boundary, and tactile puzzle
+    // inlays exactly. The approved atlas only supplies the dry walking surface.
+    if(!sea&&!wood&&!site&&(sand||rock||type==='saltstone')&&coastMaterialPixels){
+      const q0=coastMaterialSample(x,y,type);
+      const dry=waterBank?clip((line-.33)*2.25):1;
+      const stillWater=(rock||type==='saltstone')&&sin(x*.086+y*.043)+sin(y*.17+sin(x*.06))+.55*ripple>1.68;
+      const weight=dry*(stillWater?0:sand?.62:.86);
+      R+=(coastMaterialPixels[q0]-R)*weight;
+      G+=(coastMaterialPixels[q0+1]-G)*weight;
+      B+=(coastMaterialPixels[q0+2]-B)*weight;
     }
     if(texels){for(const at of texels){buf[at]=R;buf[at+1]=G;buf[at+2]=B;buf[at+3]=255;}}else{buf[q]=R;buf[q+1]=G;buf[q+2]=B;buf[q+3]=255;}
   }
@@ -841,6 +998,9 @@ function propSprite(kind,s,name){
   const [w,h]=sizes[kind],c=surface(w,h);
   const lift=h>90?30:12;
   c.translate(floor(w/2),h-lift);
+  if(drawCoastArtwork(c,kind,s,name)){
+    atlas.set(key,c.canvas);return c.canvas;
+  }
   const footing={lighthouse:43,bell:32,shrine:41,organ:50,smoker:36,seaGraves:34}[kind];
   if(footing)plinth(c,footing,s);
   if(kind==='saltArch')for(const side of [-1,1]){
@@ -902,6 +1062,7 @@ function propSprite(kind,s,name){
     for(let i=0;i<3;i++)creeper(c,-40+i*3,-58,8+i*3,i+s);
   }
   if(w>80)erode(c,w,h,s,kind);
+  attachCoastDetails(c,kind,s);
   atlas.set(key,c.canvas);return c.canvas;
 }
 const variant=p=>p.kind==='wreck'?p.hull:p.kind==='leviathanBones'&&p.x<55&&p.y>182?3:floor(hash(floor(p.x*10),floor(p.y*10))*4)%4;
@@ -943,7 +1104,7 @@ export function coastGround(c,p,x,y,t){
     c.save();c.globalCompositeOperation='multiply';c.globalAlpha=.45;
     c.transform(1,0,-.52,-.28,2,3);
     if(p.kind==='fishHut'&&s>1)c.scale(-1,1);
-    if(p.kind!=='lighthouse'||!lighthouseHD(c,s))c.drawImage(img,-floor(img.width/2),(img.height>90?30:12)-img.height);
+    if(p.kind!=='lighthouse'||coastArtwork('lighthouse',s)||!lighthouseHD(c,s))c.drawImage(img,-floor(img.width/2),(img.height>90?30:12)-img.height);
     c.restore();
   }
   // Cache shadow pools and scattered fragments by footprint and variation.
@@ -978,6 +1139,40 @@ export function coastGround(c,p,x,y,t){
   }
   c.restore();
 }
+// Reuse authored non-blocking plant anchors, rather than stamping every
+// beach tile. Kelp/coral in the sea stay on their original render path.
+const vergePlants=new WeakMap();
+const vergeDry=new Set(['sand','shale']);
+const nearPoint=(a,b,r)=>Number.isFinite(b?.x)&&Number.isFinite(b?.y)&&(a.x-b.x)**2+(a.y-b.y)**2<r*r;
+function dryVergeAnchor(p){
+  if(vergePlants.has(p))return vergePlants.get(p);
+  const map=COAST_MAPS.coast;
+  let safe=!p.id&&['kelp','coral'].includes(p.kind)&&Number.isFinite(p.x)&&Number.isFinite(p.y)&&!clearTempleScenery('coast',p.x,p.y);
+  if(safe)for(const [dx,dy] of [[0,0],[-.70,-.70],[-.70,.70],[.70,-.70],[.70,.70]]){
+    if(!vergeDry.has(tileAt(map,floor(p.x+dx),floor(p.y+dy)))){safe=false;break;}
+  }
+  // Sand can be a road, so use the actual authored route geometry, not only
+  // terrain type. Leave broad clear travel lanes and temple approaches.
+  if(safe)for(const line of map.paths){
+    for(let i=1;i<line.length;i++){
+      const [ax,ay]=line[i-1],[bx,by]=line[i],dx=bx-ax,dy=by-ay,d2=dx*dx+dy*dy;
+      if(!d2)continue;
+      const t=clip(((p.x-ax)*dx+(p.y-ay)*dy)/d2);
+      if((p.x-ax-t*dx)**2+(p.y-ay-t*dy)**2<3.5**2){safe=false;break;}
+    }
+    if(!safe)break;
+  }
+  if(safe&&map.props.some(q=>q.id&&nearPoint(p,q,3)))safe=false;
+  vergePlants.set(p,safe);return safe;
+}
+export function coastVergePlant(p,state){
+  if(state.zone!=='coast'||!dryVergeAnchor(p))return false;
+  // Preserve some muted coastal coral among the natural green reeds.
+  if(p.kind==='coral'&&hash(floor(p.x*8),floor(p.y*8),117)<.28)return false;
+  const progress=state.progress??{};
+  const protectedSites=[...(progress.shrines??[]),...(progress.sealSites??[]),...(progress.shopSites??[]),...(progress.campfireSites??[]),...(state.containers??[]),...(state.loot??[]),...(state.bossChest?[state.bossChest]:[])];
+  return !protectedSites.some(q=>(!q.zone||q.zone==='coast')&&nearPoint(p,q,2.65));
+}
 export function coastProp(c,p,x,y,state,t){
   if(globalThis.hfNativeWorld&&coastMeshes.has(p.kind)){
     const key=p.kind;
@@ -1005,6 +1200,13 @@ export function coastProp(c,p,x,y,state,t){
     return true;
   }
   if(!Object.hasOwn(sizes,p.kind))return false;
+  if(coastVergePlant(p,state)){
+    const h=hash(floor(p.x*8),floor(p.y*8),149);
+    // Same authored anchor, but a naturally smaller cluster of salt-tolerant
+    // leaves and periwinkles from the real detail atlas. No new collision or
+    // wet-bank pixel is drawn.
+    if(drawCoastDetail(c,6,x,y,25+floor(h*8),20+floor(h*4),h>.5))return true;
+  }
   const s=variant(p);
   const img=propSprite(p.kind,s,p.name);
   const flicker=.5+.5*sin(t*2.2+p.x);
@@ -1035,7 +1237,7 @@ export function coastProp(c,p,x,y,state,t){
     }
     c.restore();c.translate(0,round(sin(t*1.34+s)*1.4));
   }
-  if(p.kind!=='lighthouse'||!lighthouseHD(c,s))c.drawImage(img,-floor(img.width/2),(img.height>90?30:12)-img.height);
+  if(p.kind!=='lighthouse'||coastArtwork('lighthouse',s)||!lighthouseHD(c,s))c.drawImage(img,-floor(img.width/2),(img.height>90?30:12)-img.height);
   if(p.kind==='tideMill')wheel(c,t);
   if(p.kind==='smoker'){
     for(let i=0;i<11;i++){

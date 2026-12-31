@@ -1,6 +1,6 @@
 export const titleArt=["./ue-emblem-chapter-1.webp","./ue-emblem-chapter-2.webp","./ue-emblem-sol.png","./ue-emblem-type.svg"];
 export const replacedTitles=["drowned-coast-preview.png","hollowwood-preview.png","sword-eclipse.png","halflight-logo.svg"];
-import { SCORE } from './score.js?build=portfolio-demo-ornate-129';
+import { SCORE } from './score.js?build=portfolio-demo-moonlit-133';
 
 export const illustrations=[
  "menu-ring.png",
@@ -18,6 +18,8 @@ export const illustrations=[
  
  "cards-wood.webp",
  "coast-strikes.png",
+ "coast-moonlit-atlas.png",
+ "coast-moonlit-details.png",
  
  
  "deck-sea.webp",
@@ -46,6 +48,7 @@ export const illustrations=[
  "hero-full-warden-0.png",
  "heroes.png",
  "hollowwood-banner.webp",
+ "hollowwood-moonlit-atlas.png",
  "hollowwood-preview.png",
  "hollowwood.png",
  "lightshard.svg",

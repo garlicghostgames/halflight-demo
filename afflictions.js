@@ -1,7 +1,8 @@
-import {permanentValue} from './meta-ranks.js?build=portfolio-demo-ornate-129';
+import {isMelee,isRanged} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {permanentValue} from './meta-ranks.js?build=portfolio-demo-moonlit-133';
 // Authoritative combat effects use simulation time. Clients receive absolute expiry
 // times only. No visual actor or particle advances the combat simulation.
-import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-ornate-129';
+import {equippedProcs,weaponElement} from './item-status.js?build=portfolio-demo-moonlit-133';
 
 export const DURATION=Object.freeze({
   bleeding:4,fractured:4,staggered:.45,burning:3,chilled:3,frozen:1,
@@ -99,12 +100,12 @@ export function incoming(e,type,t){
   if(type!=='physical'&&active(e,'unstable',t))x*=1.25;
   return x;
 }
-export function strike(p,e,type,t,crit){
+export function strike(p,e,type,t,crit,damageType=null){
   const distance=(p.x-e.x)**2+(p.y-e.y)**2;
   let bonus=e.hp<e.maxHp*.3?rank(p,'executioner'):0;
   if(e.elite||e.guardian||e.kind==='boss')bonus+=rank(p,'colossus');
-  if(distance<=9)bonus+=rank(p,'vanguard');
-  else if(distance>=49)bonus+=rank(p,'deadeye');
+  if(distance<=9&&(!damageType||isMelee(damageType)))bonus+=rank(p,'vanguard');
+  else if(distance>=49&&(!damageType||isRanged(damageType)))bonus+=rank(p,'deadeye');
   if(!p.dash&&!p.traverse&&!(p.lastCombatMove>t-.20))bonus+=rank(p,'concentration');
   const resistance=Math.max(0,armor(e,t)-rank(p,'rend')*.03);
   return (1-resistance)*(1+.04*bonus)*(crit?2+.05*rank(p,'ferocity')+permanentValue(p.metaRanks,'critDamage')/100:1)*outgoing(p,t)*incoming(e,type,t);
@@ -230,8 +231,8 @@ function update(run,e,enemyDamage,playerDamage){
       // mitigation and difficulty. A tick cannot trigger more status rolls.
       if(e.kind){
         const owner=run.players.get(d.source);
-        if(owner&&n>0)enemyDamage(run,e,n,owner,0,null,{dot:true,noCrit:true,noHitProc:true,transferred:true,hitSource:'status:'+id});
-      }else if(n>0)playerDamage(run,e,n,null,{dot:true});
+        if(owner&&n>0)enemyDamage(run,e,n,owner,0,null,{dot:true,noCrit:true,noHitProc:true,transferred:true,hitSource:'status:'+id,element:id==='bleeding'?'blood':id==='burning'?'fire':'poison'});
+      }else if(n>0)playerDamage(run,e,n,null,{dot:true,element:id==='bleeding'?'blood':id==='burning'?'fire':'poison'});
       if(e.hp<=0||!e.afflictions)return;
     }
     if(e.afflictions[id]<=t)remove(e,id);

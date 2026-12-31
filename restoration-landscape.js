@@ -1,10 +1,10 @@
 // A low-resolution, perspective painting of the actual overworld. The two
 // exposures are prepared once. Only the light front and actors animate.
-import {diorama} from './ue-diorama.js?build=portfolio-demo-ornate-129';
-import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-ornate-129';
-import {restorationGate} from './temple-gates.js?build=portfolio-demo-ornate-129';
-import {enemySprite} from './art.js?build=portfolio-demo-ornate-129';
-import {hash} from './terrain.js?build=portfolio-demo-ornate-129';
+import {diorama} from './ue-diorama.js?build=portfolio-demo-moonlit-133';
+import {MAPS,ENEMIES} from './world.js?build=portfolio-demo-moonlit-133';
+import {restorationGate,restorationPortalAnchor} from './temple-gates.js?build=portfolio-demo-moonlit-133';
+import {enemySprite} from './art.js?build=portfolio-demo-moonlit-133';
+import {hash} from './terrain.js?build=portfolio-demo-moonlit-133';
 
 const {sin,cos,floor,round,min,max,abs,sqrt,PI,hypot}=Math,TAU=PI*2;
 const clamp=x=>min(1,max(0,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -176,8 +176,9 @@ function spire(g,x,y,w,h,p,roof=true){
   box(g,'#ffcf79',x,z-top-7,1,5);box(g,'#fffbd1',x-1,z-top-7,3);
 }
 function cathedral(g,p,ch){
+  if(restorationGate(g,ch,MAPS[['','forest','coast','cinder'][ch]]))return;
   // Support the whole arcade over the summit, including the two outer
-  // towers. Taper both sides into the visible rock below the causeway.
+  // towers. Taper both sides into the visible rock.
   if(ch===3)for(let x=-120;x<=120;x++){
     const k=abs(x)/120,a=hash(x>>3,17),b=hash(x>>1,19);
     const depth=round((1-k)*48+6*a+4*b);
@@ -195,12 +196,8 @@ function cathedral(g,p,ch){
     box(g,ch===2?'#24536e':'#4a3647',i,top,1,fall-top);
     box(g,q>.55?'#96796e':'#6f5c63',i,top,1,fall-top-3);
     box(g,ch===1?'#82b05c':ch===2?'#ffe4b5':'#dd8751',i,top,1,3);
-    if(abs(i)<11)box(g,'#c7986d',i,0,1,11);
   }
-  for(let i=0;i<5;i++){
-    box(g,'#3d3144',-47+i*3,-i*3,94-i*6,3);box(g,'#ecc191',-47+i*3,-i*3,94-i*6,1);
-  }
-  if(restorationGate(g,ch))return;
+  box(g,'#4a3647',-44,-11,88,6);
   for(const s of [-1,1]){
     spire(g,s*27,-12,6,ch===2?38:27,p);
     spire(g,s*42,-5,5,ch===3?24:18,p,false);
@@ -357,7 +354,17 @@ function setup(ch,packet,w,h){
   const proj=ch===3?mountainProjection(m,w,h):projectWorld(m,w,h),point=proj.point,o=point(temple.x,temple.y);
   const p=palettes[ch],day=surface(w,h,true);
   sky(day,w,h,o,p,ch);
-  if(ch===3)volcano(day,m,w,h,o,proj);else paintFloor(day,m,ch,w,h,o,proj);
+  // Remove the local entrance tiles from the fallback paint pass only.
+  // Keep the live map, projected entities and distant roads untouched.
+  const tiles=m.tiles.slice(),cx=Math.floor(temple.x),cy=Math.floor(temple.y);
+  for(let y=cy-1;y<[0,50,58,58][ch];y++)for(let x=cx-6;x<=cx+(ch===2?45:6);x++){
+    const i=y*m.width+x,k=tiles[i],near=abs(x-cx)<=5;
+    if(ch===1&&near&&(k==='slate'||k==='road'))tiles[i]='moss';
+    if(ch===2&&((near&&k==='saltstone')||(x>=cx&&y<=46&&k==='boardwalk')))tiles[i]='water';
+    if(ch===3&&near&&(k==='drystone'||k==='ashbridge'))tiles[i]='lava';
+  }
+  const terrain={...m,tiles};
+  if(ch===3)volcano(day,terrain,w,h,o,proj);else paintFloor(day,terrain,ch,w,h,o,proj);
   drawWorld(day,m,ch,w,h,p,point,o,proj);
   const innerLight=day.createLinearGradient(0,proj.top,0,h*.45);
   innerLight.addColorStop(0,p.haze+'00');innerLight.addColorStop(.23,p.haze+'47');innerLight.addColorStop(1,p.haze+'00');
@@ -367,7 +374,7 @@ function setup(ch,packet,w,h){
   // to regain colour, ahead of the wave travelling through the valley.
   const lamp=dusk.getContext('2d'),unit=min(w/776,h/464);
   lamp.save();lamp.translate(round(o.x),round(o.y));lamp.scale(unit,unit);
-  lamp.globalAlpha=.88;restorationGate(lamp,ch);lamp.restore();
+  lamp.globalAlpha=1;restorationGate(lamp,ch,m);lamp.restore();
   const stretch=min(1.35,max(.65,w/h*.86));
   const distance=(x,y)=>hypot(x-o.x,(y-o.y)*stretch);
   const far=max(distance(0,h),distance(w,h))+12;
@@ -587,17 +594,8 @@ function volcano(g,m,w,h,o,proj){
     const n=ceilRouteSteps(x0,y0,x1,y1);
     for(let a=0;a<=n;a++){
       const u=x0+(x1-x0)*a/n,v=y0+(y1-y0)*a/n,q=proj.point(u,v);
-      if(v>=27&&v<58){
-        const w0=3+round((v-27)*.17);
-        box(g,'#271b36',q.x-w0-1,q.y,w0*2+3);
-        box(g,'#bb8056',q.x-w0,q.y,w0*2+1);
-        box(g,'#805756',q.x-w0+1,q.y,w0*2-1);
-        if(a%5===0)box(g,'#483041',q.x-w0+1,q.y,w0*2-1);
-        if(a%9===0)for(const side of [-1,1]){
-          box(g,'#402d40',q.x+w0*side-1,q.y-4,3,5);
-          box(g,'#ffe27f',q.x+w0*side-1,q.y-4,3);
-        }
-      }else box(g,'#ffce849a',q.x-1,q.y,2,1);
+      // Omit the old summit approach in the low-resolution fallback.
+      if(v>=58)box(g,'#ffce849a',q.x-1,q.y,2,1);
     }
   }
 }
@@ -625,7 +623,7 @@ function render(s,ch,t){
   const progress=clamp((t-.6)/3.7);
   const flash=Math.exp(-((t-.61)**2)*83);
   const beat=clamp(t*2.3);
-  const y=o.y-min(w/776,h/464)*21;
+  const a=restorationPortalAnchor(ch),y=o.y+min(w/776,h/464)*(a?a.y-a.h*.42:-21);
   g.save();g.globalCompositeOperation='screen';
   if(t>.57){
     const shine=clamp((t-.57)*2);
@@ -698,14 +696,15 @@ export function createRestorationLandscape(chapter,packet={}){
       const sx=z*w/W,sy=z*h/H,alpha=1-ease((t-.62)/.7);
       ctx.save();ctx.translate((round(scene.o.x)-x)*sx,(round(scene.o.y)-y)*sy);
       ctx.scale(size*sx,size*sy);ctx.globalAlpha=alpha;
-      restorationGate(ctx,ch);
+      restorationGate(ctx,ch,MAPS[['','forest','coast','cinder'][ch]],t);
       const flash=Math.exp(-((t-.61)**2)*83),power=clamp(t*2.3);
       ctx.globalAlpha=alpha*power;ctx.globalCompositeOperation='screen';
-      glow(ctx,scene.p.accent,0,-21,24+flash*62,.5+.4*flash);
+      const aperture=restorationPortalAnchor(ch),beam=aperture?aperture.y-aperture.h*.42:-21;
+      glow(ctx,scene.p.accent,0,beam,24+flash*62,.5+.4*flash);
       const radius=1.35+8*flash;
-      ctx.fillStyle='#fff6bc';ctx.fillRect(-radius,-190,2*radius,169);
-      ctx.fillStyle='#fffef8';ctx.fillRect(-.56,-190,1.12,169);
-      ctx.fillRect(-12-flash*23,-21.45,24+46*flash,1.1);
+      ctx.fillStyle='#fff6bc';ctx.fillRect(-radius,-190,2*radius,190+beam);
+      ctx.fillStyle='#fffef8';ctx.fillRect(-.56,-190,1.12,190+beam);
+      ctx.fillRect(-12-flash*23,beam-.45,24+46*flash,1.1);
       ctx.restore();
     }
     ctx.restore();

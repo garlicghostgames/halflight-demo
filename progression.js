@@ -1,5 +1,5 @@
 import {NEW_CLASSES} from './demo-absent.js';
-import { CLASSES } from './world.js?build=portfolio-demo-ornate-129';
+import { CLASSES } from './world.js?build=portfolio-demo-moonlit-133';
 
 export const LEVEL_CAP=Infinity;
 export const unlockAt=Object.freeze({skill:4,aftershock:6,dodgeAbility:7,ultimate:10,classPassive:12});

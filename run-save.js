@@ -1,5 +1,5 @@
-import {seeded,CLASSES} from './world.js?build=portfolio-demo-ornate-129';
-import {migrateProjectileCaps} from './simulation.js?build=portfolio-demo-ornate-129';
+import {seeded,CLASSES} from './world.js?build=portfolio-demo-moonlit-133';
+import {migrateProjectileCaps} from './simulation.js?build=portfolio-demo-moonlit-133';
 const VERSION=1,RULESET='halflight-demo-run-121',MAX=8*1024*1024;
 const fail=message=>{throw new Error(message)};
 const assert=(condition,message='Invalid expedition save.')=>{if(!condition)fail(message)};
@@ -62,8 +62,19 @@ function validate(run,ownerId){
  const p=run.players.get(ownerId);assert(p.id===ownerId&&Object.hasOwn(CLASSES,p.classId)&&Number.isSafeInteger(p.level)&&p.level>=1&&Number.isFinite(p.xp)&&p.xp>=0&&Number.isFinite(p.hp)&&Number.isFinite(p.maxHp)&&p.hp>=0&&p.hp<=p.maxHp&&p.equipment&&Array.isArray(p.bag)&&p.upgradeRanks);
  return run;
 }
+
+// A chapter boss owns the arena from its entrance until the entire encounter
+// (including summons and phases) is cleared. The chapter timer's bossReachedAt
+// is intentionally NOT a lock: it remains set after defeat and retry.
+export function bossSaveLocked(run){
+ if(!run)return false;
+ if(run.progress?.arena||run.progress?.morcantArenaLocked)return true;
+ if(['sanctum','widow','saint'].some(id=>run.encounters?.[id]?.active&&!run.encounters[id].done))return true;
+ return Array.isArray(run.enemies)&&run.enemies.some(e=>e.kind==='boss'&&e.hp>0);
+}
+export const BOSS_SAVE_MESSAGE='Cannot save an expedition while fighting a boss. Leave the expedition to quit.';
 export function encodeRunSave(run,{ownerId,kind='demo',metadata={}}={}){
- assert(kinds.has(kind));validate(run,ownerId);
+ assert(kinds.has(kind));validate(run,ownerId);assert(!bossSaveLocked(run),BOSS_SAVE_MESSAGE);
  const payload=JSON.stringify({ownerId,metadata,graph:pack(run)});
  const result=JSON.stringify({version:VERSION,ruleset:RULESET,kind,checksum:hash(payload),payload});
  assert(result.length<=MAX,'Expedition save is too large.');return result;
@@ -81,5 +92,5 @@ export function decodeRunSave(serialized,{kind='demo'}={}){
 }
 const slotKey=kind=>'halflight-demo-expedition-slot-v1:'+kind;
 export async function readRunSlot(kind){assert(kinds.has(kind));return localStorage.getItem(slotKey(kind));}
-export async function writeRunSlot(kind,serialized){decodeRunSave(serialized,{kind});if(localStorage.getItem(slotKey(kind))!==null)fail('A saved expedition already exists.');localStorage.setItem(slotKey(kind),serialized);assert(localStorage.getItem(slotKey(kind))===serialized,'Could not save expedition.');}
+export async function writeRunSlot(kind,serialized){const {run}=decodeRunSave(serialized,{kind});assert(!bossSaveLocked(run),BOSS_SAVE_MESSAGE);if(localStorage.getItem(slotKey(kind))!==null)fail('A saved expedition already exists.');localStorage.setItem(slotKey(kind),serialized);assert(localStorage.getItem(slotKey(kind))===serialized,'Could not save expedition.');}
 export async function consumeRunSlot(kind,serialized){assert(kinds.has(kind));if(localStorage.getItem(slotKey(kind))!==serialized)fail('The expedition slot changed.');localStorage.removeItem(slotKey(kind));assert(localStorage.getItem(slotKey(kind))===null,'Could not remove expedition save.');}

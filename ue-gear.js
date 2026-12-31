@@ -1,8 +1,8 @@
 // The first 20 rows match the campaign's class order. Columns follow
 // the armour families, including the matching weapon for each full set.
-import {matchingWeapon} from './armor-sets.js?build=portfolio-demo-ornate-129';
-import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-ornate-129';
-import {DEFAULT_WEAPONS} from './weapons.js?build=portfolio-demo-ornate-129';
+import {matchingWeapon} from './armor-sets.js?build=portfolio-demo-moonlit-133';
+import {GEAR_BASES} from './gear-bases.js?build=portfolio-demo-moonlit-133';
+import {DEFAULT_WEAPONS} from './weapons.js?build=portfolio-demo-moonlit-133';
 export const classes=Object.keys(DEFAULT_WEAPONS);
 export const bottles=['flask','iron','ember','haste','stoneblood','focus','fortune','elixir'];
 export const stones=['split','echo','blood','sunward','keen'];

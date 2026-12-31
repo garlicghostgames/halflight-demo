@@ -18,24 +18,26 @@ export const CONTROL_GROUPS=[
   { name:'Combat and interaction', actions:[
     ['attack','Attack',['mouse:0'],[button(7)]],
     ['autoAttack','Toggle hold-to-repeat attack',[key('KeyV')],[]],
-    ['charge','Charge attack (hold / release)',['mouse:2',key('KeyC')],[button(6)]],
+    ['charge','Charge attack (hold / release)',['mouse:2'],[button(6)]],
     ['skill','Class skill',[key('KeyQ')],[button(5)]],
     ['ultimate','Ultimate',[key('KeyR')],[button(4)]],
     ['roll','Dodge roll',[key('Space')],[button(1)]],
     ['interact','Interact, loot or revive',[key('KeyE')],[button(0)]],
-    ['equipGround','Equip highlighted ground gear',[key('KeyX')],[button(2)]],
-    ['salvageGround','Salvage highlighted ground gear',[key('KeyZ'),'mouse:1'],[button(3)]],
-    ['flask','Healing flask',[key('KeyF')],[button(12)]],
+    ['equipGround','Equip highlighted ground gear',[key('KeyF')],[button(2)]],
+    ['salvageGround','Quick salvage ground gear',[key('KeyX'),'mouse:1'],[button(3)]],
+    ['flask','Healing flask',[key('KeyT')],[button(12)]],
   ] },
   { name:'Inventory', actions:[
-    ['equipItem','Equip / use / buy',[key('KeyE'),'mouse:2'],[button(2)]],
-    ['salvageItem','Salvage gear',[key('KeyF')],[button(3)]],
+    ['equipItem','Equip / use / buy',[key('KeyF'),'mouse:2'],[button(2)]],
+    ['salvageItem','Salvage gear',[key('KeyE')],[button(3)]],
     ['abilityGuide','Focus class abilities',[key('KeyG')],[button(7)]],
     ['switchShop','Shop / backpack',[key('KeyT')],[button(6)]],
   ] },
   { name:'Interface', actions:[
-    ['gear','Inventory',[key('KeyI')],[button(8)]],
-    ['map','Expand / minimize map',[key('KeyM')],[button(13)]],
+    ['gear','Inventory',[key('Tab')],[button(8)]],
+    ['map','Expand / minimize map',[key('CapsLock')],[button(13)]],
+    ['zoomIn','Camera zoom in',['wheel:-1'],[button(15)]],
+    ['zoomOut','Camera zoom out',['wheel:1'],[button(14)]],
     ['menu','Controls menu',[key('Escape')],[button(9)]],
   ] },
 ];
@@ -53,11 +55,11 @@ export function defaultControls(device){
   return Object.fromEntries(CONTROL_ACTIONS.map(action=>[action[0],[action[offset][0]??null,action[offset][1]??null]]));
 }
 
-export const CONTROL_VERSION=2;
+export const CONTROL_VERSION=4;
 export function loadControls(saved){
   // Pre-v2 profiles: migrate only exact former default pairs. Deliberate
   // remaps, explicit empty slots, and alternate bindings are retained.
-  if(saved&&(saved.controlVersion==null||Number(saved.controlVersion)<CONTROL_VERSION)){
+  if(saved&&(saved.controlVersion==null||Number(saved.controlVersion)<2)){
     const pad={...saved.pad};
     const eq=(action,pair)=>JSON.stringify(pad[action])===JSON.stringify(pair);
     // Older untouched defaults before the gear/flask swap.
@@ -70,6 +72,32 @@ export function loadControls(saved){
       flask:['button:2',null],gear:['button:3',null],map:['button:8',null],salvageGround:['button:11',null]};
     for(const [action,pair] of Object.entries(old))if(eq(action,pair))delete pad[action];
     saved={...saved,pad};
+  }
+  // v4 adopts the chosen KBM layout only for exact, untouched legacy pairs.
+  // Preserve explicit empty/alternate/custom pairs, including conflicting
+  // assignments. If a custom action occupies a proposed default, retain the
+  // old valid pair instead of unbinding that action. Resolve each context
+  // independently (inventory intentionally shares keys with combat).
+  if(saved&&Number(saved.controlVersion??0)<4){
+    const desktop={...saved.desktop},defaults=defaultControls('desktop');
+    const old={charge:['mouse:2',key('KeyC')],equipGround:[key('KeyX'),null],
+      salvageGround:[key('KeyZ'),'mouse:1'],flask:[key('KeyF'),null],
+      equipItem:[key('KeyE'),'mouse:2'],salvageItem:[key('KeyF'),null],
+      gear:[key('KeyI'),null],map:[key(Number(saved.controlVersion??0)<3?'KeyM':'Tab'),null]};
+    const candidates=new Set(Object.keys(old).filter(action=>JSON.stringify(desktop[action])===JSON.stringify(old[action])));
+    if(!saved.groundMouseVersion&&JSON.stringify(desktop.salvageGround)===JSON.stringify([key('KeyZ'),null]))candidates.add('salvageGround');
+    // A retained old pair may itself block another migration. Iterate to
+    // stability before dropping old defaults, never changing a custom pair.
+    let changed;
+    do{
+      changed=false;
+      for(const action of [...candidates]){
+        const reserved=Object.entries(desktop).some(([other,pair])=>other!==action&&!candidates.has(other)&&inPack(other)===inPack(action)&&Array.isArray(pair)&&defaults[action].some(token=>token&&pair.includes(token)));
+        if(reserved){candidates.delete(action);changed=true;}
+      }
+    }while(changed);
+    for(const action of candidates)delete desktop[action];
+    saved={...saved,desktop};
   }
   const bindings={};
   for(const device of ['desktop','pad']){

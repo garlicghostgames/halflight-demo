@@ -1,11 +1,11 @@
-import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-ornate-129';
-import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-ornate-129';
-import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-ornate-129';
+import {REGION_ENEMIES,REGION_RECOVERY} from './region-enemies.js?build=portfolio-demo-moonlit-133';
+import {REST,GRAVE_BLOCKERS} from './grave-layout.js?build=portfolio-demo-moonlit-133';
+import {carveTempleApproach,clearTempleScenery} from './temple-paths.js?build=portfolio-demo-moonlit-133';
 import {ASH_REGIONS,ASH_MAPS,ashGateOpen,ashKeyForged} from './demo-absent.js';
 import {ASH_ENEMIES,ASH_RECOVERY} from './demo-absent.js';
-import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './coast-world.js?build=portfolio-demo-ornate-129';
-import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-ornate-129';
-import {COAST_ENEMIES,COAST_RECOVERY} from './coast-combat.js?build=portfolio-demo-ornate-129';
+import {COAST_REGIONS,COAST_MAPS,saltGateOpen} from './coast-world.js?build=portfolio-demo-moonlit-133';
+import {balanceEncounterWave,PATROL_POOLS} from './enemy-mix.js?build=portfolio-demo-moonlit-133';
+import {COAST_ENEMIES,COAST_RECOVERY} from './coast-combat.js?build=portfolio-demo-moonlit-133';
 
 export const MAP_SCALE = 4;
 export const BAG_LIMIT=16;
@@ -91,7 +91,7 @@ const BASE_REGIONS = {
       encounter('loam','Barrow Hollow',29.5,79.5,[['spider','wisp','husk'],['brute','wolf','wolf']],9),
       encounter('bleak','The Broken Belfry',74.5,27.5,[['wolf','husk','wisp'],['knight','brute','wolf']],9),
       encounter('mourning','Griever’s Walk',54,34,[['wisp','wolf','wolf'],['brute','knight','spider']],9),
-      encounter('thornwatch','Thornwatch Shrine',69,36,[['wolf','spider','husk'],['knight','wolf','spider'],['brute','knight','wolf']],10),
+      encounter('thornwatch','Thornwatch Obelisk',69,36,[['wolf','spider','husk'],['knight','wolf','spider'],['brute','knight','wolf']],10),
     ],
     props:[
       object('beacon',46,73,{id:'camp',name:'Emberwatch fire'}),

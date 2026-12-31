@@ -29,3 +29,10 @@ export function patrolRespawnDelay(clock,time,averageLevel){
  const urgency=1-Math.min(1,chapterRemaining(clock,time)/clock.duration);
  return Math.max(MIN_RESPAWN_SECONDS,Math.min(120,120-45*urgency-1.3*Math.max(0,averageLevel-1)));
 }
+
+// The ceremonial light restoration uses a separate monotonic host clock.
+// Combat time is frozen at the altar; no keyboard, client vote or pause changes it.
+export const TEMPLE_RESTORATION_SECONDS=9.5;
+export function restorationRemaining(run,now=performance.now()){
+ return Number.isFinite(run?.restorationEndsAt)?Math.max(0,(run.restorationEndsAt-now)/1000):0;
+}

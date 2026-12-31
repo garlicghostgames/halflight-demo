@@ -25,23 +25,32 @@ export function moonLight(x,y){
 export function weathering(x,y){
   return .68*noise(x,y,.67,79)+.32*noise(x,y,.17,32);
 }
-// Damask woven along the length of the runner, with two stepped gilt hems.
+// Deep wine brocade on the temple runner. Worn gold embroidery follows the
+// existing runner edges; sparse root-medallions share its world-space weave.
 export function runner(x,y,borders,u,v){
-  const across=x*16,along=y*16;
+  const across=x*16,along=y*16,ix=Math.floor(across),iy=Math.floor(along);
   const hem=Math.min(borders[0]==='carpet'?1:u,borders[1]==='carpet'?1:1-u,
     borders[2]==='carpet'?1:v,borders[3]==='carpet'?1:1-v)*16;
-  const weave=hash(Math.floor(across),Math.floor(along),18);
-  // Large, staggered brocade motifs keep the runner readable at combat zoom.
-  const row=Math.floor(along/48);
-  const a=Math.abs((across+24*(row&1))%48-24),b=Math.abs(along%48-24);
-  const gem=a*.85+b,petal=Math.abs((a-6)**2+(b-6)**2-23);
-  const spine=Math.abs(a-3*Math.sin(b*.23));
-  const lace=Math.abs(gem-17)<.6||petal<5||spine<.57&&b<18;
-  const flower=gem<3||Math.abs(gem-6)<.55||b<1&&a<11;
-  const wear=.92+.15*weave+.056*Math.cos(across*.17+along*.25)+.045*Math.sin(along*.73);
-  const gilt=hem<.75||hem>2.6&&hem<3.45;
-  const dye=gilt?[192,140,85]:hem<4?[62,32,51]:flower?[149,78,75]:lace?[113,49,68]:[81,32,56];
-  return dye.map(c=>c*wear);
+  const thread=hash(ix,iy,18),pile=noise(across,along,12,161);
+  const row=Math.floor(along/88),mx=((across+44*(row&1))%88+88)%88-44,my=((along%88)+88)%88-44;
+  const a=Math.abs(mx),b=Math.abs(my),diamond=a+b;
+  const border=diamond>19&&diamond<21||diamond>23&&diamond<24;
+  const trunk=a<1.3&&b<13,root=Math.abs(a-.64*b)<1&&my>3&&b<11;
+  const limb=Math.abs(a-.68*(-my+5))<1.15&&my<1&&my>-13;
+  const bud=(a-6.5)**2+(my+8)**2<5.5||(a-3.8)**2+(my+12)**2<3.4;
+  const crown=diamond<2.2||trunk||root||limb||bud;
+  const fleck=(thread-.5)*7+(pile-.5)*12+Math.sin(iy*.63)*1.5;
+  const braid=Math.abs((ix+iy)%6-3)<1;
+  let dye=[75,29,47];
+  if(border)dye=[113,69,61];
+  if(crown&&diamond<19)dye=[148,105,69];
+  if(diamond>26&&diamond<27.2&&hash(Math.floor(ix/4),Math.floor(iy/4),19)>.5)dye=[101,51,53];
+  if(hem<.7)dye=[177,132,80];
+  else if(hem<1.7)dye=[55,28,41];
+  else if(hem<3.1)dye=braid?[147,102,62]:[119,78,52];
+  else if(hem<4.2)dye=[54,26,39];
+  const worn=(thread>.987?9:thread<.02?-8:0);
+  return dye.map((c,k)=>c+fleck*(k===0?1:.75)+worn);
 }
 // Broad clusters, restrained contrast and only occasional deliberate details.
 export function terrainColor(style,type,x,y,neighbors,u,v){

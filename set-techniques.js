@@ -1,6 +1,6 @@
-import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-ornate-129';
-import {activeArmorSet,matchingWeapon,setForItem} from './armor-sets.js?build=portfolio-demo-ornate-129';
-import {WEAPONS} from './weapons.js?build=portfolio-demo-ornate-129';
+import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-moonlit-133';
+import {activeArmorSet,matchingWeapon,setForItem} from './armor-sets.js?build=portfolio-demo-moonlit-133';
+import {WEAPONS} from './weapons.js?build=portfolio-demo-moonlit-133';
 
 // The armour determines the attack pattern. The weapon adds a second property
 // to that attack. A weapon's ordinary signature/relic remains independent.
@@ -129,8 +129,8 @@ export function useSetTechnique(run,p,weapon,damage,range,engine,u=defaultScale)
   };
   function strike(e,ratio,delay=0,slow=0){
     const n=damageFor(e,ratio);
-    if(delay>0)run.echoes.push({at:now+delay,owner:p,target:e,damage:n});
-    else enemyDamage(run,e,n,p,slow);
+    if(delay>0)run.echoes.push({at:now+delay,owner:p,target:e,damage:n,damageAction:"set",damageWeapon:weapon.id,damageSchool:["wayfarer","ironbound","wolfjaw"].includes(info.set)?"Physical":"Magical"});
+    else enemyDamage(run,e,n,p,slow,null,{damageAction:"set",damageWeapon:weapon.id,damageForm:"Area",damageSchool:["wayfarer","ironbound","wolfjaw"].includes(info.set)?"Physical":"Magical"});
   }
   const chilled=primary.frozen>now||primary.slow>now;
   for(const [i,e] of targets.entries()){

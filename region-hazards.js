@@ -1,7 +1,7 @@
-import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-ornate-129';
-import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-ornate-129';
-import {regionalTheme} from './regional-packs.js?build=portfolio-demo-ornate-129';
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-ornate-129';
+import {REGIONS,passable,seeded,tileAt} from './world.js?build=portfolio-demo-moonlit-133';
+import {roamSafe,roamSameRoom} from './roaming.js?build=portfolio-demo-moonlit-133';
+import {regionalTheme} from './regional-packs.js?build=portfolio-demo-moonlit-133';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-moonlit-133';
 
 // The server owns the complete pulse. Warnings and hit windows use the same
 // run clock in each client, regardless of local animation or network speed.
@@ -149,7 +149,7 @@ export function updateRegionHazards(run,playerDamage,move,effect){
       // A successful dodge beats the whole pulse, including lingering fields.
       state.struck.add(p.id);
       if(p.dash||p.statuses.evade>t)continue;
-      const dealt=playerDamage(run,p,def.damage,null,{element:def.element,status:def.status,hazard:true});
+      const dealt=playerDamage(run,p,def.damage,null,{element:def.element,status:def.status,hazard:true,hazardKind:def.kind,damageForm:"Area"});
       if(def.push&&dealt>0&&!p.down)displace(run,p,h,def.push,move);
     }
   }

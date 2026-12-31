@@ -1,8 +1,8 @@
 import {NEW_CLASSES} from './demo-absent.js';
-import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-ornate-129';
-import {sigilStrength} from './market.js?build=portfolio-demo-ornate-129';
-import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-ornate-129';
-import {availableCard} from './card-unlocks.js?build=portfolio-demo-ornate-129';
+import {permanentStats,permanentValue} from './meta-ranks.js?build=portfolio-demo-moonlit-133';
+import {sigilStrength} from './market.js?build=portfolio-demo-moonlit-133';
+import {ABILITY_CARDS,abilityText,abilityStatLines} from './ability-cards.js?build=portfolio-demo-moonlit-133';
+import {availableCard} from './card-unlocks.js?build=portfolio-demo-moonlit-133';
 // Run-only roguelike card library. Progression, simulation and UI share these values.
 export const MAX_CARD_RANK=10,MAX_CARD_TYPES_PER_CATEGORY=5,MAX_CARD_TYPES=MAX_CARD_TYPES_PER_CATEGORY*2,FIRST_CARD_LEVEL=2;
 export const cardMaxRank=id=>(typeof id==='string'?id:id?.id)==='multishot'?5:MAX_CARD_RANK;
@@ -34,8 +34,8 @@ const supportCards=[
  def('torment','Torment','#ed9cea','hourglass',5,'%','Make harmful statuses you inflict last longer.'),
  def('executioner','Executioner','#ff7c79','axe',4,'%','Deal more damage to enemies below 30% health.'),
  def('colossus','Colossus','#ffbe7c','shield',4,'%','Deal more damage to elites, guardians and bosses.'),
- def('vanguard','Vanguard','#ffb180','sword',4,'%','Deal more damage within 3 tiles.'),
- def('deadeye','Deadeye','#ffd771','target',4,'%','Deal more damage from 7 tiles away or farther.'),
+ def('vanguard','Vanguard','#ffb180','sword',4,'%','Deal more melee damage within 3 tiles.'),
+ def('deadeye','Deadeye','#ffd771','target',4,'%','Deal more ranged damage from 7 tiles away or farther.'),
  def('concentration','Concentration','#dfb4ff','sun',4,'%','Deal more damage after standing still for 0.2s.'),
  def('fortune-seeker','Fortune Seeker','#ffda75','sun',5,'%','Earn more gold from expedition rewards.'),
  def('infusion','Infusion','#99e6ff','drop',2,'%','Add percentage points to the chance of inflicting a status.')
@@ -141,8 +141,8 @@ export function cardStatLines(id,rank){
   impact:[pct,'stagger and knockback'],magnetism:[pct,'pickup radius'],fleetfoot:['-'+v+'%','dodge cooldown'],
   skirmisher:['-'+v+'%','attack slowdown'],tenacity:['-'+v+'%','incoming status duration'],
   renewal:['+'+v+' HP/s','regeneration'],affliction:[pct,'damage over time'],torment:[pct,'inflicted status duration'],
-  executioner:[pct,'finishing damage'],colossus:[pct,'elite and boss damage'],vanguard:[pct,'close-range damage'],
-  deadeye:[pct,'long-range damage'],concentration:[pct,'stationary damage'],'fortune-seeker':[pct,'expedition gold'],
+  executioner:[pct,'finishing damage'],colossus:[pct,'elite and boss damage'],vanguard:[pct,'close-range melee damage'],
+  deadeye:[pct,'long-range ranged damage'],concentration:[pct,'stationary damage'],'fortune-seeker':[pct,'expedition gold'],
   infusion:[pct,'status chance'],
   might:[pct,'damage'],haste:[pct,'attack and charge speed'],fortitude:[pct,'max health'],
   bulwark:[pct,'damage resistance'],momentum:[pct,'movement speed'],focus:['-'+v+'%','ability cooldown'],

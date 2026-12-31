@@ -1,4 +1,4 @@
-import {caveVortex} from './portal-fx.js?build=portfolio-demo-ornate-129';
+import {caveVortex} from './portal-fx.js?build=portfolio-demo-moonlit-133';
 /* Ground the carved silhouettes with contact shadows and small plants placed
    at the visible foot of each pier. All coordinates are in atlas pixels. */
 const seedValue=(a,b)=>{let n=Math.imul(a+17,374761393)^Math.imul(b+114,668265263);n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295};
@@ -64,6 +64,128 @@ export function ruinSprite(c,k,x,y,t,a,v,f){
 
 const architecture={moonStatue:[0,110],moonArch:[1,116],moonTallArch:[2,150],moonFallen:[3,113],moonBrazier:[4,78],moonWall:[5,106],moonRune:[7,78],moonBridge:[8,155]};
 const blended=new Map();
+
+// Small environment fires share a bounded 48-frame pixel atlas. All animation
+// uses the present game's clock; no timers, geometry movement, or per-lamp state.
+const fireFrames=new Map();
+const firePalette=['#7b271c','#b74621','#f17b29','#ffb441','#ffe38a','#fff3bf'];
+export function environmentFire(c,x,y,t,width=25,height=32,phase=0){
+  if(!Number.isFinite(t))t=0;
+  const count=48,frame=((Math.floor((t+phase)*18)%count)+count)%count;
+  let image=fireFrames.get(frame);
+  if(!image){
+    const cols=29,rows=38,a=frame/count*Math.PI*2,sin=Math.sin;
+    image=document.createElement('canvas');image.width=cols;image.height=rows;
+    const d=image.getContext('2d');
+    const root=30;
+    // All lobes share a hot foot; slower, longer bends are delayed as they rise.
+    const tongues=[[-6,15,5.1,2.3],[5,20,4.7,4.8],[-2,25,5.8,0],[2,18,3.8,5.7]];
+    for(let iy=1;iy<=root;iy++){
+      const z=root-iy;
+      for(let ix=1;ix<cols-1;ix++){
+        let outer=0,core=0;
+        for(const [offset,length,r,seed] of tongues){
+          const h=length*(.95+.18*sin(a*2+seed)+.09*sin(a*5+seed*2));
+          const u=z/h;if(u>=1)continue;
+          const bend=u*(4.8*sin(a*2-u*5+seed)+2.3*sin(a*3-u*8+seed));
+          const cx=14+offset*(1-u*.53)+bend;
+          const wide=r*(1-u)**.61*(.9+.13*sin(a*3-u*5+seed));
+          const rag=.76+.24*sin(ix*2.1+iy*3.7+a*3+seed);
+          const f=1-Math.abs(ix-cx)/(wide*rag+.45);
+          outer=Math.max(outer,f);core=Math.max(core,f*(1-u*.83));
+        }
+        if(outer<=0)continue;
+        const tone=outer<.14?0:outer<.32?1:core<.25?2:core<.49?3:core<.75?4:5;
+        d.fillStyle=firePalette[tone];d.fillRect(ix,iy,1,1);
+      }
+    }
+    // Tiny drifting embers lift out of the flame and fade instead of flashing.
+    for(let i=0;i<5;i++){
+      const v=(frame/count*(i%2?2:1)+i*.217)%1,xx=Math.round(14+Math.sin(i*3.16+v*4)*5+v*Math.sin(i*1.9)*5),yy=Math.round(14-v*13);
+      if(v<.12||v>.89)continue;
+      d.globalAlpha=Math.sin(Math.PI*v)*.8;d.fillStyle=i%2?'#ffae55':'#ffe3a0';d.fillRect(xx,yy,1,i%3?1:2);
+    }
+    d.globalAlpha=1;fireFrames.set(frame,image);
+  }
+  c.save();c.imageSmoothingEnabled=false;
+  c.drawImage(image,Math.round(x-width/2),Math.round(y-height*30/38),Math.round(width),Math.round(height));c.restore();
+}
+
+
+// A bed of charred timber and embers makes the flame emerge from a physical
+// fuel source rather than a bright, straight polygon. Two cached pixel layers
+// allow the nearest log to occlude the very base of the fire.
+let fuelBed,frontFuel;
+function prepareFuel(){
+  if(fuelBed)return;
+  const make=()=>{const p=document.createElement('canvas');p.width=32;p.height=18;return p};
+  fuelBed=make();frontFuel=make();
+  const d=fuelBed.getContext('2d'),f=frontFuel.getContext('2d');
+  const dot=(g,col,x,y,w=1,h=1)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
+  const oval=(g,col,cx,cy,rx,ry)=>{
+    for(let yy=-ry;yy<=ry;yy++){
+      const w=Math.floor(rx*Math.sqrt(Math.max(0,1-(yy/ry)**2)));
+      dot(g,col,cx-w,cy+yy,2*w+1);
+    }
+  };
+  oval(d,'#1c1416',16,9,14,6);oval(d,'#382426',16,9,12,5);
+  // Bright cracks and dark charcoal chips sit within the circular iron lip.
+  for(let i=0;i<29;i++){
+    const x=5+(i*7)%23,y=6+(i*11)%7;
+    if(((x-16)/13)**2+((y-9)/5.7)**2>1)continue;
+    dot(d,i%4===0?'#be4423':i%4===1?'#684039':i%4===2?'#2e2020':'#e16f36',x,y,1+i%3,1);
+  }
+  const log=(g,x0,y0,x1,y1,r)=>{
+    const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0)),at=(i,d)=>[x0+(x1-x0)*i/n,y0+(y1-y0)*i/n+d];
+    for(let i=0;i<=n;i++){
+      const [x,y]=at(i,0);
+      dot(g,'#1c1419',x-1,y-r,3,2*r+1);
+      dot(g,i%4?'#6b402a':'#855435',x-1,y-r+1,3,r);
+      dot(g,'#412a26',x,y+1,2,Math.max(1,r-1));
+      if(i%5===1)dot(g,'#b06a42',x,y-r+1,1);
+      if(i%7===2)dot(g,'#c84c2b',x,y+r-1,1);
+    }
+    oval(g,'#301d1b',x1,y1,2,r);oval(g,'#936240',x1,y1,1,Math.max(1,r-1));
+    dot(g,'#3b2622',x1,y1);
+  };
+  log(d,6,6,23,10,2);log(d,9,11,24,5,2);
+  log(f,6,12,24,11,2);
+}
+export function environmentBrazier(c,x,y,t,width=25,phase=0){
+  prepareFuel();
+  const w=Math.round(width), h=Math.round(w*.52), left=Math.round(x-w/2),top=Math.round(y-h*.5);
+  c.save();c.imageSmoothingEnabled=false;const opacity=c.globalAlpha,unit=w/26,clock=t+phase;
+  // Puffs are faint, physically rising particles. They widen and dissipate
+  // above the flame. No large transparent cloud or extra light pass.
+  for(let i=0;i<3;i++){
+    const age=((clock*(.23+i*.025)+i*.367)%1+1)%1;
+    const X=Math.round(x+unit*(Math.sin(clock*1.55+i*2)*1.7+age*4)),Y=Math.round(y-unit*(18+age*30));
+    const size=Math.max(1,Math.round(unit*(1+age*2.1)));
+    c.globalAlpha=opacity*.13*Math.sin(age*Math.PI);c.fillStyle='#a19b9b';
+    c.fillRect(X-size,Y,2*size,size);c.fillRect(X,Y-size,size,size);
+  }
+  c.globalAlpha=opacity;c.drawImage(fuelBed,left,top,w,h);
+  const flameHeight=Math.round(w*1.65);
+  environmentFire(c,x,y+unit*.1,t,w*1.12,flameHeight,phase);
+  c.drawImage(frontFuel,left,top,w,h);
+  // Small glowing embers rise from the exposed wood, bend, and fade.
+  for(let i=0;i<7;i++){
+    const age=((clock*(.46+i*.037)+i*.619)%1+1)%1;
+    if(age>.87)continue;
+    const xx=Math.round(x+unit*(Math.sin(i*8.9)*5+age*(Math.sin(i*2.4)*5+3)));
+    const yy=Math.round(y-unit*(2+age*(25+i%3*5)));
+    const size=Math.max(1,Math.round(unit*(age<.38?1.3:.8)));
+    c.globalAlpha=opacity*Math.sin(Math.PI*age)*.9;c.fillStyle=i%3===0?'#fff0b1':'#ff9950';c.fillRect(xx,yy,size,size+(i%4===0?1:0));
+  }
+  c.globalAlpha=opacity;
+  for(let i=0;i<4;i++){
+    const a=.5+.45*Math.sin(clock*4+i*2.3);
+    c.globalAlpha=opacity*a;c.fillStyle=i%2?'#f18c3a':'#b94120';
+    c.fillRect(Math.round(x+unit*(i*3-5)),Math.round(y+unit*1.6),Math.max(1,Math.round(unit)),Math.max(1,Math.round(unit)));
+  }
+  c.restore();
+}
+
 function blendedStone(atlas,name){
   const key=name;if(blended.has(key))return blended.get(key);
   const pair=architecture[name];if(!pair||!atlas?.naturalWidth)return null;
@@ -71,6 +193,7 @@ function blendedStone(atlas,name){
   const surface=document.createElement('canvas');surface.width=surface.height=256;
   const c=surface.getContext('2d',{willReadFrequently:true});
   c.drawImage(atlas,index%4*256,Math.floor(index/4)*256,256,256,0,0,256,256);
+  if(name==='moonBrazier')c.clearRect(0,0,256,115); // preserve rim and ember bed
   // Open the sky and distant trees left in the deep reveals of the source art.
   // Keep the interior bevel of the arch and its supporting piers.
   c.save();c.globalCompositeOperation='destination-out';
@@ -248,6 +371,7 @@ function cathedral(c,atlas,t){
   for(const s of [1,-1]){
     candles(c,s*17,-54,3,t);candles(c,s*40,-20,4,t);
     pool(c,s*72,-73,50,.45+Math.sin(t*4+s)*.08);
+    environmentBrazier(c,s*72,-69,t,37,s*.77);
   }
   pool(c,0,-60,44,.65,.62);c.restore();return true;
 }
@@ -278,11 +402,10 @@ export function groundedStone(c,kind,x,y,atlas,variant=0,flip=false,t=0,id=''){
   c.scale(size/256,size/256);c.translate(-128,-250);
   c.drawImage(trimmedStone(sprite,name,variant,kind==='portal'),0,0);
   if(id==='cavemouth'||id==='caveout'){
-    c.save();path(c,[[116,248],[118,182],[126,166],[143,153],[163,168],[170,187],[170,248]]);c.clip();
-    caveVortex(c,143,201,30,49,t);c.restore();
-    // Light catches the interior stone rim and the worn threshold.
-    c.save();c.globalAlpha*=.52+.13*Math.sin(t*2.4);c.strokeStyle='#a6dff5';c.lineWidth=3;
-    c.beginPath();[[116,246],[118,182],[126,166],[143,153],[163,168],[170,187],[170,246]].forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.restore();
+    // Actual moonArch opening, above its stone sill. Light softly feathers
+    // across inner jambs; no extra luminous border or hard clip.
+    const opening=[[116,243],[118,182],[126,166],[143,153],[163,168],[170,187],[170,243]].map(([x,y])=>[(x-143)/27,(y-199)/46]);
+    caveVortex(c,143,199,27,46,t,opening);
   }
   if(name==='moonTallArch'){
 
@@ -292,7 +415,8 @@ export function groundedStone(c,kind,x,y,atlas,variant=0,flip=false,t=0,id=''){
   }else if(name==='moonArch'&&kind==='portal'){
     candles(c,99,224,4,t);candles(c,184,221,3,t);
   }else if(name==='moonBrazier'){
-    pool(c,126,110,88,.68+.11*Math.cos(t*5+x));
+    pool(c,126,110,72,.49+.075*Math.cos(t*5+x));
+    environmentBrazier(c,128,117,t,55,x*.017);
   }
   c.imageSmoothingEnabled=old;c.restore();return true;
 }

@@ -428,3 +428,14 @@
 .hfi-k:first-letter{text-transform:uppercase}
 .hfi-v{text-align:right;color:#f0f2fa;font-weight:650;white-space:nowrap}
 .hfi-v.active{color:var(--edge-ink)}
+
+/* The real bound salvage key is a dedicated compact visual badge.
+   No badge attribute on touch controls, and modal never reflows inventory. */
+#pack .item-actions .discard[data-key-badge]::before,
+.salvage-confirm-buttons button[data-key-badge]::before{
+ content:attr(data-key-badge);display:inline-flex;align-items:center;justify-content:center;
+ min-width:1.4em;max-width:7em;padding:2px 4px;margin-inline-end:5px;box-sizing:border-box;
+ font:650 10px/1.1 system-ui;color:#eed1a1;background:#162031;
+ border:1px solid #7f6a4d;border-radius:3px;white-space:normal;overflow-wrap:anywhere;
+ vertical-align:middle;pointer-events:none
+}

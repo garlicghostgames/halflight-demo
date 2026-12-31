@@ -1,4 +1,4 @@
-import {drawShrine,drawShrineGround} from './shrine-art.js?build=portfolio-demo-ornate-129';
+import {drawShrine,drawShrineGround,obeliskTitle} from './shrine-art.js?build=portfolio-demo-moonlit-133';
 
 export function createShrinePanel({command,stopInput}){
   const dialog=document.createElement('dialog');
@@ -7,7 +7,7 @@ export function createShrinePanel({command,stopInput}){
   dialog.innerHTML=`<div class="shrine-inner">
     <header><canvas width="156" height="126" aria-hidden="true"></canvas>
       <div><p class="eyebrow"></p><h2 id="shrine-name"></h2><small>For this expedition</small></div></header>
-    <section><strong>Receive</strong><p class="gift"></p></section>
+    <section><strong>Blessing</strong><p class="gift"></p></section>
     <section class="price"><strong>Sacrifice</strong><p class="cost"></p></section>
     <p class="reason" role="status"></p>
     <footer><button class="plain">Leave</button><button class="gold">Accept</button></footer>
@@ -37,7 +37,7 @@ export function createShrinePanel({command,stopInput}){
     if(visit===seen){
       // A new price is never substituted under the user's finger.
       if(dialog.open&&current.key!==n.offer.key){
-        accept.disabled=true;leave.focus();q('.reason').textContent='The offer changed. Leave and inspect the shrine again.';
+        accept.disabled=true;leave.focus();q('.reason').textContent=current.site.cursed?'The cleansing cost or blessing changed. Leave and try again.':'The offer changed. Leave and inspect the Obelisk again.';
       }
       return;
     }
@@ -48,12 +48,20 @@ export function createShrinePanel({command,stopInput}){
     current={site,key:n.offer.key,runId:packet.runId};
     dialog.dataset.cursed=String(site.cursed);
     dialog.dataset.zone=site.zone;
-    q('.eyebrow').textContent=site.cursed?'Cursed shrine':'Sacred shrine';
-    q('h2').textContent=site.name;q('.gift').textContent=n.offer.reward;
+    q('.eyebrow').textContent=site.cursed?'Cleansing':'Sacred Obelisk';
+    q('h2').textContent=obeliskTitle(site.name);q('.gift').textContent=n.offer.reward;
     q('.cost').textContent=n.offer.cost;
     q('.reason').textContent=n.offer.blocked||'You can leave and return for this offer.';
     accept.disabled=!!n.offer.blocked;
-    accept.textContent=site.cursed?'Accept sacrifice':'Receive blessing';
+    if(site.cursed){
+      accept.setAttribute('aria-label','Cleanse Cursed Obelisk');
+      accept.setAttribute('aria-describedby','shrine-cost');
+      q('.price').id='shrine-cost';
+    }else{
+      accept.removeAttribute('aria-label');
+      accept.removeAttribute('aria-describedby');
+    }
+    accept.textContent=site.cursed?'Cleanse':'Pray';
     stamp=performance.now();axis=0;
     dialog.showModal();leave.focus({preventScroll:true});stopInput(true);
     frame=requestAnimationFrame(redraw);
@@ -61,10 +69,10 @@ export function createShrinePanel({command,stopInput}){
   async function confirm(){
     if(!current||sent||accept.disabled||performance.now()-stamp<240)return;
     const pending=current;
-    sent=true;accept.disabled=true;q('.reason').textContent='Awaiting the shrine…';
+    sent=true;accept.disabled=true;q('.reason').textContent=pending.site.cursed?'Cleansing…':'Awaiting the Obelisk…';
     const failed=()=>{
       if(current!==pending)return;
-      q('.reason').textContent='The offering could not be confirmed. Leave and inspect it again.';
+      q('.reason').textContent=pending.site.cursed?'Cleansing could not be confirmed. Leave and try again.':'The offering could not be confirmed. Leave and inspect it again.';
       leave.focus();
     };
     timeout=setTimeout(failed,4000);
@@ -74,7 +82,7 @@ export function createShrinePanel({command,stopInput}){
   leave.onclick=close;accept.onclick=confirm;
   dialog.oncancel=e=>{e.preventDefault();close();};
   function choose(right){(right&&!accept.disabled?accept:leave).focus({preventScroll:true});}
-  function activate(){if(document.activeElement===accept)void confirm();else close();}
+  function activate(){if(document.activeElement===accept){if(current&&!sent&&!accept.disabled&&performance.now()-stamp>=240)accept.click();}else leave.click();}
   function keyboard(e){
     if(e.code==='Tab')return;
     e.preventDefault();e.stopImmediatePropagation();
@@ -86,7 +94,7 @@ export function createShrinePanel({command,stopInput}){
   }
   function pad(tokens,x,interact){
     const side=Math.abs(x)>.6?Math.sign(x):0;
-    if(tokens.has('button:1'))close();
+    if(tokens.has('button:1'))leave.click();
     else if(tokens.has('button:15')||side===1&&side!==axis)choose(true);
     else if(tokens.has('button:14')||side===-1&&side!==axis)choose(false);
     else if((interact||tokens.has('button:0'))&&performance.now()-stamp>260)activate();

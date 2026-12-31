@@ -1,12 +1,12 @@
-import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-ornate-129';
-import { MAPS, seeded } from './world.js?build=portfolio-demo-ornate-129';
-import { mountainTier } from './roaming.js?build=portfolio-demo-ornate-129';
+import {onTempleApproach} from './temple-paths.js?build=portfolio-demo-moonlit-133';
+import { MAPS, seeded } from './world.js?build=portfolio-demo-moonlit-133';
+import { mountainTier } from './roaming.js?build=portfolio-demo-moonlit-133';
 
 const names={
-  forest:['Thornlight Shrine','Shrine of the Pale Hart','Hallowed Yew','Shrine of the Lost Lantern','Blackroot Shrine'],
-  cave:['Shrine of Echoes','Shrine of the Veiled Moon','The Candlewell','Whispering Shrine','Shrine of Still Stone'],
-  coast:['Shrine of the Last Tide','Shrine of Deep Bells','Shrine of the Pearl Diver','Shrine of the Salt Star','Shrine of the White Gull'],
-  cinder:['Shrine of the First Spark','Shrine of Red Glass','Shrine of Fallen Embers','Shrine of the Anvil','Shrine of the Ashen Sun']
+  forest:['Thornlight Obelisk','Obelisk of the Pale Hart','Hallowed Yew Obelisk','Obelisk of the Lost Lantern','Blackroot Obelisk','Obelisk of the First Dawn','Obelisk of the Wandering Pilgrim','Silverleaf Obelisk','Obelisk of the Withered Bough','Obelisk of the Duskhollow'],
+  cave:['Obelisk of Echoes','Obelisk of the Veiled Moon','Candlewell Obelisk','Whispering Obelisk','Obelisk of Still Stone','Obelisk of the Crystal Vigil','Obelisk of the Hollow Veil','Obelisk of the Quiet Passage','Obelisk of Buried Stars','Obelisk of the Glimmering Deep'],
+  coast:['Obelisk of the Last Tide','Obelisk of Deep Bells','Obelisk of the Pearl Diver','Obelisk of the Salt Star','Obelisk of the White Gull','Obelisk of the Moonlit Shoal','Obelisk of the Sundered Mast','Obelisk of the Silver Current','Obelisk of the Sunken Crown','Obelisk of the Silent Reef'],
+  cinder:['Obelisk of the First Spark','Obelisk of Red Glass','Obelisk of Fallen Embers','Obelisk of the Anvil','Obelisk of the Ashen Sun','Obelisk of the Cinder Crown','Obelisk of the Ember Veil','Obelisk of the Molten Dawn','Obelisk of the Silent Forge','Obelisk of the Blackened Peak']
 };
 const cache=new Map();
 const offGround=new Set(['water','void','cliff','wall','lava','escarpment','bridge','ashbridge','boardwalk']);
@@ -85,27 +85,73 @@ function pool(run,zone){
   return clearings(zone).filter(p=>!busy[p.y*w+p.x]);
 }
 
+export const MIN_OBELISKS=5,MAX_OBELISKS=10;
+function drawCount(rng){
+  // Divide the 32-bit generator into six equal buckets. Reject the four
+  // excess states instead of slightly biasing one of the six allowed counts.
+  const span=MAX_OBELISKS-MIN_OBELISKS+1,bucket=Math.floor(0x100000000/span);
+  let roll;do roll=Math.floor(rng()*0x100000000);while(roll>=bucket*span);
+  return MIN_OBELISKS+Math.floor(roll/bucket);
+}
+
+function packSites(count,zones,candidates,chapter,rng,minGap,far=false){
+  const result=[];
+  for(let i=0;i<count;i++){
+    // Hollowwood keeps at least one site in each accessible region, with
+    // remaining spots preferring the forest. Later chapters spread their
+    // first three sites over the same districts as the original generator.
+    const preferred=zones[i]??zones[0];
+    const order=[preferred,...zones.filter(z=>z!==preferred)];
+    let chosen=null;
+    for(const zone of order){
+      const options=candidates[zone];
+      const sector=p=>Math.min(2,Math.floor(p.x*3/MAPS[zone].width));
+      const district=chapter>1&&i<3?options.filter(p=>sector(p)===i):options;
+      const groups=district!==options&&district.length?[district,options]:[options];
+      for(const choices of groups){
+        // Retain the original comfortable spacing, relaxing it only to the
+        // existing minimum when room is scarce. Never relax terrain, clearance
+        // or critical-object exclusions to hit a requested count.
+        for(const gap of [62,32,18,12].filter(d=>d>=minGap)){
+          const sites=choices.filter(p=>result.every(s=>s.zone!==zone||!near(p,s,gap)));
+          if(!sites.length)continue;
+          if(far&&result.some(s=>s.zone===zone)){
+            let best=-1,spread=[];
+            for(const p of sites){
+              const nearest=Math.min(...result.filter(s=>s.zone===zone).map(s=>(p.x-s.x)**2+(p.y-s.y)**2));
+              if(nearest>best){best=nearest;spread=[p];}else if(nearest===best)spread.push(p);
+            }
+            chosen=spread[Math.floor(rng()*spread.length)];
+          }else chosen=sites[Math.floor(rng()*sites.length)];
+          break;
+        }
+        if(chosen)break;
+      }
+      if(chosen)break;
+    }
+    if(!chosen)return null;
+    result.push(chosen);
+  }
+  return result;
+}
+
 export function placeShrines(run){
   const chapterSeed=run.seed^Math.imul(run.chapter,0x27d4eb2d);
   const rng=seeded(Math.imul(chapterSeed^0x967cb617,0x9e3779b9));
   const curses=seeded(Math.imul(chapterSeed^0x8c07ebd5,0x85ebca6b));
-  const count=3+Math.floor(rng()*3),result=[];
+  const count=drawCount(rng);
   const zones=run.chapter===2?['coast']:['forest','cave'];
   const candidates=Object.fromEntries(zones.map(z=>[z,pool(run,z)]));
-  for(let i=0;i<count;i++){
-    const zone=zones[i]??zones[0];
-    const options=candidates[zone];
-    const sector=p=>Math.min(2,Math.floor(p.x*3/MAPS[zone].width));
-    const district=run.chapter>1&&i<3?options.filter(p=>sector(p)===i):options;
-    const choices=district.length?district:options;
-    const apart=d=>choices.filter(p=>result.every(s=>s.zone!==zone||!near(p,s,d)));
-    let sites=apart(62);
-    if(!sites.length)sites=apart(32);
-    if(!sites.length)sites=apart(18);
-    if(!sites.length)sites=options.filter(p=>result.every(s=>s.zone!==zone||!near(p,s,12)));
-    if(!sites.length)throw Error('No reachable shrine clearing in '+zone);
-    const spot=sites[Math.floor(rng()*sites.length)];
-    const titles=names[zone].filter(name=>!result.some(s=>s.name===name));
+  // Retry unlucky greedy arrangements without changing the already drawn
+  // count or consuming the independent curse/reward/combat streams. A
+  // farthest-first packing is the deterministic bounded backup.
+  let sites=packSites(count,zones,candidates,run.chapter,rng,18);
+  for(let retry=0;!sites&&retry<12;retry++)sites=packSites(count,zones,candidates,run.chapter,rng,18,retry>5);
+  for(let retry=0;!sites&&retry<24;retry++)sites=packSites(count,zones,candidates,run.chapter,rng,12,retry>7);
+  if(!sites)throw Error('No reachable Obelisk layout for '+count+' sites in chapter '+run.chapter);
+  const result=[];
+  for(const [i,spot] of sites.entries()){
+    const titles=names[spot.zone].filter(name=>!result.some(s=>s.name===name));
     const name=titles[Math.floor(rng()*titles.length)];
     result.push({...spot,id:'shrine-'+(i+1),kind:'offering',name,cursed:curses()<.35});
   }

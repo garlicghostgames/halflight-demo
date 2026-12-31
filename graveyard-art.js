@@ -1,6 +1,7 @@
 // One shared texture contains the chapel masonry, graves, ground
 // shadows, inlays and foliage. Contacts use the same footprints as world.js.
-import {REST,GRAVE_SITES} from './grave-layout.js?build=portfolio-demo-ornate-129';
+import {REST,GRAVE_SITES} from './grave-layout.js?build=portfolio-demo-moonlit-133';
+import {drawHollowwoodGrave} from './hollowwood-art.js?build=portfolio-demo-moonlit-133';
 let sheet=null;
 export const graveReady=typeof Image==='undefined'?Promise.resolve(false):
  (async()=>{const sprite=new Image();sprite.decoding='async';
@@ -60,12 +61,14 @@ export function drawGraveSprite(c,item,t,heroes,detail=1){
  const {grave:g,p,holy}=item,[u,v,w,h,ox,oy,reach]=frame(g);
  c.save();c.translate(p.x,p.y);if(g.mirror)c.scale(-1,1);
  if(heroes.some(q=>Math.abs(q.x-p.x)<reach+5&&q.y<=p.y+12&&p.y-q.y<oy-3))c.globalAlpha*=.42;
- c.drawImage(sheet,u*2,v*2,w*2,h*2,-ox,-oy,w,h);
+ const newArt=drawHollowwoodGrave(c,g.kind);
+ if(!newArt)c.drawImage(sheet,u*2,v*2,w*2,h*2,-ox,-oy,w,h);
  t+=g.i*.742;
- if(g.kind==='lantern')flame(c,0,-34,t,true);
+ if(g.kind==='lantern')flame(c,newArt?7:0,newArt?-28:-34,t,true,newArt?.63:1);
  if(g.kind==='chapel'||g.kind==='vault'){
   const k=g.kind==='chapel'?1:.77;c.scale(k,k);
-  flame(c,-31,0,t,true);flame(c,31,0,t+2,true);
+  if(newArt){gleam(c,-27,-25,15,0,.40+.05*sin(t*7));gleam(c,27,-25,15,0,.40+.05*sin(t*6));}
+  else{flame(c,-31,0,t,true);flame(c,31,0,t+2,true);}
   gleam(c,0,-41,31,holy?0:1,.47+.21*sin(t*2));
   if(holy)gleam(c,0,-73,32,0,.85+.13*sin(t*2));
   for(let i=0;i<5*detail;i++){
@@ -74,8 +77,8 @@ export function drawGraveSprite(c,item,t,heroes,detail=1){
   }
  }
  if(g.kind==='monument'){
-   const y=-49+sin(t*1.7)*2;
-   flame(c,0,y,t,holy,.81);
+   const y=(newArt?-14:-49)+sin(t*1.7)*2;
+   if(newArt)gleam(c,13,y,13,holy?0:1,.35+.06*sin(t*6));else flame(c,0,y,t,holy,.81);
  }
  if(detail>0&&g.kind==='grave'&&!holy&&g.i%4===1){
   const x=5*cos(t),y=-26+sin(t*2)*3;

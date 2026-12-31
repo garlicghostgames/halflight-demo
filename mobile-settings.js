@@ -1,3 +1,4 @@
+import {mountCameraZoomSetting} from './camera.js?build=portfolio-demo-moonlit-133';
 
 /* Shared Settings navigation across desktop, touch and gamepad. Original controls
    are moved, never copied: the game remains the sole owner of all their state. */
@@ -7,7 +8,7 @@
  controls.dataset.hfTabs='true';
  const nav=document.createElement('nav');nav.className='hf-settings-tabs';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Settings categories');
  const content=document.createElement('div');content.className='hf-settings-content';
- const tabs=new Map(),pages=new Map(),titles=[['display','Display'],['gameplay','Gameplay'],['audio','Audio'],['controls','Controls'],['expedition','Expedition']];
+ const tabs=new Map(),pages=new Map(),titles=[['display','Graphics'],['gameplay','Gameplay'],['audio','Audio'],['controls','Controls'],['expedition','Expedition']];
  let selected='gameplay';
  for(const [key,label] of titles){
   const t=document.createElement('button'),p=document.createElement('section'),h=document.createElement('h3');
@@ -19,7 +20,8 @@
  const move=(node,key)=>{if(node)pages.get(key).append(node)};
  const labelFor=id=>$(id)?.closest('label'),cast=$('cast-mode')?.closest('.cast-setting'),graphics=$('mobile-graphics')?.closest('.cast-setting');
  move(graphics,'display');move($('fullscreen-toggle'),'display');
- const displayNote=document.createElement('p');displayNote.className='hf-settings-note';displayNote.textContent='Display options depend on your device and browser.';pages.get('display').append(displayNote);
+ mountCameraZoomSetting(pages.get('display'));
+ const displayNote=document.createElement('p');displayNote.className='hf-settings-note';displayNote.textContent='Auto selects device-appropriate quality. Performance reduces render load; Balanced / high refresh follows your display.';pages.get('display').append(displayNote);
  // The full browser has no fullscreen button yet; offer the unprefixed standard
  // API only on supported browsers. The demo's existing trusted handler is retained.
  if(!$('fullscreen-toggle')&&document.fullscreenEnabled&&document.documentElement.requestFullscreen){

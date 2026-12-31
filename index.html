@@ -6,31 +6,31 @@
 <meta name="theme-color" content="#121917">
 <title>Halflight — The Hollowwood</title>
 <link rel="icon" type="image/svg+xml" href="./art/halflight-emblem.svg">
-<link rel="stylesheet" href="./style.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./meta.css?build=portfolio-demo-ornate-129"><link rel="stylesheet" href="./save.css?build=portfolio-demo-ornate-129"><link rel="stylesheet" href="./results.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-ornate-129">
+<link rel="stylesheet" href="./style.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./inventory.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./upgrades.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./meta.css?build=portfolio-demo-moonlit-133"><link rel="stylesheet" href="./save.css?build=portfolio-demo-moonlit-133"><link rel="stylesheet" href="./results.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./mobile-front.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./mobile-panels.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./mobile-hud.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./menu-layout.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./mobile-compact.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./ue-filigree.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./ue-cards.css?build=portfolio-demo-moonlit-133">
 <link rel="stylesheet" href="./demo.css?ui=6">
-<link rel="stylesheet" href="./mobile-native.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./mobile-density.css?build=portfolio-demo-ornate-129">
+<link rel="stylesheet" href="./mobile-native.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./mobile-density.css?build=portfolio-demo-moonlit-133">
 <script type="module" src="./mobile-header.js?ui=clean-header-4"></script>
-<script type="module" src="./mobile-settings.js?build=portfolio-demo-ornate-129"></script>
-<link rel="stylesheet" href="./title-flow-draft.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./hero-carousel.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./elegant-controls.css?build=portfolio-demo-ornate-129">
-<link rel="stylesheet" href="./demo-title.css?build=portfolio-demo-ornate-129">
-<script type="module" src="./hero-carousel.js?build=portfolio-demo-ornate-129"></script>
-<link rel="stylesheet" href="./mobile-inventory.css?build=portfolio-demo-ornate-129">
+<script type="module" src="./mobile-settings.js?build=portfolio-demo-moonlit-133"></script>
+<link rel="stylesheet" href="./title-flow-draft.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./hero-carousel.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./elegant-controls.css?build=portfolio-demo-moonlit-133">
+<link rel="stylesheet" href="./demo-title.css?build=portfolio-demo-moonlit-133">
+<script type="module" src="./hero-carousel.js?build=portfolio-demo-moonlit-133"></script>
+<link rel="stylesheet" href="./mobile-inventory.css?build=portfolio-demo-moonlit-133">
 </head>
 <body data-loading>
-<img id="cursor-ring" src="./art/menu-ring.png?v=target-cursor-2" alt="" width="48" height="48" fetchpriority="high" hidden>
+<img id="cursor-ring" src="./art/menu-ring.png?v=target-cursor-contrast-3" alt="" width="48" height="48" fetchpriority="high" hidden>
 <section id="loading-screen" aria-label="Loading Halflight">
  <div class="loading-shrine">
   <img src="./ue-emblem-sol.png" alt="" width="184" height="184" fetchpriority="high">
@@ -187,8 +187,8 @@
       <div class="game-title"><img class="brand-icon eclipse-icon" src="./art/halflight-emblem.svg" alt="" aria-hidden="true"><div><span id="chapter-name">CHAPTER I</span><strong id="zone-name">Hollowwood</strong></div></div>
       <nav aria-label="Game tools">
         <button id="touch-log" type="button" aria-expanded="false" aria-label="Quest and party details">Quest</button>
-        <button id="map-button" title="Toggle minimap (M)" aria-pressed="false"><kbd>M</kbd> Map</button>
-        <button id="bag-button" title="Equipment (I)"><kbd>I</kbd> Gear</button>
+        <button id="map-button" title="Toggle minimap (CapsLock)" aria-pressed="false"><kbd>CapsLock</kbd> Map</button>
+        <button id="bag-button" title="Equipment (Tab)"><kbd>Tab</kbd> Gear</button>
         <button id="gear-help" title="Menu (Escape)" aria-label="Game menu">☰</button>
       </nav>
     </header>
@@ -299,7 +299,7 @@
     </div>
     </div>
     <div class="game-settings" aria-label="Gameplay and audio settings">
-      <label class="cast-setting" hidden><span>Mobile graphics</span><select id="mobile-graphics"><option value="auto">Auto (smooth)</option><option value="performance">Performance</option><option value="balanced">Balanced / high refresh</option></select></label>
+      <label class="cast-setting" hidden><span>Graphics quality</span><select id="mobile-graphics"><option value="auto">Auto (smooth)</option><option value="performance">Performance</option><option value="balanced">Balanced / high refresh</option></select></label>
       <button type="button" class="plain" id="auto-attack-setting" aria-pressed="false">Auto-attack (hold): <strong id="auto-attack-state">Off</strong></button>
       <label class="volume-setting" for="music-volume"><span>Music</span><input id="music-volume" type="range" min="0" max="100" step="1" value="32"><output id="music-volume-value" for="music-volume">32%</output></label>
       <label class="volume-setting" for="effects-volume"><span>Sound effects</span><input id="effects-volume" type="range" min="0" max="100" step="1" value="100"><output id="effects-volume-value" for="effects-volume">100%</output></label>
@@ -337,8 +337,8 @@
 <dialog id="draft-exit-dialog" aria-labelledby="draft-exit-title"><section class="leave-confirm-box"><p class="eyebrow">HALFLIGHT</p><h2 id="draft-exit-title">Exit game?</h2><p>Close this tab to exit. Your saved progress stays on this device.</p><div class="leave-confirm-actions"><button class="gold" type="button" id="draft-exit-stay">Stay</button><button class="plain" type="button" id="draft-exit-close">Close tab</button></div><p id="draft-exit-status" role="status"></p></section></dialog>
 <dialog id="restoration" aria-label="Restoring the temple light">
   <canvas id="restoration-scene" aria-hidden="true"></canvas>
-  <button type="button" id="skip-restoration" class="plain">Skip</button>
+  <button type="button" id="restoration-leave" class="plain" aria-label="Leave expedition (requires confirmation)">Leave expedition</button>
 </dialog>
-<script type="module" src="./load-game.js?build=portfolio-demo-ornate-129"></script>
+<script type="module" src="./load-game.js?build=portfolio-demo-moonlit-133"></script>
 </body>
 </html>

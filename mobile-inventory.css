@@ -213,7 +213,7 @@ html body #pack#pack#pack #shop-shelves>.shop-shelf:disabled{
 }
 /* Same vertical sequence in every orientation: Save, Leave, Gameplay, Audio.
    Only the internal arrangement of controls adapts to the available width. */
-html #controls[data-hf-expedition-merged] #hf-setting-page-expedition{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:7px!important;padding:8px!important;align-items:start!important}
+html #controls[data-hf-expedition-merged] #hf-setting-page-expedition:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:7px!important;padding:8px!important;align-items:start!important}
 html #controls[data-hf-expedition-merged] #hf-setting-page-expedition>:is(#save-run-exit,#leave-run,#run-save-status,[data-expedition-group]){grid-column:1/-1!important;grid-row:auto!important;min-width:0}
 html #controls[data-hf-expedition-merged] #hf-setting-page-expedition>[data-expedition-group=gameplay]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
 html #controls[data-hf-expedition-merged] #hf-setting-page-expedition>[data-expedition-group=audio]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:5px!important}

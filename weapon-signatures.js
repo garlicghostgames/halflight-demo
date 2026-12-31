@@ -1,4 +1,4 @@
-import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-ornate-129';
+import {angle,distance,deltaAngle} from './world.js?build=portfolio-demo-moonlit-133';
 
 // One weapon cooldown is shared with relics, so swapping weapons can't
 // bypass recovery. Only enemies the attack can reach can consume it.
@@ -28,8 +28,8 @@ export function useSignature(run,p,weapon,damage,range,cooldown,engine,u=default
     }
     return result;
   }
-  const hit=(e,ratio,slow=0)=>enemyDamage(run,e,Math.round(damage*ratio),p,slow);
-  const echo=(target,delay,ratio)=>run.echoes.push({at:now+delay,owner:p,target,damage:Math.round(damage*ratio)});
+  const hit=(e,ratio,slow=0)=>enemyDamage(run,e,Math.round(damage*ratio),p,slow,null,{damageAction:"signature",damageWeapon:weapon.id});
+  const echo=(target,delay,ratio)=>run.echoes.push({at:now+delay,owner:p,target,damage:Math.round(damage*ratio),damageAction:"signature",damageWeapon:weapon.id});
   // Resolve small pushes using ordinary collision and room constraints.
   function displace(e,origin,length){
     if(e.kind==='boss'||e.guardian||e.hp<=0||!length)return;

@@ -1,7 +1,8 @@
 // Same elevation function as the masonry flight on the native map.
 // Camera and foot positions use a smoothed ramp across each tread, retaining
 // every input, collision and combat coordinate of the multiplayer simulation.
-const flights={forest:[188,24,61.44],coast:[156,31,44.56]};
+// Coastal and volcanic entrances now join their bridges at grade.
+const flights={forest:[188,24,61.44]};
 export function lift(zone,x,y){
  const p=flights[zone];if(!p)return 0;
  const v=y-p[1];if(v>=7||v<=-9)return 0;

@@ -1,60 +1,64 @@
-import {enemyTierDefinition} from './enemy-tiers.js?build=portfolio-demo-ornate-129';
-import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-ornate-129';
-import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-ornate-129';
-import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-ornate-129';
-import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-ornate-129';
-import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-ornate-129';
-import {civilian,townReady} from './civilians.js?build=portfolio-demo-ornate-129';
-import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-ornate-129';
-import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-ornate-129';
-import {drawShrineGround,drawShrine,prepareShrine} from './shrine-art.js?build=portfolio-demo-ornate-129';
-import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-ornate-129';
-import {armorGlow} from './particle-light.js?build=portfolio-demo-ornate-129';
-import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-ornate-129';
-import {cameraScale} from './camera.js?build=portfolio-demo-ornate-129';
-import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-ornate-129';
-import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-ornate-129';
-import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-ornate-129';
-import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-ornate-129';
-import {GuestMotion} from './guest-motion.js?build=portfolio-demo-ornate-129';
-import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-ornate-129';
-import {combatTime} from './combat-timeline.js?build=portfolio-demo-ornate-129';
-import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-ornate-129';
-import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-ornate-129';
-import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-ornate-129';
+import {isIndoorDoor,drawInteriorDoor} from './interior-door-art.js?build=portfolio-demo-moonlit-133';
+import {drawSceneryComposition,collectSceneryRemnants,drawSceneryRemnant} from './scenery-composition.js?build=portfolio-demo-moonlit-133';
+import {hostileDamageProfile,typeLabel} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {enemyTierDefinition} from './enemy-tiers.js?build=portfolio-demo-moonlit-133';
+import {useMobileBudget,surfaceScale,groupTerrainSamples,mobileGraphics,mobileRenderScale,mobileQualityRevision} from './mobile-performance.js?build=portfolio-demo-moonlit-133';
+import {statusReady,drawAfflictions} from './status-art.js?build=portfolio-demo-moonlit-133';
+import {drawRegionHazards,regionHazardArtReady} from './hazard-art.js?build=portfolio-demo-moonlit-133';
+import {graveReady,layHollowrest,drawGraveSprite} from './graveyard-art.js?build=portfolio-demo-moonlit-133';
+import {drawRegionTell,drawRegionShot,drawRegionImpact} from './region-enemies.js?build=portfolio-demo-moonlit-133';
+import {civilian,townReady} from './civilians.js?build=portfolio-demo-moonlit-133';
+import {drawBreakable,drawFragment} from './breakable-art.js?build=portfolio-demo-moonlit-133';
+import {drawGreatBrazier,prepareGreatBrazier} from './great-brazier.js?build=portfolio-demo-moonlit-133';
+import {drawShrineGround,drawShrine,prepareShrine,obeliskTitle,obeliskReach,blessingReceipts,cleansingClock} from './shrine-art.js?build=portfolio-demo-moonlit-133';
+import {drawSetTechnique} from './set-technique-fx.js?build=portfolio-demo-moonlit-133';
+import {armorGlow} from './particle-light.js?build=portfolio-demo-moonlit-133';
+import {ISO_TILE_X as TX,ISO_TILE_Y as TY} from './isometric-movement.js?build=portfolio-demo-moonlit-133';
+import {cameraScale,cameraZoomRevision} from './camera.js?build=portfolio-demo-moonlit-133';
+import {drawEncounterRings,drawPairLinks,pinnedObjective,mapHitList} from './poi-markers.js?build=portfolio-demo-moonlit-133';
+import {sealMapStatus,sealMapRadius,drawSealMapMarker,chooseMapCountPosition} from './map-seal-marker.js?build=portfolio-demo-moonlit-133';
+import {objectiveTargets,placeObjectiveMarkers,drawObjectiveMarkers} from './objective-markers.js?build=portfolio-demo-moonlit-133';
+import {blendNetworkPosition} from './network-interpolation.js?build=portfolio-demo-moonlit-133';
+import {GuestMotion} from './guest-motion.js?build=portfolio-demo-moonlit-133';
+import {RemotePlayout} from './remote-playout.js?build=portfolio-demo-moonlit-133';
+import {combatTime} from './combat-timeline.js?build=portfolio-demo-moonlit-133';
+import {drawAbilityActor,drawAbilityEffect,drawAbilityProjectile,drawCurseMark} from './ability-fx.js?build=portfolio-demo-moonlit-133';
+import {summonProgress,summonReveal,summonGround} from './summon-fx.js?build=portfolio-demo-moonlit-133';
+import {drawArenaBorder,drawArenaArrival,prewarmArena} from './arena-art.js?build=portfolio-demo-moonlit-133';
 import {ashKeyForged} from './demo-absent.js';
 import {ashGround,ashTile,ashMotion,ashProp,ashWeather,ashColors} from './demo-absent.js';
 import {ASH_HEIGHTS,ashCreature,ashArtReady} from './demo-absent.js';
 import {drawAshCast,ashMissile,ashImpact,ashHazard} from './demo-absent.js';
-import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark} from './coast-art.js?build=portfolio-demo-ornate-129';
-import {COAST_HEIGHTS,coastCreature,coastArtReady} from './coast-creatures.js?build=portfolio-demo-ornate-129';
-import {impactCircle} from './warning-ink.js?build=portfolio-demo-ornate-129';
-import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './coast-warnings.js?build=portfolio-demo-ornate-129';
-import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-ornate-129';
-import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-ornate-129';
-import {drawTemple,templeSurround,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-ornate-129';
-import {caveVortex} from './portal-fx.js?build=portfolio-demo-ornate-129';
-import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-ornate-129';
-import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-ornate-129';
-import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-ornate-129';
-import {drawFloorWarning} from './arena.js?build=portfolio-demo-ornate-129';
-import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-ornate-129';
+import {coastGround,coastTile,coastMotion,coastProp,coastWeather,coastColors,prepareCoastProp,coastLandmark,coastSceneArtReady} from './coast-art.js?build=portfolio-demo-moonlit-133';
+import {COAST_HEIGHTS,coastCreature,coastArtReady} from './coast-creatures.js?build=portfolio-demo-moonlit-133';
+import {impactCircle} from './warning-ink.js?build=portfolio-demo-moonlit-133';
+import {drawCoastCast,coastMissile,coastImpact,coastHazard} from './coast-warnings.js?build=portfolio-demo-moonlit-133';
+import {layCrossing,prepareCrossing,drawCrossingPost} from './temple-crossings.js?build=portfolio-demo-moonlit-133';
+import {drawBossChest} from './boss-chest-art.js?build=portfolio-demo-moonlit-133';
+import {drawTemple,templeSurround,templeDecorClear,elevations,templeGate,templeOpen,drawReturnPortal,drawArrival} from './temple-gates.js?build=portfolio-demo-moonlit-133';
+import {caveVortex} from './portal-fx.js?build=portfolio-demo-moonlit-133';
+import { heroFX, impactFX, relicFX, rollFX, motionFX, projectileFX, supportFX, chargeTip } from './combat-fx.js?build=portfolio-demo-moonlit-133';
+import { drawFoe, enemyFX, missile, recoveryArc } from './enemy-fx.js?build=portfolio-demo-moonlit-133';
+import { drawCast,forestMissile,summonMarks,rootTell } from './morcant.js?build=portfolio-demo-moonlit-133';
+import {drawFloorWarning} from './arena.js?build=portfolio-demo-moonlit-133';
+import { CLASSES, ENEMIES, MAPS, REGIONS, RARITIES, RUNE_ORDER, GATES, templeGateClosed, MORCANT_GATE_Y, morcantArenaGate, clamp, seeded, distance } from './world.js?build=portfolio-demo-moonlit-133';
 
-import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-ornate-129';
-import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-ornate-129';
-import { isRuin, ruinSprite, ruinShadow, groundedStone } from './ruin-art.js?build=portfolio-demo-ornate-129';
-import { renderHeroFrame } from './hero-frames.js?build=portfolio-demo-ornate-129';
-import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-ornate-129';
-import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-ornate-129';
-import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-ornate-129';
-import { drawDrop } from './item-art.js?build=portfolio-demo-ornate-129';
-import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-ornate-129';
+import { rangerVolley,skillCardBonus } from './upgrades.js?build=portfolio-demo-moonlit-133';
+import { WEAPONS, DEFAULT_WEAPONS } from './weapons.js?build=portfolio-demo-moonlit-133';
+import { isRuin, ruinSprite, ruinShadow, groundedStone, environmentFire, environmentBrazier } from './ruin-art.js?build=portfolio-demo-moonlit-133';
+import { renderHeroFrame, FRAME_DURATIONS } from './hero-frames.js?build=portfolio-demo-moonlit-133';
+import { HERO_FRAME_ASSETS } from './hero-frame-assets.js?build=portfolio-demo-moonlit-133';
+import { nocturneProp, nocturneTile, moonlight } from './nocturne.js?build=portfolio-demo-moonlit-133';
+import {drawHollowwoodProp,drawHollowwoodTileDetail,usesHollowwoodProp,hollowwoodArtReady} from './hollowwood-art.js?build=portfolio-demo-moonlit-133';
+import {drawVault,gearReady} from './ue-gear.js?build=portfolio-demo-moonlit-133';
+import { drawDrop } from './item-art.js?build=portfolio-demo-moonlit-133';
+import { scatter, basalt, masonryIvy, ART_STYLES, validStyle, hash, terrainColor, moonLight, weathering, runner } from './terrain.js?build=portfolio-demo-moonlit-133';
 const style=validStyle(new URL(location.href).searchParams.get('art')||'moonlit');
 const palette=ART_STYLES[style];
 const mobileBudget=useMobileBudget();
 const fastMobileArt=()=>mobileBudget&&mobileGraphics()!=='balanced';
 // Tile dimensions are shared with authoritative screen-space movement.
-export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-ornate-129';
+export {CAMERA_ZOOM} from './camera.js?build=portfolio-demo-moonlit-133';
 const CHUNK=8;
 const heroIndex=Object.keys(CLASSES);
 const tileSprites=new Map();
@@ -128,7 +132,7 @@ const heroAtlas=loadArt('heroes');
 const propAtlas=loadArt('forest-props',image=>cleanAtlas(image,'prop'));
 const enemyAtlas=loadArt('monsters',image=>cleanAtlas(image,'enemy'));
 const enemyKinds=['wolf','husk','wisp','bat','spider','knight','brute','boss'];
-import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-ornate-129';
+import {drawRegionalEnemy,regionHeights} from './ue-enemy.js?build=portfolio-demo-moonlit-133';
 const enemyHeights={...regionHeights,...ASH_HEIGHTS,...COAST_HEIGHTS,wolf:35,husk:48,wisp:28,bat:30,spider:37,knight:52,brute:66,boss:108};
 
 const moonAtlas=loadArt('moonlit-props'),rootWall=loadArt('morcant-roots');
@@ -142,8 +146,8 @@ const moonMaterials=loadArt('moonlit-materials.webp',image=>{
   moonTextureW=source.width;moonTextureH=source.height;moonPixels=c.getImageData(0,0,source.width,source.height).data;
   groundTiles.clear();
 });
-import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-ornate-129';
-export const artReady=Promise.all([statusReady,graveReady,regionHazardArtReady,relicReady,elevations,ashArtReady,coastArtReady,rootWall.ready,market.ready,townReady,gearReady,...Object.values(lootSheets).map(s=>s.ready),spoils.ready,...strikes.map(s=>s.ready),...Object.values(heroFrameAtlases).map(a=>a.ready),heroAtlas.ready,propAtlas.ready,enemyAtlas.ready,moonAtlas.ready,moonMaterials.ready,nature.ready,creatures.ready]);
+import {ward as wardHD,camp as campHD,relicReady,vesselHD} from './ue-relic.js?build=portfolio-demo-moonlit-133';
+export const artReady=Promise.all([hollowwoodArtReady,coastSceneArtReady,statusReady,graveReady,regionHazardArtReady,relicReady,elevations,ashArtReady,coastArtReady,rootWall.ready,market.ready,townReady,gearReady,...Object.values(lootSheets).map(s=>s.ready),spoils.ready,...strikes.map(s=>s.ready),...Object.values(heroFrameAtlases).map(a=>a.ready),heroAtlas.ready,propAtlas.ready,enemyAtlas.ready,moonAtlas.ready,moonMaterials.ready,nature.ready,creatures.ready]);
 const floorColors={
   grass:['#23342d','#293b32','#394c38','#45583b'],
   moss:['#293e33','#314638','#47583e','#54664a'],
@@ -446,7 +450,7 @@ function glow(c,color,x,y,r,alpha=.16){
 // with several piles visible. The full currency amount stays on the drop.
 const crystalPoints=[[0,0,14,1],[-3,0,11,-4],[3,1,10,4],[-6,2,7,-4],[6,2,7,4],[-2,3,7,-2],[2,3,6,2],[-9,1,11,-4],[9,1,12,4]];
 const clusters=new Map();
-import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-ornate-129';
+import {cacheLoot,luminance as lootHalo,goldStack,lootShaft} from './ue-gear-loot.js?build=portfolio-demo-moonlit-133';
 cacheLoot(RARITIES);
 function drawLightshards(c,p,shard,t){
   const n=Math.min(crystalPoints.length,Math.max(1,shard.amount||1));
@@ -651,7 +655,7 @@ function texturedTile(map,col,row,type,progress){
     else{img.data[q]=rgb[0];img.data[q+1]=rgb[1];img.data[q+2]=rgb[2];img.data[q+3]=255;}
   }
   cc.putImageData(img,0,0);
-  if(style==='moonlit')scatter(cc,type,col,row,map.zone);
+  if(style==='moonlit'&&map.zone!=='forest')scatter(cc,type,col,row,map.zone);
   cc.save();
   const color=v=>rgbCss(v);
   const lawn=type==='grass'||type==='moss';
@@ -700,14 +704,76 @@ function texturedTile(map,col,row,type,progress){
 }
 const rgbCss=values=>'rgb('+values.map(v=>Math.max(0,Math.round(v))).join(',')+')';
 
-import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-ornate-129';
-import {lift} from './ue-steps.js?build=portfolio-demo-ornate-129';
-import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-ornate-129';
-import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-ornate-129';
+import {stageEnemies} from './ue-enemy.js?build=portfolio-demo-moonlit-133';
+import {lift} from './ue-steps.js?build=portfolio-demo-moonlit-133';
+import {cameraAt,worldPointer,flightPosition} from './combat-view.js?build=portfolio-demo-moonlit-133';
+import {preloadKindle} from './ue-kindle.js?build=portfolio-demo-moonlit-133';
+// The normal atlas and armor sockets support these whole-body cells for
+// every costume, including alternate weapons and the transformed druid.
+// Stow weapons for the reach. The displayed action never enters combat state.
+const useFrames=new WeakMap();
+function obeliskCostume(asset,cleansing){
+  if(!asset)return asset;
+  if(!useFrames.has(asset)){
+    const sheet=asset.actions.idle[0].sheet;
+    const sequence=cells=>({...asset,armed:null,actions:{...asset.actions,interact:cells.map(n=>({
+      sheet,rect:[n%6*80,Math.floor(n/6)*64,80,64],anchor:[40,58]
+    }))}});
+    useFrames.set(asset,[sequence([3,18,20,21,21,21,21,20,23,3]),
+      sequence([3,18,26,26,26,18,20,21,21,21,21,20,23,3])]);
+  }
+  return useFrames.get(asset)[Number(cleansing)];
+}
+function usePose(ent,event,now,screen,p,track){
+  const age=now-event.at;
+  if(age<0||age>=1.14||track?.stoppedUse===event.id)return;
+  // Never retake a pose once movement, a cast or another action interrupted it.
+  if(ent.down||ent.rolling||ent.traverse||ent.charging||!ent.connected||
+     ent.motion>.15||Math.hypot(ent.x-event.actorX,ent.y-event.actorY)>.12||
+     (ent.poseAt??-10)>=event.at||now-(ent.poseAt??-10)<(FRAME_DURATIONS[ent.poseAction]??.32)){
+    if(track)track.stoppedUse=event.id;
+    return;
+  }
+  const target=screen(event.x,event.y),u=age/1.14;
+  return {target,u,side:target.x>=p.x?1:-1,cleansing:event.cleanse};
+}
+function useLight(c,p,action){
+  const {target,u,side,cleansing}=action;
+  const reach=cleansing?.53:.28;
+  const raised=cleansing&&u>=2/13&&u<5/13;
+  const x=p.x+side*(raised?15:25),y=p.y-(raised?50:29);
+  const col=cleansing?'#ccb2ff':'#ffdf83';
+  c.save();
+  if(raised){
+    glow(c,col,x,y,13,.6);
+    for(let i=0;i<6;i++){
+      const a=i*1.047+u*6;
+      gem(c,col,x+Math.cos(a)*9,y+Math.sin(a)*6,1.5);
+    }
+  }
+  const k=(u-reach)/.34;
+  if(k>=0&&k<1){
+    const ty=target.y-56;
+    c.globalAlpha*=Math.sin(k*Math.PI);
+    glow(c,col,x,y,12,.8);
+    for(let i=0;i<11;i++){
+      const a=Math.max(0,Math.min(1,k*1.65-i*.054));
+      const dx=x+(target.x-x)*a,dy=y+(ty-y)*a-Math.sin(a*Math.PI)*11;
+      if(i===0)glow(c,col,dx,dy,11,.9);
+      gem(c,i%3?col:'#fffceb',dx,dy+(cleansing?Math.sin(i*2.7)*2:0),2.5-i*.14);
+    }
+  }
+  c.restore();
+}
+
 export function drawHero(c,x,y,classId,state={}){
   const {side=1,ward,weaponId,charging,charge=0}=state;
   c.save();c.translate(Math.round(x),Math.round(y));c.scale(side,1);
-  oval(c,'#101618a9',0,0,12,4);
+  if(state.worldContact){
+    // Tight, neutral, pixel-grid contact beneath the actual hero feet.
+    // No oversized gold disc or detached oval on stairs and uneven ground.
+    px(c,'#10161836',-5,-3,10,1);px(c,'#10161872',-7,-2,14,2);px(c,'#10161836',-5,0,10,1);
+  }else oval(c,'#101618a9',0,0,12,4);
   if(state.rage){
     const time=state.runTime??0;
     glow(c,'#ff6038',0,-17,36,.42);
@@ -724,7 +790,8 @@ export function drawHero(c,x,y,classId,state={}){
     c.strokeStyle=weapon.accent;c.lineWidth=1.4;c.beginPath();c.ellipse(0,1,15,6,0,-Math.PI/2,-Math.PI/2+charge*2*Math.PI);c.stroke();
   }
   // Use the same high-definition costume in the roster, inventory and expedition.
-  if(!renderHeroFrame(c,heroFrameAtlases,HERO_FRAME_ASSETS[classId],classId,state)){
+  const costume=state.obeliskUse?obeliskCostume(HERO_FRAME_ASSETS[classId],state.obeliskUse.cleansing):HERO_FRAME_ASSETS[classId];
+  if(!renderHeroFrame(c,heroFrameAtlases,costume,classId,state)){
     if(heroAtlas.image.naturalWidth){
       const index=Math.max(0,heroIndex.indexOf(classId));
       c.imageSmoothingEnabled=false;
@@ -837,11 +904,8 @@ function tree(c,x,y,seed,oak,russet){
   }
 }
 function flame(c,x,y,t,color='#ffc37b'){
-  const f=Math.floor(t*10)%4;
-  glow(c,color,x,y,29,.36);
-  px(c,'#a45740',x-4,y+1,8,3);px(c,'#eb8752',x-3,y-3-f%2,6,6);
-  px(c,color,x-2,y-5-f,4,7+f);px(c,'#fff0b4',x-1,y-1-f%2,2,3);
-  px(c,'#ffc984',x+3-f,y-9-f,1,1);
+  glow(c,color,x,y-5,22,.28+.04*Math.sin(t*6));
+  environmentFire(c,x,y+2,t,15,21);
 }
 function treasureSprite(c,index,x,y){
   if(!spoils.image.naturalWidth)return;
@@ -1137,7 +1201,7 @@ let thornBank;
 function prepareThornTrail(){
   if(thornBank||!nature.image.naturalWidth)return;
   const m=MAPS.forest,random=seeded(47810),items=[];
-  const put=(kind,x,y)=>items.push({kind,x,y,seed:Math.floor(random()*999)});
+  const put=(kind,x,y)=>{const seed=Math.floor(random()*999);if(!templeDecorClear('forest',x,y,kind))items.push({kind,x,y,seed});};
   for(let y=26;y<50;y++)for(let x=168;x<208;x++){
     if(m.tiles[y*m.width+x]!=='cliff')continue;
     const d=Math.abs(x+.5-188),a=x+.12+random()*.76,b=y+.12+random()*.76;
@@ -1164,7 +1228,7 @@ function prepareThornTrail(){
   items.sort((a,b)=>a.x+a.y-b.x-b.y);
   for(const item of items){
     const {x,y}=anchor(item.x,item.y);
-    nocturneProp(k,nature.image,item,x,y,0,glow,oval);
+    if(!drawHollowwoodProp(k,item,x,y,0,glow))nocturneProp(k,nature.image,item,x,y,0,glow,oval);
   }
   thornBank=img;
 }
@@ -1190,6 +1254,11 @@ function forestTrail(c,screen,onScreen,sorted,t){
   }
 }
 function drawProp(c,p,x,y,state,t,deferNames){
+  if(p.nativeBrazier){
+    glow(c,'#ffc27c',x,y-49,26,.27+.06*Math.sin(t*7+p.x));
+    environmentBrazier(c,x,y-43,t,25,p.x*.131+p.y*.071);
+    return;
+  }
   if(p.kind==='beacon'&&campHD(c,x,y,t+p.x*.41,state.zone,!!state.progress.campfires?.[p.id]))return;
   if(p.kind==='altar'){drawGreatBrazier(c,x,y,state.zone,t,state.progress.altar?1:0);return;}
   if(volcanic(state.zone)&&ashProp(c,p,x,y,state,t))return;
@@ -1198,6 +1267,7 @@ function drawProp(c,p,x,y,state,t,deferNames){
   if(p.kind==='sanctuaryGate'){drawSanctuaryGate(c,x,y,state,t);return;}
   const {kind,seed}=p;
   if(style==='moonlit'){
+    if(state.zone==='forest'&&drawHollowwoodProp(c,p,x,y,t,glow))return;
     const flip=(seed??0)%2===1&&kind!=='portal'&&kind!=='seal'&&kind!=='altar';
     if(nocturneProp(c,nature.image,p,x,y,t,glow,oval))return;
     if(isRuin(kind)&&groundedStone(c,kind,x,y,moonAtlas.image,seed??0,flip,t,p.id)){
@@ -1264,8 +1334,8 @@ function drawProp(c,p,x,y,state,t,deferNames){
   if(kind==='portal'){
     arch(c,x,y,t,p.id==='templedoor');
     if(p.id==='cavemouth'||p.id==='caveout'){
-      c.save();c.beginPath();[[x-15,y],[x-15,y-32],[x-11,y-41],[x,y-50],[x+11,y-41],[x+15,y-32],[x+15,y]].forEach(([px,py],i)=>i?c.lineTo(px,py):c.moveTo(px,py));c.closePath();c.clip();
-      caveVortex(c,x,y-25,17,26,t);c.restore();
+      const opening=[[-15,-3],[-15,-32],[-11,-41],[0,-50],[11,-41],[15,-32],[15,-3]].map(([u,v])=>[u/15,(v+26)/24]);
+      caveVortex(c,x,y-26,15,24,t,opening);
     }
   }
   else if(kind==='beacon'){
@@ -1559,6 +1629,7 @@ function terrainChunk(map,bx,by,progress){
       }
     }
     cc.drawImage(tile,Math.round((x-y)*TX-u)-18+2,Math.round((x+y+1)*TY-v)-9+2,36,20);
+    if(map.zone==='forest'&&style==='moonlit')drawHollowwoodTileDetail(cc,map,x,y,floor,Math.round((x-y)*TX-u)-18+2,Math.round((x+y+1)*TY-v)-9+2);
     const quay=(type==='saltstone'||type==='saltinlay'||type==='boardwalk')&&
       (map.tiles[y*map.width+x+1]==='water'||map.tiles[(y+1)*map.width+x]==='water');
     if(ashZone?ashMovingTiles.has(floor):quay||floor==='wall'||floor==='gate'||floor==='saltgate'||floor==='water'){
@@ -1612,7 +1683,7 @@ const sceneryBounds={
 export function createView(canvas) {
   const c=canvas.getContext('2d',{alpha:!mobileBudget});
   let logicalW=1,logicalH=1, stageView=null, frameKey='';
-  let cssWidth=1,cssHeight=1,viewportDirty=true,markerAt=-Infinity,viewportRevision=-1;
+  let cssWidth=1,cssHeight=1,viewportDirty=true,markerAt=-Infinity,viewportRevision=-1,cameraViewportRevision=-1;
   if(mobileBudget){
     if(globalThis.ResizeObserver)new ResizeObserver(()=>{viewportDirty=true;}).observe(canvas);
     window.addEventListener('resize',()=>{viewportDirty=true;});
@@ -1639,7 +1710,7 @@ export function createView(canvas) {
       }
     },53);
     const group=z<=3?0:z<=5?1:2;
-    stageView={map,x:shiftX,y:shiftY,w,h,dynamic,props:props.filter(p=>!nativeKinds[group].has(p.kind)||group===2||group===1&&tidalOverlays.has(p.kind))};
+    stageView={map,x:shiftX,y:shiftY,w,h,dynamic,props:props.filter(p=>!nativeKinds[group].has(p.kind)||group===2||group===1&&tidalOverlays.has(p.kind)||group===0&&p.kind==="lamp").map(p=>group===0&&p.kind==="lamp"?{...p,nativeBrazier:true}:p)};
     return stageView;
   }
   const reticle=document.getElementById('cursor-ring');
@@ -1661,6 +1732,8 @@ export function createView(canvas) {
   }
   const camera={u:0,v:0,zone:null};
   const guestMotion=new GuestMotion(),remotePlayout=new RemotePlayout();
+  const receiveBlessings=blessingReceipts();
+  let cleansingAge=cleansingClock();
   const tracks=new Map();let vignetteKey='',vignette;
   let climbing='';
   let renderedHero=null;
@@ -1704,15 +1777,15 @@ export function createView(canvas) {
   let lastTime=-1,visualTime=0,arrivalAt=-100;
   const touchViewport=globalThis.matchMedia?.('(pointer: coarse)');
   function fitViewport(force=false){
-    if(mobileBudget&&!force&&!viewportDirty&&logicalW>1&&viewportRevision===mobileQualityRevision())return;
-    viewportRevision=mobileQualityRevision();
+    if(mobileBudget&&!force&&!viewportDirty&&logicalW>1&&viewportRevision===mobileQualityRevision()&&cameraViewportRevision===cameraZoomRevision())return;
+    viewportRevision=mobileQualityRevision();cameraViewportRevision=cameraZoomRevision();
     viewportDirty=false;cssWidth=canvas.clientWidth;cssHeight=canvas.clientHeight;
     // Match the art's own pixel grid at normal zoom. CSS scales the final
     // composite once, so individual sprites don't shimmer during camera pans.
     const resolution=globalThis.__hfWide?Math.min(cssWidth/1760,cssHeight/970):cameraScale(cssWidth,cssHeight,touchViewport?.matches);
     const width=Math.round(cssWidth/resolution),height=Math.round(cssHeight/resolution);
     logicalW=canvas.hfWidth=Math.max(1,width);logicalH=canvas.hfHeight=Math.max(1,height);
-    const k=mobileBudget?mobileRenderScale():surfaceScale(false).world;
+    const k=mobileBudget?mobileRenderScale():mobileGraphics()==='performance'?1:surfaceScale(false).world;
     const pw=Math.max(1,Math.round(k*logicalW)),ph=Math.max(1,Math.round(k*logicalH));
     if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph;}
     c.setTransform(pw/logicalW,0,0,ph/logicalH,0,0);
@@ -1830,6 +1903,9 @@ export function createView(canvas) {
       if(prop.kind==='pine'||prop.kind==='oak'||prop.kind==='ashTree'){radius=76;height=48;}
       else if(prop.kind==='rock'||prop.kind==='obsidian'||prop.kind==='pillar'||prop.kind==='moonFallen'||prop.kind==='moonStatue'){radius=42;height=24;}
       else if(isRuin(prop.kind)||['house','fishHut','tideMill','ashHouse','lighthouse','smoker','wreck','sanctuaryGate'].includes(prop.kind)){radius=112;height=56;}
+      // Atlas-backed Hollowwood structures have their own precise foot contact.
+      // Do not stack the former 152/224px offset pool beneath them.
+      if(map.zone==='forest'&&usesHollowwoodProp(prop)){radius=0;height=0;}
       const px=(prop.x-prop.y)*TX+x,py=(prop.x+prop.y)*TY+y;
       if(radius&&px+radius>=0&&py+height>=0&&px-radius<=ink.canvas.width&&py-height<=ink.canvas.height){
         ink.drawImage(groundPool(darkness),px-radius*.7,py-height*.38,radius*2,height*2);
@@ -1892,6 +1968,7 @@ export function createView(canvas) {
     const kindleReady=Promise.all([preloadKindle(state.zone),stageEnemies(state.zone)]);
     const me=state.party.find(p=>p.id===state.me),map=MAPS[state.zone];
     if(!me||!map||!isCurrent())return;
+    cleansingAge=cleansingClock();
     stageView=null;frameKey='';tracks.clear();guestMotion.reset();remotePlayout.reset();groundView=null;warming=null;lastTime=-1;
     fitViewport(true);
     const w=logicalW,h=logicalH,queue=[],props=[];
@@ -2032,17 +2109,18 @@ export function createView(canvas) {
         diamond(c,type==='gate'?'#7e6c57':'#666774',p.x,p.y-height,TX,TY);
       }
     }
+    drawSceneryComposition(c,map,state,me,screen,onScreen);
     const sorted=[];
+    collectSceneryRemnants(map,me,screen,onScreen,sorted);
     if(zone==='forest'||zone==='coast'||zone==='cinder'){
       const door=REGIONS[zone].props.find(p=>p.kind==='portal'&&templeGate(p.id));
       const pos=ground(door.x,door.y);
       const gate=templeGate(door.id);
-      if(onScreen(pos,1510,1200,605))templeSurround(c,gate,pos.x,pos.y,t,glow);
+      if(onScreen(pos,1510,1200,605))templeSurround(c,gate,pos.x,pos.y,t,glow,map);
       // The portal can enter the viewport long before the ground chunk
       // containing its interaction point. Schedule the landmark only once.
       if(onScreen(pos,452,704,89)){
         sorted.push({prop:door,p:pos,d:door.x+door.y-1.5});
-        if(!globalThis.hfNativeWorld&&onScreen(pos,380,72,83))oval(c,'#0a0a1577',pos.x,pos.y+9,323,54);
       }
     }
     if(zone==='forest')forestTrail(c,ground,onScreen,sorted,t);
@@ -2053,7 +2131,9 @@ export function createView(canvas) {
       const p=screen(prop.x,prop.y);
       const bounds=sceneryBounds[prop.kind];
       if(prop.kind==='portal'&&templeGate(prop.id))continue;
-      const visible=bounds?onScreen(p,bounds[0],bounds[1],bounds[2]):onScreen(p,prop.grand?480:prop.kind==='sanctuaryGate'?280:150);
+      // A sacred beam remains visible as its stone approaches from below.
+      const beam=prop.kind==='offering'&&!prop.cursed&&!state.claimedShrines?.includes(prop.id);
+      const visible=bounds?onScreen(p,bounds[0],beam?obeliskReach:bounds[1],bounds[2]):onScreen(p,prop.grand?480:prop.kind==='sanctuaryGate'?280:150);
       if(visible)sorted.push({prop,p,d:prop.x+prop.y});
       if(prop.kind==='offering'){
         if(visible)drawShrineGround(c,p.x,p.y,prop,state.claimedShrines?.includes(prop.id));
@@ -2064,7 +2144,7 @@ export function createView(canvas) {
       // sprite isn't. Cull each ground layer independently of depth sorting.
       if(ashZone&&onScreen(p,118,prop.kind==='ladder'&&prop.up?310:80,82))ashGround(c,prop,p.x,p.y,t,state.progress);
       if(marine&&(!globalThis.hfNativeWorld||!nativeKinds[1].has(prop.kind))&&onScreen(p,185,84,80))coastGround(c,prop,p.x,p.y,t);
-      if(!fast&&!ashZone&&style==='moonlit'&&prop.kind!=='seal'&&isRuin(prop.kind)&&onScreen(p,165)){
+      if(!fast&&!ashZone&&style==='moonlit'&&prop.kind!=='seal'&&isRuin(prop.kind)&&!isIndoorDoor(zone,prop)&&onScreen(p,165)&&!(zone==='forest'&&usesHollowwoodProp(prop))){
         const flip=(prop.seed??0)%2===1&&!['portal','seal','altar'].includes(prop.kind);
         ruinShadow(c,prop.kind,p.x,p.y,moonMaterials.image,moonAtlas.image,prop.seed??0,flip);
 
@@ -2073,7 +2153,7 @@ export function createView(canvas) {
         const radius=prop.kind==='beacon'?62:38;
         const light='#ffc875';
         if(!fast&&onScreen(p,radius+2))glow(c,light,p.x,p.y-1,radius,.19+.025*Math.sin(t*3+prop.x));
-      }else if((prop.kind==='pine'||prop.kind==='oak')&&onScreen(p,47,12,26)){
+      }else if((prop.kind==='pine'||prop.kind==='oak')&&onScreen(p,47,12,26)&&!(zone==='forest'&&usesHollowwoodProp(prop))){
         if(!fast)drawCanopyShadow(c,p.x,p.y);
       }
     }
@@ -2174,6 +2254,7 @@ export function createView(canvas) {
     const lootLabels=[],labels=[],heroPoints=party.filter(hero=>hero.connected).map(hero=>screen(hero.x,hero.y));
     for(const item of sorted){
       const {p,ent,prop,enemy,drop}=item;
+      if(item.sceneryRemnant){drawSceneryRemnant(c,map,item.sceneryRemnant,p,(g,x,y,variant,flip,kind)=>groundedStone(g,kind,x,y,moonAtlas.image,variant,flip));continue;}
       if(item.grave){drawGraveSprite(c,item,t,heroPoints,fxDensity);continue;}
       if(item.crossing){
         c.save();
@@ -2231,12 +2312,13 @@ export function createView(canvas) {
                 [162,84,'fern'],[186,91,'pine'],[221,80,'rock']
               ]){
                 const item={kind,seed:u+228,x:188+u/34+v/18,y:24-u/34+v/18};
-                nocturneProp(c,nature.image,item,Math.round(p.x+u),Math.round(p.y+v),t,glow,oval);
+                if(templeDecorClear('forest',item.x,item.y,item.kind))continue;
+                if(!drawHollowwoodProp(c,item,Math.round(p.x+u),Math.round(p.y+v),t,glow))nocturneProp(c,nature.image,item,Math.round(p.x+u),Math.round(p.y+v),t,glow,oval);
               }
             }
             c.globalAlpha=1;
             if(distance(prop,me)<18&&!templeOpen(state.progress)){
-              labels.push({text:prop.name+' Ã‚Â· Sealed',x:p.x,y:Math.max(15,p.y-279),color:'#ffdf99',size:11});
+              labels.push({text:prop.name+' · Sealed',x:p.x,y:Math.max(15,p.y-279),color:'#ffdf99',size:11});
             }
             continue;
           }
@@ -2247,16 +2329,24 @@ export function createView(canvas) {
         if(prop.kind==='offering'){
           const spent=state.claimedShrines?.includes(prop.id);
           if(foreground)c.globalAlpha=.48;
-          drawShrine(c,p.x,p.y,prop,t,spent);
+          const release=spent&&state.effects.find(f=>f.obelisk===prop.id&&f.owner===state.me);
+          const releaseAge=spent&&prop.cursed?cleansingAge(state,prop.id,release,visualTime):
+            release?Math.max(0,visualTime-release.at):2;
+          // Give the rising light clearance above the point of the stone.
+          const clearance=release&&!prop.cursed?40*Math.max(0,Math.min(1,releaseAge*3,(1.32-releaseAge)*3)):0;
+          drawShrine(c,p.x,p.y,prop,t,spent,true,releaseAge);
           c.globalAlpha=1;
           if(distance(prop,me)<8)labels.push({
-            text:prop.name+(spent?' Ã‚Â· Spent':prop.cursed?' Ã‚Â· Cursed':''),x:p.x,y:p.y-115,
+            text:obeliskTitle(prop.name)+(spent?(prop.cursed?' · Cleansed':' · Spent'):prop.cursed?' · Cursed':''),x:p.x,y:p.y-clearance-(spent&&prop.cursed?115-70*Math.max(0,Math.min(1,(releaseAge-1.27)*1.95)):115),
             color:spent?'#c1bfbd':prop.cursed?'#ff9db2':'#ffedb4',size:11
           });
           continue;
         }
-        drawProp(c,prop,p.x,p.y,state,t,deferNames);
-        if(prop.kind==='portal'&&!cavePortal)drawReturnPortal(c,zone,p.x,p.y,t,glow);
+        if(isIndoorDoor(zone,prop))drawInteriorDoor(c,zone,p.x,p.y,t,moonAtlas.image);
+        else{
+          drawProp(c,prop,p.x,p.y,state,t,deferNames);
+          if(prop.kind==='portal'&&!cavePortal)drawReturnPortal(c,zone,p.x,p.y,t,glow,style==='moonlit',prop.seed??0);
+        }
         c.globalAlpha=1;
         if(cavePortal&&distance(prop,me)<23){
           labels.push({text:prop.id==='cavemouth'?'Underroot Cave':'Return to Hollowwood',x:p.x,y:p.y-(style==='moonlit'?86:72),color:'#c3f5ff',size:12});
@@ -2348,16 +2438,19 @@ export function createView(canvas) {
           const barColor=ent.guardian?.color??grade?.color??'#bd6c62';
           px(c,'#1e1a20',p.x-width/2,p.y-hh,width,4);
           px(c,barColor,p.x-width/2+1,p.y-hh+1,(width-2)*ent.hp/ent.maxHp,2);
+          if(aimTarget&&distance(ent,aimTarget)<1.15){
+            const cast=ent.cast,form=cast?.fan||cast?.waves||['wisp','spider','siren','medusa','censor','firemoth','pyre'].includes(ent.kind)?'Projectile':cast?.marks?.length?'Area':'Contact';
+            labels.push({text:typeLabel(hostileDamageProfile(ent,{damageForm:form}),{includeForm:false}),x:p.x,y:p.y-hh-19,color:'#ddd5c3'});
+          }
           if(ent.guardian)labels.push({text:ent.guardian.name,x:p.x,y:p.y-hh-5,color:barColor});
           else if(ent.elite)gem(c,'#f5b77c',p.x,p.y-hh-5,2);
         }
       }else{
         const local=ent.id===state.me;
-        if(local&&!ent.traverse)oval(c,'#d8ae6857',p.x,p.y+1,13,5);
         const facing=ent.rolling?ent.dashFacing??ent.facing:ent.facing;
         const aimSide=Math.cos(facing)-Math.sin(facing)>=0?1:-1;
         const moving=ent.motion>.15&&!ent.rolling&&!ent.charging&&state.time-(ent.poseAt??-10)>.3;
-        const pose={...ent,fxDensity,side:moving?(ent.moveSide??aimSide):aimSide,runTime:visualTime};
+        const pose={...ent,worldContact:true,fxDensity,side:moving?(ent.moveSide??aimSide):aimSide,runTime:visualTime};
         if(ent.classId==='ranger'&&!ent.down&&!ent.rolling){
           const star=state.effects.find(f=>f.hero===ent.id&&f.attack==='ranger:ultimate'&&visualTime-f.at<f.draw+.16);
           if(star)Object.assign(pose,{poseAction:'ultimate',poseAt:star.at,charging:false,facing:star.direction,
@@ -2371,12 +2464,17 @@ export function createView(canvas) {
         if(ent.landing&&visualTime>=ent.landing.end)landingDust(c,screen(ent.landing.tx,ent.landing.ty),visualTime-ent.landing.end);
         if(ent.armorSet&&!ent.down)armorGlow(c,pose,p,visualTime,fxDensity);
         motionFX(c,pose,p,visualTime,fxDensity);
+        const event=state.effects.find(f=>f.obelisk&&f.owner===ent.id);
+        const use=event&&usePose(pose,event,visualTime,screen,p,tracks.get(ent.id));
+        if(use)Object.assign(pose,{side:use.side,obeliskUse:use,poseAction:'interact',poseAt:pose.runTime-use.u*.36});
         drawHero(c,p.x,p.y,ent.classId,pose);
+        if(use)useLight(c,p,use);
         if(ent.afflictions&&!ent.down)drawAfflictions(c,ent,p,visualTime,53,fxDensity,local);
         if(ent.cardShield){c.save();const cx=p.x,cy=p.y-24,rx=29,ry=35+Math.sin(t*3)*1.2,g=c.createRadialGradient(cx-7,cy-10,2,cx,cy,39);g.addColorStop(0,'rgba(213,244,255,.10)');g.addColorStop(.7,'rgba(115,203,255,.12)');g.addColorStop(1,'rgba(149,225,255,.30)');c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fillStyle=g;c.fill();c.strokeStyle='#bcefff';c.lineWidth=1.7;c.shadowColor='#6de5ff';c.shadowBlur=9;c.stroke();c.restore();if(!local)labels.push({text:'Choosing card',x:cx,y:cy-ry-12,color:'#baecff'});}
         if(!local||ent.down)labels.push({text:ent.down?'Fallen Ã‚Â· '+ent.name:ent.name,x:p.x,y:p.y-(ent.down?23:ent.classId==='hexer'?58:53),color:ent.down?'#f39a84':CLASSES[ent.classId].color});
       }
     }
+    receiveBlessings(c,state,party,screen,visualTime);
     const volley=state.zone==='temple'&&state.shots.length?state.enemies.find(e=>e.kind==='boss')?.cast:null;
     for(const shot of state.shots){
       if(networkGuest&&!onScreen(screen(shot.x,shot.y),100)){tracks.delete('shot:'+shot.id);tracks.delete(shot.id);continue;}
@@ -2407,6 +2505,7 @@ export function createView(canvas) {
     for(const e of state.enemies)if(e.abilityCurse&&onScreen(screen(e.x,e.y),40))drawCurseMark(c,screen(e.x,e.y),e,state.time);
     if(visualTime-arrivalAt<.85)drawArrival(c,zone,w*.5,h*.51,visualTime-arrivalAt,glow);
     for(const f of state.effects){
+      if(f.obelisk)continue; // Replaced by the world-anchored release at the stone.
       const age=visualTime-f.at-(f.delay??0),p=screen(f.x,f.y);
       if(f.kind==='setTechnique'){
         // A long-range attack can cross the viewport with its owner offscreen.
@@ -2751,12 +2850,12 @@ export function drawMap(canvas,state,large=false){
       const spent=state.claimedShrines?.includes(point.id);
       const color=spent?'#79827e':point.color;
       c.save();c.translate(Math.round(x),Math.round(y));if(!large)c.scale(.7,.7);
-      c.fillStyle='#080916';c.fillRect(-6,-7,12,13);
-      c.fillStyle=color;c.fillRect(-6,4,12,2);c.fillRect(-4,1,8,2);
-      gem(c,color,0,-3,4);
-      if(point.cursed&&!spent){c.fillStyle='#62081e';c.fillRect(-1,-5,2,4);}
+      c.fillStyle='#080916';c.fillRect(-5,-5,10,11);c.fillRect(-3,-8,6,4);c.fillRect(-7,3,14,5);
+      c.fillStyle=color;c.fillRect(-3,-4,6,8);c.fillRect(-2,-6,4,3);c.fillRect(-1,-7,2,2);c.fillRect(-5,5,10,2);
+      c.fillStyle='#101326';c.fillRect(-1,-2,2,4);
+      if(point.cursed&&!spent){c.fillStyle='#62081e';c.fillRect(-3,-1,6,2);c.fillStyle='#fff1dc';c.fillRect(-1,-1,2,2);}
       c.restore();
-      if(large&&!spent)deferredLabels.push([point.cursed?'Cursed shrine':'Shrine',x,y,-10]);
+      if(large&&!spent)deferredLabels.push([point.cursed?'Cursed Obelisk':'Obelisk',x,y,-10]);
       continue;
     }
     if(ashZone&&point.kind==='valve'){

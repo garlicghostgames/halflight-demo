@@ -1,6 +1,7 @@
-import {restorationGate} from './temple-gates.js?build=portfolio-demo-ornate-129';
-import {drawGreatBrazier} from './great-brazier.js?build=portfolio-demo-ornate-129';
-import {createRestorationLandscape} from './restoration-landscape.js?build=portfolio-demo-ornate-129';
+import {MAPS} from './world.js?build=portfolio-demo-moonlit-133';
+import {restorationGate} from './temple-gates.js?build=portfolio-demo-moonlit-133';
+import {drawGreatBrazier} from './great-brazier.js?build=portfolio-demo-moonlit-133';
+import {createRestorationLandscape} from './restoration-landscape.js?build=portfolio-demo-moonlit-133';
 
 const chapters=[
   ['temple','Temple of Thorns','Hollowwood','hollowwood-banner.webp','#ffe18b','#88f6af'],
@@ -26,7 +27,7 @@ function caption(c,w,h,label,y,alpha,size){
 }
 
 // A close shot of the same brazier used in the room, framed by the party.
-import {kindle as kindleHD} from './ue-kindle.js?build=portfolio-demo-ornate-129';
+import {kindle as kindleHD} from './ue-kindle.js?build=portfolio-demo-moonlit-133';
 function kindle(c,w,h,t,theme,image,heroes,drawHero){
   if(kindleHD(c,w,h,t,theme,image,heroes,drawHero))return;
   const [zone,title,, ,gold,accent]=theme;
@@ -39,7 +40,7 @@ function kindle(c,w,h,t,theme,image,heroes,drawHero){
   }
   const facadeScale=h/133*(1.03+t*.011);
   c.save();c.translate(w*.72,h*.72);c.scale(facadeScale,facadeScale);
-  restorationGate(c,chapters.indexOf(theme)+1);
+  restorationGate(c,chapters.indexOf(theme)+1,MAPS[['forest','coast','cinder'][chapters.indexOf(theme)]],t);
   c.restore();
   const dusk=c.createLinearGradient(0,0,0,h);
   dusk.addColorStop(0,'#040917b9');dusk.addColorStop(.52,ignite>.5?'#080c207c':'#060922ac');
@@ -116,7 +117,7 @@ export function createRestoration(packet,drawHero){
   let warmed=false;
   return function draw(c,w,h,t,reduced=false){
     c.save();c.imageSmoothingEnabled=false;
-    const local=reduced?Math.min(9.5,t*2):t;
+    const local=t;
     // Build the painted map under the opening fade, before ignition.
     if(!warmed){landscape(c,w,h,0);warmed=true;}
     if(local<4)kindle(c,w,h,reduced?2.0:local,theme,image,heroes,drawHero);

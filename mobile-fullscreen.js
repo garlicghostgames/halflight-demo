@@ -11,12 +11,12 @@ export function createMobileFullscreen({doc=document,nav=navigator,media=matchMe
  function refresh(){
   if(!button)return;
   const on=!!state(),available=!!request()&&!!exit();
-  button.hidden=!(touch.matches&&available)&&!on;
+  button.hidden=!available&&!on;
   button.textContent=on?'Exit fullscreen':'Enter fullscreen';
   button.setAttribute('aria-pressed',String(on));
  }
  function activate(event,automatic=false){
-  if(!event?.isTrusted||nav.userActivation?.isActive===false||(!touch.matches&&!state()))return false;
+  if(!event?.isTrusted||nav.userActivation?.isActive===false||(automatic&&!touch.matches))return false;
   if(automatic&&(attempted||state()))return false;
   const on=!!state(),action=on?exit():request();
   if(!action||!on&&!exit())return false;

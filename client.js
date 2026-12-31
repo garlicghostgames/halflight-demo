@@ -1,9 +1,12 @@
+import {classTypeLabel,hostileDamageProfile,typeLabel} from './damage-types.js?build=portfolio-demo-moonlit-133';
+import {obeliskTitle} from './shrine-art.js?build=portfolio-demo-moonlit-133';
 import {installMenuFeedback} from './menu-feedback.js';
-import {installMobileNative} from './mobile-native.js?build=portfolio-demo-ornate-129';
-import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot} from './run-save.js?build=portfolio-demo-ornate-129';
-import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-ornate-129';
+import {installMobileNative} from './mobile-native.js?build=portfolio-demo-moonlit-133';
+import {encodeRunSave,decodeRunSave,readRunSlot,writeRunSlot,consumeRunSlot,bossSaveLocked} from './run-save.js?build=portfolio-demo-moonlit-133';
+import {TEMPLE_RESTORATION_SECONDS} from './chapter-clock.js?build=portfolio-demo-moonlit-133';
+import {useMobileBudget,renderDeadline,mobileGraphics,setMobileGraphics,mobileRenderScale,observeMobilePerformance,mobileTargetHz} from './mobile-performance.js?build=portfolio-demo-moonlit-133';
 const mobileBudget=useMobileBudget();
-import './ue-glyphs.js?build=portfolio-demo-ornate-129';
+import './ue-glyphs.js?build=portfolio-demo-moonlit-133';
 // Legacy icons remain a fallback when an HD card atlas fails on the browser.
 document.addEventListener('error',ev=>{
  const img=ev.target;
@@ -14,52 +17,52 @@ document.addEventListener('error',ev=>{
  for(const [k,v] of Object.entries(values))img.setAttribute(k,v);
  img.setAttribute('href',cover);
 },true);
-import {syncStatusHUD} from './status-art.js?build=portfolio-demo-ornate-129';
-import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-ornate-129';
-import {createRestoration} from './restoration.js?build=portfolio-demo-ornate-129';
-import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-ornate-129';
-import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-ornate-129';
-import {titleScenes} from './title-scenes.js?build=portfolio-demo-ornate-129';
-import {createHUDCounter} from './hud-counters.js?build=portfolio-demo-ornate-129';
-import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-ornate-129';
-import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-ornate-129';
-import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-ornate-129';
-import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-ornate-129';
-import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-ornate-129';
-import {healingTarget} from './healing-target.js?build=portfolio-demo-ornate-129';
-import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-ornate-129';
-import {createSaveManager} from './save-ui.js?build=portfolio-demo-ornate-129';
-import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-ornate-129';
-import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-ornate-129';
-import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-ornate-129';
-import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-ornate-129';
-import { migrateStorage } from './branding.js?build=portfolio-demo-ornate-129';
-import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-ornate-129';
-import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-ornate-129';
+import {syncStatusHUD} from './status-art.js?build=portfolio-demo-moonlit-133';
+import {createShrinePanel} from './shrine-ui.js?build=portfolio-demo-moonlit-133';
+import {createRestoration} from './restoration.js?build=portfolio-demo-moonlit-133';
+import {mobileHUD,touchButton,thumbAim} from './mobile-hud.js?build=portfolio-demo-moonlit-133';
+import {createMobileFullscreen} from './mobile-fullscreen.js?build=portfolio-demo-moonlit-133';
+import {titleScenes} from './title-scenes.js?build=portfolio-demo-moonlit-133';
+import {createHUDCounter,updatePlayerHealthHUD} from './hud-counters.js?build=portfolio-demo-moonlit-133';
+import {screenToWorldInput} from './isometric-movement.js?build=portfolio-demo-moonlit-133';
+import {inSalvageRange,stepCloser} from './gear-comparison.js?build=portfolio-demo-moonlit-133';
+import {groundLootFocus,createGroundLootTooltip} from './ground-loot-preview.js?build=portfolio-demo-moonlit-133';
+import {pinnedObjective,pinObjective,nearestObjective,mapSiteAt} from './poi-markers.js?build=portfolio-demo-moonlit-133';
+import {sealMapStatus,SEAL_MARKER_STYLES} from './map-seal-marker.js?build=portfolio-demo-moonlit-133';
+import {healingTarget} from './healing-target.js?build=portfolio-demo-moonlit-133';
+import {renderExpeditionResults} from './results-ui.js?build=portfolio-demo-moonlit-133';
+import {createSaveManager} from './save-ui.js?build=portfolio-demo-moonlit-133';
+import {cursorStep,analogScrollDelta,frontTabIndex} from './menu-cursor.js?build=portfolio-demo-moonlit-133';
+import {setupMenuLayout} from './menu-layout.js?build=portfolio-demo-moonlit-133';
+import {showShardSpend} from './purchase-feedback.js?build=portfolio-demo-moonlit-133';
+import {DIFFICULTIES,difficultyFor,normalizeDifficulty,chapterUnlocked,chapterRequirement,DIFFICULTY_PROGRESS_KEY,difficultyUnlocked,difficultyCleared,difficultyRequirement,readDifficultyProgress,updateDifficultyProgress} from './difficulty.js?build=portfolio-demo-moonlit-133';
+import { migrateStorage } from './branding.js?build=portfolio-demo-moonlit-133';
+import {gameApiUrl} from './runtime-url.js?build=portfolio-demo-moonlit-133';
+import { validatePlayerName,safeDisplayName } from './player-name.js?build=portfolio-demo-moonlit-133';
 import { drawCampaignArt } from './demo-absent.js';
-import { drawBindings } from './controller-map.js?build=portfolio-demo-ornate-129';
-import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-ornate-129';
-import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-ornate-129';
-import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-ornate-129';
-import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-ornate-129';
-import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-ornate-129';
-import * as art from './art.js?build=portfolio-demo-ornate-129';
-import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-ornate-129';
-import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-ornate-129';
-import { itemIcon } from './item-art.js?build=portfolio-demo-ornate-129';
-import { weaponFor } from './weapons.js?build=portfolio-demo-ornate-129';
-import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-ornate-129';
-import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-ornate-129';
-import { setScoreScene } from './music.js?build=portfolio-demo-ornate-129';
-import { scoreScene } from './score.js?build=portfolio-demo-ornate-129';
-import { bossRead } from './morcant.js?build=portfolio-demo-ornate-129';
-import { floorName } from './arena.js?build=portfolio-demo-ornate-129';
+import { drawBindings } from './controller-map.js?build=portfolio-demo-moonlit-133';
+import { unlockAt, available, milestones, dodges } from './progression.js?build=portfolio-demo-moonlit-133';
+import { createCombatMixer } from './combat-sound.js?build=portfolio-demo-moonlit-133';
+import { CombatTimeline, combatPaused } from './combat-timeline.js?build=portfolio-demo-moonlit-133';
+import { createCasts, autoAttackReady } from './input.js?build=portfolio-demo-moonlit-133';
+import { CLASSES, RARITIES, REGIONS, TEMPLES, ENEMIES, distance } from './world.js?build=portfolio-demo-moonlit-133';
+import * as art from './art.js?build=portfolio-demo-moonlit-133';
+import {abilityImage,rosterLoops} from './ability-loops.js?build=portfolio-demo-moonlit-133';
+import { createInventory, abilityRows } from './inventory.js?build=portfolio-demo-moonlit-133';
+import { itemIcon } from './item-art.js?build=portfolio-demo-moonlit-133';
+import { weaponFor } from './weapons.js?build=portfolio-demo-moonlit-133';
+import { CONTROL_VERSION,CONTROL_ACTIONS, PACK_ACTIONS, CONTROL_GROUPS, MOVE_ACTIONS, AIM_ACTIONS, assignControl, capturePadTokens, padFamily, controlLabel as labelFor, defaultControls, desktopValues, eventKey, loadControls, padValues, screenVector } from './input.js?build=portfolio-demo-moonlit-133';
+import { BrowserHostTransport } from './browser-host.js?build=portfolio-demo-moonlit-133';
+import { setScoreScene } from './music.js?build=portfolio-demo-moonlit-133';
+import { scoreScene } from './score.js?build=portfolio-demo-moonlit-133';
+import { bossRead } from './morcant.js?build=portfolio-demo-moonlit-133';
+import { floorName } from './arena.js?build=portfolio-demo-moonlit-133';
 import { saintRead } from './demo-absent.js';
-import { widowRead } from './coast-combat.js?build=portfolio-demo-ornate-129';
-import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-ornate-129';
-import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-ornate-129';
-import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-ornate-129';
-import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-ornate-129';
+import { widowRead } from './coast-combat.js?build=portfolio-demo-moonlit-133';
+import {renderUpgradeCard,renderUpgradeBuild,renderCardCatalog} from './upgrade-card-ui.js?build=portfolio-demo-moonlit-133';
+import {CLASS_PROGRESS_KEY,readClassProgress,classUnlocked,tokenBalance,spendClassToken,completeFromSnapshot,updateClassProgress,chapterClassClears,REWARD_CHAPTERS} from './class-unlocks.js?build=portfolio-demo-moonlit-133';
+import {META_PROFILE_KEY,readMetaProfile,buyPermanent,buyAbilityUnlock,claimMetaReward,rewardBreakdown,metaRewardSummary,pendingMetaReward,updateMetaProfile} from './meta-progression.js?build=portfolio-demo-moonlit-133';
+import {renderPermanentMenu} from './meta-ui.js?build=portfolio-demo-moonlit-133';
 
 const { createView, drawHero, drawMap, mapPoints }=art;
 
@@ -350,6 +353,7 @@ function getNetworkInfo(){
   return networkInfo;
 }
 function command(kind,extra={}){
+  if((kind==='cycleAgain'||kind==='cycleQuit')&&(finale||state?.restorationRemaining>0))return Promise.reject(new Error('The temple light is still being restored.'));
   if(state?.runId&&!['start','setup','leave'].includes(kind))extra={runId:state.runId,...extra};
   if(events instanceof BrowserHostTransport)return events.command(kind,extra);
   return api('action',{code:session?.code,token:session?.token,kind,...extra});
@@ -365,7 +369,7 @@ async function connect(){
   const info=await getNetworkInfo();
   if(selected!==session)return;
   if(info.browserHost){
-    const engine=await import('./simulation.js?build=portfolio-demo-ornate-129');
+    const engine=await import('./simulation.js?build=portfolio-demo-moonlit-133');
     if(selected!==session)return;
     events=new BrowserHostTransport({
       session:selected,request:api,engine,unrealLoadout:metaProfile.unlockedAbilityCards??[],unrealRanks:metaProfile.ranks,waitForLevel:true,onLevelStart:room=>beginLevelLoad(chapterIndex(room)),
@@ -411,39 +415,48 @@ async function connect(){
 const shrinePanel=createShrinePanel({command,stopInput});
 let cycleSending=false,cycleQuitTimer=0,finale=null;
 const restorationDialog=$('restoration');
-function endRestoration(){
-  if(!finale)return;
+function endRestoration(force=false){
+  if(!finale)return false;
+  if(!force&&((performance.now()-finale.start)/1000<TEMPLE_RESTORATION_SECONDS||state?.restorationRemaining>0))return false;
   const playing=finale;finale=null;
   playing.stop?.();
   if(restorationDialog.open)restorationDialog.close();
-  $('cycle-again')?.focus({preventScroll:true});
+  if(!force){if(state?.completed)updateCycleVote(state);$('cycle-again')?.focus({preventScroll:true});}
+  return true;
 }
-$('skip-restoration').onclick=endRestoration;
-restorationDialog.addEventListener('cancel',event=>{event.preventDefault();endRestoration();});
+$('restoration-leave').onclick=requestLeave;
+restorationDialog.addEventListener('cancel',event=>event.preventDefault());
+restorationDialog.addEventListener('close',()=>{
+  if(finale&&state?.runId===finale.runId&&!restorationDialog.open)restorationDialog.showModal();
+});
 function beginRestoration(packet){
+  const canvas=$('restoration-scene'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  finale={draw:null,canvas,reduced,ctx:canvas.getContext('2d'),start:performance.now(),runId:packet.runId,failed:false};
+  if(!restorationDialog.open)restorationDialog.showModal();
+  show('save-run-exit',false);
+  canvas.tabIndex=-1;canvas.focus({preventScroll:true});if(state?.completed)updateCycleVote(state);
   try{
-    const canvas=$('restoration-scene'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const draw=createRestoration(packet,drawHero);
-    finale={draw,canvas,reduced,ctx:canvas.getContext('2d'),start:performance.now(),runId:packet.runId};
-    restorationDialog.showModal();
+    finale.draw=createRestoration(packet,drawHero);
     if(!muted&&sound?.state==='running'&&!document.hidden)finale.stop=combat?.restoration(packet.chapter);
     renderRestoration(finale.start);
-  }catch(error){console.warn('Restoration unavailable',error);endRestoration();}
+  }catch(error){console.warn('Restoration unavailable',error);if(finale)finale.failed=true;}
 }
 function renderRestoration(now){
-  const {start,canvas,ctx,draw,reduced,runId}=finale;
+  const {start,canvas,ctx,draw,reduced,runId,failed}=finale;
   const t=(now-start)/1000;
-  if(!state||state.runId!==runId||t>=(reduced?4.75:9.5)){endRestoration();return;}
+  if(!state||state.runId!==runId){endRestoration(true);return;}
+  if(t>=TEMPLE_RESTORATION_SECONDS){if(endRestoration())return;}
+  if(failed||!ctx||!draw)return;
   try{
     const ratio=Math.min(1,1080/Math.max(innerWidth,innerHeight));
     const w=Math.max(1,Math.round(innerWidth*ratio)),h=Math.max(1,Math.round(innerHeight*ratio));
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
-    draw(ctx,w,h,t,reduced);
-  }catch(error){console.warn('Restoration interrupted',error);endRestoration();}
+    draw(ctx,w,h,Math.min(TEMPLE_RESTORATION_SECONDS,t),reduced);
+  }catch(error){console.warn('Restoration interrupted',error);if(finale)finale.failed=true;}
 }
 function resetSession({preserveRun=false}={}){
   shrinePanel.close();
-  endRestoration();
+  endRestoration(true);
   endLevelLoad();
   view.resetGuestMotion();
   combatTimeline.reset(combat,sound);
@@ -632,7 +645,9 @@ function previewClass(id){
     const text=key==='roll'?'Roll in your movement direction. Evade hits for 0.38s.':
      key==='aftershock'?'Dodging leaves a rune that bursts after 0.55s, damaging and slowing foes.':
      briefMoves[id]?.[key]??row[4];
-    copy.append(label,name,create('p',null,text));
+    const tags=classTypeLabel(id,key,weapon,false);
+    const labeled=tags&&!text.startsWith(tags)?tags+' | '+text:text;
+    copy.append(label,name,create('p',null,labeled));
     const hint={attack:'Tap to strike',charge:'Hold '+weapon.chargeTime+'s, release',roll:'1.12s cooldown',dodgeAbility:'On dodge',skill:role.cooldown+'s cooldown',ultimate:'25s cooldown'}[key];
     if(hint){
       const trigger=create('kbd');trigger.dataset.trigger=key==='dodgeAbility'?'roll':key;
@@ -885,7 +900,7 @@ async function startSolo(event){
  pending=true;updateSoloStart();frontError.textContent='';unlockSound();mobileFullscreen.enter(event);
  try{const load=beginLevelLoad(selectedChapter);await load.painted;
  await metaQueue;await difficultyQueue;if(levelLoad!==load)return;
- metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-ornate-129');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
+ metaProfile=readMetaProfile(localStorage);const engine=await import('./simulation.js?build=portfolio-demo-moonlit-133');session={id:crypto.randomUUID(),solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});events.startSolo({classId:selectedClass,chapter:selectedChapter+1,difficulty:chapterDifficulties[selectedChapter],metaRanks:metaProfile.ranks,unlockedAbilityCards:metaProfile.unlockedAbilityCards,difficultyProgress});}
  catch(error){resetSession();frontError.textContent='Could not start solo: '+error.message;}
  finally{pending=false;updateSoloStart();refreshMetaUI();}
 }
@@ -912,8 +927,9 @@ $('discard-expedition').onclick=async()=>{
  catch(error){frontError.textContent=error.message;}
  finally{runSlotBusy=false;displaySavedRun();}
 };
+const canSaveRun=()=>!!state&&!finale&&!bossSaveLocked(events?.run)&&!!events?.run&&events.run.partySize===1&&events.run.players.size===1&&!events.run.completed&&!events.run.wipe&&!events.run.cycleVote&&!events.run.campfireVote&&session?.solo===true&&events instanceof BrowserHostTransport&&events.solo===true&&!state?.completed&&!state?.wipe&&!savedRun&&runSlotLoaded&&!levelLoad&&!events.levelGate;
 $('save-run-exit').onclick=async()=>{
- if(runSlotBusy||!runSlotLoaded||savedRun||session?.solo!==true||!(events instanceof BrowserHostTransport)||events.solo!==true||!state||state.completed||state.wipe||levelLoad||events.levelGate)return;
+ if(runSlotBusy||!canSaveRun())return;
  const host=events;runSlotBusy=true;stopInput(true);host.suspended=true;
  $('save-run-exit').disabled=true;$('leave-run').disabled=true;$('close-help').disabled=true;show('run-save-status',true);setText('run-save-status','Saving expedition…');
  let committed=false;
@@ -934,7 +950,7 @@ $('resume-expedition').onclick=async event=>{
   const {run,ownerId}=decodeRunSave(savedRun,{kind:runSlotKind});
   const load=beginLevelLoad(run.chapter-1);await load.painted;await Promise.all([metaQueue,difficultyQueue,classProgressQueue]);
   if(levelLoad!==load)throw new Error('Loading interrupted.');
-  const engine=await import('./simulation.js?build=portfolio-demo-ornate-129');
+  const engine=await import('./simulation.js?build=portfolio-demo-moonlit-133');
   session={id:ownerId,solo:true};events=new BrowserHostTransport({session,engine,waitForLevel:true,request:()=>Promise.reject(new Error('Solo is local.')),onState:acceptRun,onStatus:()=>{},onLobby:()=>{},onEnded:()=>resetSession()});
   events.suspended=true;events.resumeSolo(run);
   const host=events;host.sendSnapshots(performance.now(),true);
@@ -1074,8 +1090,8 @@ $('lobby-action').onclick=async()=>{
 $('leave-lobby').onclick=()=>setLobbyExit($('selection-leave-confirm').hidden,true);
 $('host-ready').onclick=()=>void toggleLobbyReady();
 async function toggleLobbyReady(){if(!lobby||readyPending||classChangePending||!selectedClass||!classUnlocked(classProgress,selectedClass))return;readyPending=true;try{const result=await command('setup',{classId:selectedClass,ready:!lobby.players.find(p=>p.id===lobby.id)?.ready});if(result.lobby)drawLobby(result.lobby);}catch(error){sessionText(error.message);}finally{readyPending=false;if(lobby)drawLobby(lobby);updateClassCards();}}
-function requestLeave(){if(runSlotBusy||!state||$('leave-confirm-dialog').open)return;setText('leave-confirm-party',state.party.filter(p=>p.connected).length>1?'Other party members keep playing.':'Your solo expedition stays paused while you decide.');$('leave-confirm-dialog').showModal();stopInput();$('leave-stay').focus({preventScroll:true});}
-function cancelLeave(){if($('leave-confirm-dialog').open)$('leave-confirm-dialog').close();stopInput();if(controls.open)$('leave-run').focus({preventScroll:true});else $('outcome-actions').querySelector('button')?.focus({preventScroll:true});}
+function requestLeave(){if(runSlotBusy||!state||$('leave-confirm-dialog').open)return;setText('leave-confirm-party',finale?'The temple restoration continues until you leave or return.':state.party.filter(p=>p.connected).length>1?'Other party members keep playing.':'Your solo expedition stays paused while you decide.');$('leave-confirm-dialog').showModal();stopInput();$('leave-stay').focus({preventScroll:true});}
+function cancelLeave(){if($('leave-confirm-dialog').open)$('leave-confirm-dialog').close();stopInput();if(finale)finale.canvas.focus({preventScroll:true});else if(controls.open)$('leave-run').focus({preventScroll:true});else $('outcome-actions').querySelector('button')?.focus({preventScroll:true});}
 $('leave-run').onclick=requestLeave;
 $('leave-stay').onclick=cancelLeave;
 $('leave-confirm').onclick=()=>{ $('leave-confirm-dialog').close();void leave(); };
@@ -1125,7 +1141,7 @@ function unlockSound(){
   if(sound.state==='suspended'&&!combatTimeline.suspended)sound.resume().catch(()=>{});
 }
 let menuAudio=null;
-const menuFeedback=installMenuFeedback({getContext:()=>{if(!menuAudio){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;menuAudio=new Audio({latencyHint:'interactive'})}return menuAudio},volume:()=>muted?0:effectsVolume/100,inputDevice:()=>device,activePanel:()=>activePanel()});
+const menuFeedback=installMenuFeedback({getContext:()=>{if(!menuAudio){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return null;menuAudio=new Audio({latencyHint:'interactive'})}return menuAudio},volume:()=>muted?0:effectsVolume/100,inputDevice:()=>device,activePanel:()=>activePanel(),canPlay:()=>!document.body.hasAttribute('data-loading')&&!capture&&!levelLoad&&!finale&&performance.now()>=ignoreClickUntil});
 const timeText=t=>{
   const seconds=Math.max(0,Math.floor(t??0)),minutes=Math.floor(seconds/60);
   return minutes+':'+String(seconds%60).padStart(2,'0');
@@ -1315,7 +1331,7 @@ function revivePrompt(near){
 function interactionText(near){
   if(!near)return '';
   if(near.requiredPOIs?.length)return 'Clear '+near.requiredPOIs.map(p=>p.badge?p.badge+' '+p.name:p.name).join(' + ');
-  if(near.kind==='offering')return near.cursed?'Inspect cursed shrine':'Inspect shrine';
+  if(near.kind==='offering')return near.cursed?'Cleanse Cursed Obelisk':'Pray';
   if(near.kind==='shard')return 'Collect '+near.amount+' Lightshard'+(near.amount===1?'':'s')+' · Party share';
   if(near.kind==='loot'&&near.eligible===false)return near.name+' — '+CLASSES[near.classId]?.name+' only';
   if(near.kind==='loot'){
@@ -1585,7 +1601,7 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
   if(muted||document.hidden)combatTimeline.discard(packet);
   if(changed){
     shrinePanel.close();
-    endRestoration();
+    endRestoration(true);
     void syncMetaRewards(state,true);
     showedWin=false;wipeOverlay=false;cycleSending=false;clearTimeout(cycleQuitTimer);cycleQuitTimer=0;
     lastNote=0;lastHudAt=-Infinity;lastVisit=0;lastInput='';clearUpgradeReveal();renderedUpgradeId=null;revealedUpgradeLevel=null;upgradeSending=false;dispelMode=false;
@@ -1598,7 +1614,7 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
     checkLevelParty();
     if(levelLoad)return;
   }
-  state=packet;hudCounters.gold.set(packet.gold??0,performance.now(),{immediate:first});refreshPendingShards(first);void syncMetaRewards(packet);if(changed)stopInput(true);
+  state=packet;if(controls.open)show('save-run-exit',canSaveRun());hudCounters.gold.set(packet.gold??0,performance.now(),{immediate:first});refreshPendingShards(first);void syncMetaRewards(packet);if(changed)stopInput(true);
   const me=packet.party.find(p=>p.id===packet.me);
   if(!me)return;
   if(controls.open)menuHeading();
@@ -1637,8 +1653,7 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
   setText('chapter-time-label',eclipse?'Eclipse ×10':clock?.bossReached?'Boss reached':clock?'Chapter time':'Elapsed');
   setText('run-time',timeText(clock?Math.ceil(clock.remaining):packet.completed??packet.time));
   show('eclipse-banner',eclipse&&clock.eclipseElapsed<8);
-  setText('hp-text',me.hp+' / '+me.maxHp);
-  $('health-amount').style.width=100*me.hp/me.maxHp+'%';
+  updatePlayerHealthHUD($('hp-text'),me,first);
   const tonics=[['iron','Guard'],['ember','Power'],['haste','Haste'],['stoneblood','Stoneblood'],['fortune','Fortune']].filter(([key])=>packet.self[key]>packet.time);
   show('tonic-hud',tonics.length>0);
   setText('tonic-hud',tonics.map(([key,label])=>label+' · '+Math.ceil(packet.self[key]-packet.time)+'s').join('   '));
@@ -1657,6 +1672,13 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
   }
   revivePrompt(me.down?null:packet.nearby);
   touchHUD.update(me.down?null:packet.nearby);
+  const useButton=$('touch-interact');
+  const action=!me.down&&packet.nearby?.kind==='offering'?(packet.nearby.cursed?'Cleanse':'Pray'):'';
+  if((useButton.dataset.obeliskAction??'')!==action){
+    useButton.dataset.obeliskAction=action;
+    useButton.setAttribute('aria-label',action==='Cleanse'?'Cleanse Cursed Obelisk':action||'Interact');
+    if(action)useButton.querySelector('span').textContent=action;
+  }
   if(packet.nearby&&!me.down)setText('interact-text',interactionText(packet.nearby));
   show('interact',!!packet.nearby&&!me.down&&packet.nearby.kind!=='loot'&&!groundTooltip.focus);
   $('interact').style.color=packet.nearby?.kind==='loot'?(RARITIES[packet.nearby.rarity]?.color??'#e2c581'):'';
@@ -1696,6 +1718,10 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
     setText('boss-warning',arriving?'The arena seals · Find the jade openings':field&&boss.castUntil>packet.time?
       (tell.split(' · ')[0]||floorName(field,packet.zone))+' · Stand in jade':tell);
     setText('boss-phase','Phase '+boss.phase+'/3 · '+phases[boss.phase-1]);
+    const bossForm=boss.cast?.charge?'Contact':boss.cast?.waves?'Projectile':'Area';
+    const bossDamage=typeLabel(hostileDamageProfile({...boss,zone:packet.zone},{damageForm:bossForm,attackMode:boss.cast?.mode}));
+    $('boss-warning').title=bossDamage;
+    $('boss-warning').setAttribute('aria-label',[$('boss-warning').textContent,bossDamage].filter(Boolean).join(' | '));
     $('boss-hud').dataset.phase=String(boss.phase);
     const regenerating=boss.transitionUntil>packet.time;
     const value=Math.max(0,Math.min(1,boss.hp/boss.maxHp));
@@ -1714,7 +1740,15 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
   const note=packet.notes.at(-1);
   if(note?.id!==lastNote){
     lastNote=note?.id;
-    $('feed').replaceChildren(...packet.notes.slice(-2).map(n=>create('p',null,n.text)));
+    $('feed').replaceChildren(...packet.notes.slice(-2).map(n=>{
+      // Use the original note and site ID, including those in older saves.
+      const site=packet.progress.shrines?.find(s=>n.text.startsWith(s.name+' '));
+      if(!site)return create('p',null,n.text);
+      const suffix=n.text.slice(site.name.length);
+      const received=packet.claimedShrines?.includes(site.id)&&/^\s+[·•]\s+/.test(suffix);
+      const title=(site.cursed&&received?'Cleansed ':'')+obeliskTitle(site.name);
+      return create('p',null,title+(received?' · Blessing · '+suffix.replace(/^\s+[·•]\s+/,''):suffix));
+    }));
   }
   if(!levelLoad)refreshMinimap(packet);
   if(!$('world-map').hidden)refreshMap();
@@ -1747,14 +1781,15 @@ function acceptRun(packet){if(events?.hosting===false)view.noteNetworkFrame(pack
 function updateCycleVote(packet){
   if(!packet.cycleVote)return;
   const {required,yes}=packet.cycleVote,again=$('cycle-again'),quit=$('cycle-quit');if(!again||!quit)return;
-  again.disabled=cycleSending||packet.cycleQuit||yes.includes(packet.me);quit.disabled=cycleSending||packet.cycleQuit;
-  setText('cycle-vote-status',packet.cycleQuit?'Returning the party to the main menu…':yes.includes(packet.me)?'Waiting for the party. '+yes.length+' / '+required.length+' voted Play Again.':yes.length+' / '+required.length+' voted Play Again. Everyone must agree.');
+  const ritualLocked=!!finale||packet.restorationRemaining>0;
+  again.disabled=ritualLocked||cycleSending||packet.cycleQuit||yes.includes(packet.me);quit.disabled=ritualLocked||cycleSending||packet.cycleQuit;
+  setText('cycle-vote-status',ritualLocked?'The temple light is being restored.':packet.cycleQuit?'Returning the party to the main menu…':yes.includes(packet.me)?'Waiting for the party. '+yes.length+' / '+required.length+' voted Play Again.':yes.length+' / '+required.length+' voted Play Again. Everyone must agree.');
   const names=required.map(id=>(packet.party.find(p=>p.id===id)?.name??'Player')+' — '+(yes.includes(id)?'Ready':'Deciding'));
   setText('cycle-vote-party',names.join(' · '));
-  if(packet.cycleQuit&&!cycleQuitTimer){const id=packet.runId;cycleQuitTimer=setTimeout(()=>{if(state?.runId===id&&state.cycleQuit)void leave();},events instanceof BrowserHostTransport&&events.hosting&&!events.solo?2700:450);}
+  if(!ritualLocked&&packet.cycleQuit&&!cycleQuitTimer){const id=packet.runId;cycleQuitTimer=setTimeout(()=>{if(state?.runId===id&&state.cycleQuit)void leave();},events instanceof BrowserHostTransport&&events.hosting&&!events.solo?2700:450);}
 }
 async function castCycleVote(again){
-  const packet=state;if(!packet?.cycleVote||packet.cycleQuit||cycleSending)return;
+  const packet=state;if(!packet?.cycleVote||packet.cycleQuit||cycleSending||finale||packet.restorationRemaining>0)return;
   cycleSending=true;updateCycleVote(packet);
   try{await syncMetaRewards(packet,true);await difficultyQueue;if(state?.runId===packet.runId)await command(again?'cycleAgain':'cycleQuit',{runId:packet.runId});}
   catch(error){if(state?.runId===packet.runId)setText('cycle-vote-status',error.message);}
@@ -1816,7 +1851,7 @@ function refreshPack(open=false,trade=false){
   inventory.render(state,open,trade);
   renderUpgradeBuild($('pack-upgrade-build'),state?.self?.upgradeRanks);
   const padMode=device==='pad';
-  const label=a=>bindings[device][a].filter(Boolean).map(token=>padMode?controlLabel(token):controlLabel(token,true)).join(' / ')||'Unbound';
+  const label=a=>bindings[device][a].filter(Boolean).map(token=>controlLabel(token,true,padMode?family():'generic')).join(' / ')||'Unbound';
   const shoulders=controlLabel(firstBind('ultimate','pad'),true)+' / '+controlLabel(firstBind('skill','pad'),true);
   const nativeTouch=document.documentElement.dataset.mobileNative==='true'&&!padMode;
   const touchLabels={attack:'Attack',charge:'Charge',roll:'Dodge',flask:'Flask',skill:'Skill',ultimate:'Ultimate',abilityGuide:'Build'};
@@ -1858,7 +1893,7 @@ function menuHeading(){
 }
 function openHelp(){
   menuHeading();
-  show('leave-run',!!state);show('save-run-exit',!!state&&session?.solo===true&&events instanceof BrowserHostTransport&&events.solo===true&&!state.completed&&!state.wipe&&!savedRun&&runSlotLoaded&&!levelLoad&&!events.levelGate);if(!runSlotBusy)show('run-save-status',false);
+  show('leave-run',!!state);show('save-run-exit',canSaveRun());if(!runSlotBusy)show('run-save-status',false);
   syncEffectsVolume();
   syncAutoAttack();
   if(!controls.open){
@@ -2021,7 +2056,9 @@ function renderBindings(reuse=false){
     return field;
   });
   const left=create('div','bind-column'),right=create('div','bind-column');
-  left.append(groups[0],groups[1],groups[4]);
+  // Mouse position already aims on keyboard/mouse. Keep legacy mappings and controller aiming intact.
+  if(profile==='desktop')left.append(groups[0],groups[4]);
+  else left.append(groups[0],groups[1],groups[4]);
   right.append(groups[2],groups[3]);
   $('binding-list').replaceChildren(left,right);
 }
@@ -2101,6 +2138,7 @@ $('reset-bindings').onclick=()=>{
 
 function activePanel(){
   if($('draft-exit-dialog').open)return $('draft-exit-dialog');
+  if($('leave-confirm-dialog').open)return $('leave-confirm-dialog');
   if(finale)return restorationDialog;
   if(shrinePanel.dialog.open)return shrinePanel.dialog;
   if(levelLoad)return $('level-loading');
@@ -2236,7 +2274,8 @@ function input(force=false){
   }).finally(()=>{inFlight=false;});
 }
 const immediateActions=new Set(['attack','roll','interact','equipGround','salvageGround','flask','autoAttack']);
-const interfaceActions=new Set(['menu','gear','map']);
+const interfaceActions=new Set(['menu','gear','map','zoomIn','zoomOut']);
+const zoomActions=new Set(['zoomIn','zoomOut']);
 const modifierKeys=new Set(['Alt','Control','Meta','Shift']);
 function actionFor(token){
   return CONTROL_ACTIONS.find(([action])=>!PACK_ACTIONS.includes(action)&&bindings.desktop[action].includes(token))?.[0];
@@ -2266,14 +2305,26 @@ function closePanel(panel){
   if(panel===$('pack')||panel===$('world-map')){openPanel(panel.id);return true;}
   return false;
 }
+function adjustCameraZoom(action){
+  // The existing settings slider owns persistence, viewport clamping and
+  // native camera revision. Starting at its effective value also respects
+  // the tighter portrait/elevated safe floor without erasing saved zoom.
+  const slider=$('camera-zoom');
+  if(!slider||!zoomActions.has(action))return;
+  const current=Number(slider.value),next=Math.max(Number(slider.min),Math.min(Number(slider.max),current+(action==='zoomIn'?1:-1)*Number(slider.step)));
+  if(!Number.isFinite(next)||next===current)return;
+  slider.value=String(next);slider.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function handleAction(action){
   if(levelLoad)return;
   const panel=activePanel();
   if(action==='menu'){
+    if(!panel)menuFeedback.confirm();
     if(!closePanel(panel))openHelp();
     return;
   }
   if(!state||panel===controls||panel===$('outcome')||panel===$('upgrade-panel'))return;
+  if(zoomActions.has(action)){if(!panel)adjustCameraZoom(action);return;}
   if(action==='map')toggleMinimap();
   else if(action==='gear')openPanel('pack');
   else if(!panel&&action==='autoAttack')toggleAutoAttack();
@@ -2294,9 +2345,32 @@ function desktopUp(token){
   else input(true);
 }
 document.addEventListener('keydown',e=>{
+  // Tab never leaks into browser focus traversal. The inventory shortcut is
+  // still remappable; only its currently bound token may toggle/dismiss UI.
+  if(e.key==='Tab'||e.code==='Tab'){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(capture){if(capture.device==='desktop'&&!e.repeat)completeCapture(eventKey(e));return;}
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||levelLoad||e.target.closest?.('input,textarea,select,[contenteditable]')||!state)return;
+    const token=eventKey(e),action=actionFor(token),panel=activePanel();
+    // Never dismiss pause/settings or mandatory reward/restoration screens.
+    if(panel===controls||panel===$('upgrade-panel')||panel===$('outcome')||finale&&panel!==$('leave-confirm-dialog'))return;
+    if(panel===$('pack')&&packBinding(token)&&$('gift').hidden&&!inventory.confirming&&!inventory.reading){
+      packShortcut(packBinding(token));return;
+    }
+    if(action==='gear'){
+      if(shrinePanel.dialog.open){shrinePanel.close();return;}
+      if(panel){closePanel(panel);return;}
+      desktopDown(token,action);return;
+    }
+    // An explicitly rebound Tab action is honored in its own valid context;
+    // an unbound Tab remains consumed without taking over another shortcut.
+    if(!panel&&action)desktopDown(token,action);
+    else if(panel===$('pack')&&action==='map')toggleMinimap();
+    return;
+  }
   if(shrinePanel.dialog.open){shrinePanel.keyboard(e);return;}
-  if(finale){
-    if(!e.repeat&&['Escape','Enter','Space'].includes(e.code))endRestoration();
+  if(finale&&!$('leave-confirm-dialog').open){
+    if(e.target===$('restoration-leave')&&(e.key==='Enter'||e.key===' '))return;
     e.preventDefault();e.stopImmediatePropagation();return;
   }
   if(levelLoad)return;
@@ -2313,10 +2387,17 @@ document.addEventListener('keydown',e=>{
   }
   if((e.ctrlKey||e.metaKey||e.altKey)&&!['Alt','Control','Meta'].includes(e.key))return;
   const action=actionFor(token);
+  // With Tab captured by the game, keyboard arrows still provide deliberate
+  // navigation in title and pause menus. Built-in form controls/tab lists
+  // retain their own directional keys so sliders, selects and typing work.
+  const keyboardPanel=activePanel(),arrowDir=({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]})[e.key];
+  if(arrowDir&&(keyboardPanel===$('front')||keyboardPanel===controls)&&!e.target.closest?.('input,select,textarea,[contenteditable],[role=tab]')){
+    e.preventDefault();e.stopImmediatePropagation();navigatePad(keyboardPanel,...arrowDir);return;
+  }
   if(state&&activePanel()&&continuousActions.has(action)&&!e.target.closest?.('input,textarea,[contenteditable]'))keys.add(token);
   if(activePanel()===$('campfire-vote')){
-    if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)answerCampfire(e.key==='Enter');}
-    else if(e.key!=='Tab'){e.preventDefault();e.stopImmediatePropagation();}
+    if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)$(e.key==='Enter'?'campfire-yes':'campfire-no').click();}
+    else{e.preventDefault();e.stopImmediatePropagation();}
     return;
   }
   if(!state&&(!$('meta-panel').hidden||!$('cards-panel').hidden||!$('save-panel').hidden)&&!controls.open){if(frontTabIds.includes(e.target?.id)&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;if(e.key==='Escape'){e.preventDefault();if(!e.repeat){if(selectionCatalog)void closeSelectionCatalog();else $('draft-back').click();}return;}const dir={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[action]??({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]}[e.key]);if(dir){e.preventDefault();navigatePad($('front'),...dir);}return;}
@@ -2324,16 +2405,15 @@ document.addEventListener('keydown',e=>{
     if(upgradeRevealing){e.preventDefault();e.stopImmediatePropagation();return;}
     if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&$('upgrade-panel').contains(document.activeElement)&&document.activeElement.matches('button:not(:disabled)'))document.activeElement.click();return;}
     if(e.key==='Escape'){e.preventDefault();return;}
-    if(e.key==='Tab'){const items=menuItems($('upgrade-panel'));if(items.length){e.preventDefault();const i=items.indexOf(document.activeElement),next=(i+(e.shiftKey?-1:1)+items.length)%items.length;items[next].focus({preventScroll:true});}return;}
     const dir={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[action]??({'ArrowLeft':[-1,0],'ArrowRight':[1,0],'ArrowUp':[0,-1],'ArrowDown':[0,1]}[e.key]);
     if(dir){e.preventDefault();navigatePad($('upgrade-panel'),...dir);return;}
     return;
   }
   if(activePanel()===$('pack')){
-    if(e.target.id==='gift-amount'&&e.key!=='Escape'&&e.key!=='Tab')return;
+    if(e.target.id==='gift-amount'&&e.key!=='Escape')return;
     if(inventory.reading){
       if(e.key==='Escape'||packBinding(token)==='abilityGuide'){e.preventDefault();if(!e.repeat)inventory.toggleGuide(false);return;}
-      if(['up','down','left','right'].includes(action)||e.key==='Tab'){
+      if(['up','down','left','right'].includes(action)){
         e.preventDefault();inventory.jump(e.shiftKey||action==='up'||action==='left'?-1:1);
       }
       return;
@@ -2342,7 +2422,11 @@ document.addEventListener('keydown',e=>{
       e.preventDefault();
       if(!e.repeat){
         if(packBinding(token)==='salvageItem')inventory.approve();
-        else if(e.key==='Escape')inventory.cancel();
+        else if(e.key==='Escape'||action==='menu')inventory.cancel();
+        else if(e.key==='Enter'){
+          const choice=e.target.closest?.('.salvage-confirm-buttons button');
+          if(choice)choice.click();
+        }
       }
       return;
     }
@@ -2354,7 +2438,6 @@ document.addEventListener('keydown',e=>{
     }
     const dir={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[action];
     if(dir){e.preventDefault();navigatePad($('pack'),...dir);return;}
-    if(e.key==='Tab'){e.preventDefault();inventory.jump(e.shiftKey?-1:1);return;}
     if(e.key==='Enter'&&e.target.matches('.pack-item')){
       e.preventDefault();if(!e.repeat)inventory.quick();return;
     }
@@ -2362,6 +2445,8 @@ document.addEventListener('keydown',e=>{
   }
   if(!action||e.target.closest?.('input,textarea,[contenteditable]'))return;
   const panel=activePanel();
+  // Camera zoom shortcuts are gameplay-only. Tab is consumed above.
+  if(panel&&zoomActions.has(action))return;
   if(panel&&!interfaceActions.has(action))return;
   if(panel&&!state&&panel!==controls&&action!=='menu')return;
   if(panel===controls&&action!=='menu')return;
@@ -2385,6 +2470,9 @@ document.addEventListener('mousedown',e=>{
     return;
   }
   const token='mouse:'+e.button,action=actionFor(token);
+  if(activePanel()===$('pack')&&$('gift').hidden&&inventory.confirming&&e.button!==0&&packBinding(token)==='salvageItem'){
+    e.preventDefault();inventory.approve();return;
+  }
   if(activePanel()===$('pack')&&$('gift').hidden&&e.target.closest('.pack-item')&&packBinding(token)){
     e.preventDefault();
     if(!inventory.confirming){
@@ -2431,15 +2519,19 @@ document.addEventListener('wheel',e=>{
   }
   if(activePanel()===$('pack')&&$('gift').hidden&&packBinding(token)){
     e.preventDefault();
-    if(!wheelRelease.has(token))packShortcut(packBinding(token));
+    if(!wheelRelease.has(token)){
+      if(inventory.confirming){if(packBinding(token)==='salvageItem')inventory.approve();}
+      else packShortcut(packBinding(token));
+    }
     clearTimeout(wheelRelease.get(token));
     wheelRelease.set(token,setTimeout(()=>wheelRelease.delete(token),170));
     return;
   }
-  if(e.target!==canvas||activePanel())return;
+  if(e.target!==canvas||activePanel()||e.ctrlKey||e.metaKey||e.altKey)return;
   const action=actionFor(token);
   if(!action)return;
   e.preventDefault();
+  if(zoomActions.has(action)){useDevice('desktop');handleAction(action);return;}
   if(!keys.has(token))desktopDown(token,action);
   clearTimeout(wheelRelease.get(token));
   wheelRelease.set(token,setTimeout(()=>{desktopUp(token);wheelRelease.delete(token);},115));
@@ -2584,13 +2676,13 @@ function positionMenuCursor(scope,gamepad,now){
  const dpadX=Number(!!gamepad.buttons[15]?.pressed)-Number(!!gamepad.buttons[14]?.pressed),dpadY=Number(!!gamepad.buttons[13]?.pressed)-Number(!!gamepad.buttons[12]?.pressed),key=dpadX+','+dpadY;
  if(!point.moving&&(dpadX||dpadY)){
   if(key!==cursorDpad||now-lastPadNavigation>230){
-   setMenuNav('dpad');if(scope===$('pack')&&inventory.reading)inventory.jump(Math.sign(dpadX||dpadY));else navigatePad(scope,dpadX,dpadY);
+   const oldFocus=document.activeElement,oldValue=oldFocus?.value;setMenuNav('dpad');if(scope===$('pack')&&inventory.reading)inventory.jump(Math.sign(dpadX||dpadY));else navigatePad(scope,dpadX,dpadY);if(document.activeElement!==oldFocus||oldFocus?.value!==oldValue)menuFeedback.navigate();
    centerCursorOn(document.activeElement);menuCursorPoint.x=Math.max(bounds.left,Math.min(bounds.right,menuCursorPoint.x));menuCursorPoint.y=Math.max(bounds.top,Math.min(bounds.bottom,menuCursorPoint.y));lastPadNavigation=now;
   }cursorDpad=key;
  }else cursorDpad='';
  if(menuNavMode==='dpad'){menuCursor.hidden=true;cursorTarget=null;return;}
  const target=cursorTargetAt(scope);
- if(target!==cursorTarget){cursorTarget=target;if(scope===$('pack'))inventory.hover(target);else if(scope===$('front')&&target?.dataset.classId)previewClass(target.dataset.classId);}
+ if(target!==cursorTarget){cursorTarget=target;if(point.moving)menuFeedback.hover(target);if(scope===$('pack'))inventory.hover(target);else if(scope===$('front')&&target?.dataset.classId)previewClass(target.dataset.classId);}
  menuCursor.hidden=false;menuCursor.dataset.hover=String(!!target);menuCursor.style.left=menuCursorPoint.x+'px';menuCursor.style.top=menuCursorPoint.y+'px';
 
 }
@@ -2700,16 +2792,16 @@ function pollGamepad(now){
   for(const action of padReleaseGate){if((current[action]??0)<=.18)padReleaseGate.delete(action);else current[action]=0;}
   const previous=padInput;
   padInput=current;
+  if(newTokens.size)menuFeedback.padIntent(newTokens);
   const pressed=action=>(current[action]??0)>.48&&(previous[action]??0)<=.48;
   if(newTokens.size||Object.keys(current).some(k=>current[k]>.32&&(previous[k]??0)<=.32))useDevice('pad');
-  if(finale){
-    if(now-finale.start>350&&(pressed('interact')||newTokens.has('button:0')||newTokens.has('button:1'))){
-      endRestoration();suppressPad=true;
-    }
+  if(finale&&!$('leave-confirm-dialog').open){
+    // Start/Menu may open the explicit quit confirmation. A/B/interact do not skip.
+    if(newTokens.has('button:9')||pressed('menu')){requestLeave();suppressPad=true;}
     return;
   }
   if(shrinePanel.dialog.open){
-    shrinePanel.pad(newTokens,chosen.axes[0],pressed('interact'));clearMenuCursor();return;
+    const priorFocus=document.activeElement;shrinePanel.pad(newTokens,chosen.axes[0],pressed('interact'));if(shrinePanel.dialog.open&&document.activeElement!==priorFocus)menuFeedback.navigate();clearMenuCursor();return;
   }
   const scope=activePanel();
   if(scope===$('front')&&newTokens.has('button:1')&&window.hfCloseMenuMusicVolume?.())return;
@@ -2735,8 +2827,8 @@ function pollGamepad(now){
   if(scope===$('campfire-vote')){
     // Physical A/B (Cross/Circle on PlayStation) regardless of remapped gameplay.
     // Every physical button has its own rising edge; held buttons never consume a new edge.
-    if(newTokens.has('button:0'))answerCampfire(true);
-    else if(newTokens.has('button:1'))answerCampfire(false);
+    if(newTokens.has('button:0'))$('campfire-yes').click();
+    else if(newTokens.has('button:1'))$('campfire-no').click();
     return;
   }
   if(scope===$('pack')&&$('gift').hidden){
@@ -2772,7 +2864,7 @@ function pollGamepad(now){
 setInterval(input,25);
 let mobileDue=0,perfCount=0,perfAt=0,perfWorst=0,perfLast=0,rawFrames=0,rawStart=0,lastTarget=0,perfIntervals=[],refreshEstimate=0;
 const gfx=document.getElementById('mobile-graphics');
-if(mobileBudget&&gfx){
+if(gfx){
  gfx.parentElement.hidden=false;gfx.value=mobileGraphics();
  const apply=()=>{setMobileGraphics(gfx.value);document.documentElement.dataset.mobileGraphics=gfx.value;};
  apply();gfx.addEventListener('change',apply);
@@ -2786,8 +2878,8 @@ if(mobileBudget&&new URL(location.href).searchParams.get('perf')==='1'){
 function animate(now){
   if(levelLoad){lastFrame=now;mobileDue=0;perfCount=perfAt=perfWorst=perfLast=rawFrames=rawStart=0;requestAnimationFrame(animate);return;}
   if(mobileBudget&&state){if(!rawStart)rawStart=now;rawFrames++;}
-  if(mobileBudget&&state&&!finale){
-    const requested=mobileTargetHz(),target=requested===60&&refreshEstimate>=85&&refreshEstimate<98?45:requested;if(target!==lastTarget){mobileDue=0;lastTarget=target;}
+  if((mobileBudget||mobileGraphics()==='performance')&&state&&!finale){
+    const requested=mobileTargetHz(),target=mobileBudget&&requested===60&&refreshEstimate>=85&&refreshEstimate<98?45:requested;if(target!==lastTarget){mobileDue=0;lastTarget=target;}
     const next=renderDeadline(now,mobileDue,1000/target);mobileDue=next.due;
     if(!next.render){requestAnimationFrame(animate);return;}
   }else mobileDue=0;

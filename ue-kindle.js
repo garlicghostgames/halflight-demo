@@ -132,7 +132,7 @@ export function kindle(c,w,h,t,theme,image,heroes,drawHero){
   c.save();c.fillStyle='#050512';c.fillRect(0,0,w,h);
   c.translate(mid,base);c.scale(s,s);c.imageSmoothingEnabled=true;
   c.drawImage(row.hall,-528,-429,1056,594);
-  c.fillStyle='#04071b';c.globalAlpha=.41-.24*start;c.fillRect(-528,-429,1056,594);c.globalAlpha=1;
+  c.fillStyle='#04071b';c.globalAlpha=.27-.19*start;c.fillRect(-528,-429,1056,594);c.globalAlpha=1;
   const flash=hit*.65+pulse*.16;
   // Light pool on the chancel. Repeated at each lamp so the whole sanctuary
   // reacts to the blast, without an additional scene graph or blur pass.
